@@ -12,7 +12,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 
 defineProps({
   padding: {
@@ -22,41 +22,18 @@ defineProps({
 })
 
 const insEl = ref(null)
-let disposed = false
-let pushed = false
-let rafId = 0
 
 // 每次路由切换由父级 :key 触发重新挂载，仅对新 <ins> 请求一次广告；
-// 不在同一广告位重复 push，也不做定时刷新（符合 AdSense SPA 与广告刷新政策）。
-// SPA 切换时容器可能尚未完成布局，若宽度不足 AdSense 会因 availableWidth=0 静默丢弃请求，
-// 故等到容器有足够宽度后再单次 push（仅等待布局就绪，最多 10 帧，不是广告刷新）。
-onMounted(() => {
+// 不在同一广告位重复 push，也不做定时刷新（符合 AdSense SPA 与广告刷新政策）
+onMounted(async () => {
+  await nextTick()
   const ins = insEl.value
   if (!ins || ins.getAttribute('data-adsbygoogle-status')) return
-
-  const tryPush = (frames = 0) => {
-    if (disposed || pushed) return
-    const el = insEl.value
-    if (!el || el !== ins || el.getAttribute('data-adsbygoogle-status')) return
-    // 响应式广告要求容器宽度 >= 250px；不足时等下一帧布局（上限 10 帧）
-    if (el.offsetWidth < 250 && frames < 10) {
-      rafId = requestAnimationFrame(() => tryPush(frames + 1))
-      return
-    }
-    pushed = true
-    try {
-      ;(window.adsbygoogle = window.adsbygoogle || []).push({})
-    } catch (e) {
-      console.error('[AdSense]', e)
-    }
+  try {
+    ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+  } catch (e) {
+    console.error('[AdSense]', e)
   }
-
-  rafId = requestAnimationFrame(() => tryPush(0))
-})
-
-onBeforeUnmount(() => {
-  disposed = true
-  if (rafId) cancelAnimationFrame(rafId)
 })
 </script>
 

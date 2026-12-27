@@ -107,7 +107,6 @@
 | 2026-12-27 | 运营脚本收敛为单一通用 CLI `bin/ops.py` | 通过 | 源码零密钥进公开仓库，凭证与快照入 `E:\xfile\xdata\content\xlxm\`（credentials.json 已就位）；子命令 auth/fetch/sitemap/api/note，新增需求优先扩展或走 api 通用调用，勿重复建脚本；`.gitignore` 忽略凭证文件名；提交 sitemap 前自动阻断含已下线历史内容的 sitemap，见 `ctx-0008.md` 八 |
 | 2026-12-27 | 新增运营知识库（按天分析日志） | 通过 | 每日结论存私密 `E:\xfile\xdata\content\xlxm\ops\YYYY-MM-DD.md`（+ index.md/_template.md），由 `ops.py note` 生成骨架；规范见 `ctx-0009.md`，不含原始查询词/收益数值于公开仓库 |
 | 2026-12-27 | AKShare 子站站内链接相对化 + 广告刷新 | 通过 | `document/akshare/.vitepress/config.ts` sidebar `base` 由绝对 `https://xlxm.cn/...` 改为相对 `/document/`，消除外链新标签/图标、恢复 SPA 导航使 `:key=route.path` 广告位随真实 PV 刷新；nav 跨应用跳主站加 `target=_self`+`noIcon`；Node18 构建验证通过，见 `ctx-compliance.md` 三·补5 |
-| 2026-12-27 | 修 SPA 切页广告偶发空白 | 通过 | `GoogleAdsense.vue` 改 `requestAnimationFrame` 等容器宽度 ≥250px 后单次 push、卸载时取消帧，消除 `availableWidth=0` 静默丢请求竞态；仍单次 push/真实 PV、无定时刷新；Node18 构建 + 本地预览多次切页均 800×280 正常展示，见 `ctx-compliance.md` 三·补3 |
 
 ## 十一、旧站点残留清理（2026-12-27 完成）
 - 目标：彻底删除旧「聚合文档与资讯」站点残留，仅保留新金融博客 + AKShare 数据工具，解决编译慢与合规遗留风险。
