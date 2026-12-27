@@ -60,8 +60,8 @@
 
 | 阶段 | 目标 | 关键动作 |
 |------|------|----------|
-| P1 内容冷启动 | 30–50 篇原创 + 收录 | 扩充五大板块原创科普；GSC 验证并提交 sitemap |
-| P2 变现与放大 | 复审/放量 | 提交 AdSense 复审；优化广告位；按 GSC 长尾词补内容；加 Article/FAQPage JSON-LD |
+| P1 内容冷启动 | 30–50 篇原创 + 收录 | 扩充五大板块原创科普；~~GSC 验证~~（已完成，用户为拥有者）+ 提交 sitemap；按需拉取 GSC 数据选题 |
+| P2 变现与放大 | 复审/放量 | ~~提交 AdSense 复审~~（已过审有数据，用户为拥有者）；优化广告位；按 GSC 长尾词补内容；加 Article/FAQPage JSON-LD |
 | P3 稳定迭代 | 稳定流量收益 | 周更、旧文更新、AKShare 数据科普专题；监控 RPM 与合规 |
 
 ## 六、合规红线（金融/YMYL 高风险）
@@ -103,6 +103,10 @@
 | 2026-12-27 | 彻底删除旧站点残留内容与采集脚本 | 通过（遗留风险清零） | 历史采集内容不再构建发布、非金融子站移除、定时 workflow 删除；详见第十一节 |
 | 2026-12-27 | SPA 广告切换合规逻辑 | 通过 | adsbygoogle.js 仅加载一次，按 route.path 重建广告位并单次 push；无重复 push/定时刷新，符合 AdSense 政策，见 `ctx-compliance.md` 三·补3 |
 | 2026-12-27 | 数据工具改为站内链接 | 通过 | 移除 https://xlxm.cn 外链，改 /document/akshare/document/tutorial.html + target=_self，避免 SPA 404 与外链新标签，见 `ctx-compliance.md` 三·补4 |
+| 2026-12-27 | 确认运营数据接入状态与授权方案 | 通过 | GSC 已验证（用户为拥有者）、AdSense 已过审有数据（用户为拥有者）；按需手动拉取、暂不定时；仅官方 API + 凭证不进公开仓库，见 `ctx-0008.md` |
+| 2026-12-27 | 授权主动发布 sitemap | 通过（附合规前置） | 提交 sitemap 需 `webmasters` 读写 scope，写权限严格限定于 sitemap 提交/刷新，不做定时；crypto 页未设 `hideAdContent:true` 仍为待处理风险，建议先补再提交含加密页的 sitemap，见 `ctx-0008.md` 七 |
+| 2026-12-27 | 运营脚本收敛为单一通用 CLI `bin/ops.py` | 通过 | 源码零密钥进公开仓库，凭证与快照入 `E:\xfile\xdata\content\xlxm\`（credentials.json 已就位）；子命令 auth/fetch/sitemap/api/note，新增需求优先扩展或走 api 通用调用，勿重复建脚本；`.gitignore` 忽略凭证文件名；提交 sitemap 前自动阻断含已下线历史内容的 sitemap，见 `ctx-0008.md` 八 |
+| 2026-12-27 | 新增运营知识库（按天分析日志） | 通过 | 每日结论存私密 `E:\xfile\xdata\content\xlxm\ops\YYYY-MM-DD.md`（+ index.md/_template.md），由 `ops.py note` 生成骨架；规范见 `ctx-0009.md`，不含原始查询词/收益数值于公开仓库 |
 
 ## 十一、旧站点残留清理（2026-12-27 完成）
 - 目标：彻底删除旧「聚合文档与资讯」站点残留，仅保留新金融博客 + AKShare 数据工具，解决编译慢与合规遗留风险。

@@ -25,5 +25,7 @@ urls.txt
 # mac
 .DS_Store
 
-#  
+# Google API 凭证（私密，仅放 E:\xfile\xdata\content\xlxm\）
+client_secret.json
+credentials.json
 

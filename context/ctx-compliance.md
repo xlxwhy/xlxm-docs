@@ -52,6 +52,11 @@
   - 二维码已配置：`docs/public/image/weixin-me.jpg`（微信加好友，昵称 xianxing）与 `weixin-pay.jpg`（微信支付打赏）；已核验两图均为纯二维码、无荐股/收益等违规文案。缺图时降级为占位提示，不会破图。
 - **后续须守住**：加微信后的私域沟通不得演变为荐股/带单/收费咨询；文案不得出现「进群领策略/付费看点位/跟单」等表述。
 
+## 三·补5、运营数据 API 授权与 sitemap 提交的合规边界（2026-12-27）
+- 仅走 Google 官方 API，不用密码/Cookie/爬虫；AdSense 用 `adsense.readonly`；GSC 因提交 sitemap 需 `webmasters` 读写 scope（写权限严格限定于 sitemap 提交/刷新，不用于改站点设置/删资源/Indexing API 批量推送）。
+- 凭证不进公开仓库，仅存本地忽略路径；查询词与收益明细不对外泄露；不刷点击/展示/提交频次。
+- 主动提交/刷新 sitemap 前须先对照本清单自查 URL 均为合规页，且 crypto 页 `hideAdContent:true`（第三节待处理项）建议补齐后再提交含加密页的 sitemap。详见 `ctx-0008.md`。
+
 ## 三·补3、SPA 广告切换合规逻辑（2026-12-27）
 - **问题**：VitePress 是 SPA，原 `GoogleAdsense.vue` 在模板内重复加载 `adsbygoogle.js` 并用内联 script 只 push 一次，路由切换时组件复用、不重新请求广告 → 广告不切换。
 - **合规实现**（`src/components/GoogleAdsense.vue` + `ThemeLayout.vue`）：

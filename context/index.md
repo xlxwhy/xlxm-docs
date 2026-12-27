@@ -20,6 +20,8 @@
 | ctx-0005 | CI/CD 与部署 | workflow, deploy-with-push, deploy-with-scheduler, cron, secrets, GitHub Pages, daily commit |
 | ctx-0006 | 内容数据与静态资源 | docs/zh, news format, public, ads.txt, robots.txt, photo.html, include |
 | ctx-0007 | 脚本命令与工具约定 | package.json scripts, helper, AxiosRequest, FormatHelper, minimist argv, conventions, pitfalls |
+| ctx-0008 | 运营数据获取与授权（AdSense + Search Console） | adsense, search-console, gsc, api, oauth, refresh-token, 运营数据, 授权 |
+| ctx-0009 | 运营知识库与按天分析日志规范 | ops-log, 运营知识库, 每日分析, 日报, conclusion |
 | ctx-plan | 金融博客重新定位实施计划 | finance blog, SEO, Adsense compliance, YMYL, roadmap, content architecture |
 | ctx-compliance | 合规红线与迭代检查清单（最高优先级） | compliance, checklist, YMYL, red lines, risk audit, 合规自查 |
 
@@ -32,3 +34,6 @@
 - i18n: locales root(zh-CN)/en(en-US)，head 内联脚本按 navigator.language 自动跳 /en/（首次访问且无 localStorage.jr_xg_lang 偏好），ThemeLayout 记录手动选择；英文内容在 docs/en/
 - support: 支持作者页 docs/{zh,en}/site/support.md + 组件 src/components/SupportAuthor.vue；二维码已配置 `/image/weixin-me.jpg`(加好友) 与 `/image/weixin-pay.jpg`(微信支付打赏)，源文件在 docs/public/image/；合规边界见 ctx-compliance.md 三·补2
 - status: 已落地合规/导航/中英文 i18n/支持作者/二维码配置，并彻底删除旧站点残留内容（2026-12-27）；主站构建 8.86s（原约 8 分钟）。ctx-0001~0007 为改造前历史架构归档（对应内容已删除），当前有效状态以 ctx-plan、ctx-compliance 及本索引为准
+- ops_data: xlxm.cn 已在 GSC 验证（用户为拥有者）、ca-pub-6579111049316949 已通过 AdSense 审核且有数据（用户为拥有者）；按需手动拉取分析、暂不定时；另授权按实际情况主动向 GSC 提交/刷新 sitemap（需 webmasters 读写 scope）；授权获取与合规边界见 ctx-0008.md
+- ops_log: 运营分析结论按天记录在私密目录 `E:\xfile\xdata\content\xlxm\ops\`（`YYYY-MM-DD.md` + index.md + _template.md），由 `bin/ops.py note` 生成骨架；规范见 ctx-0009.md
+- private_dir: 私密凭证与数据快照放 `E:\xfile\xdata\content\xlxm\`（client_secret.json / credentials.json〔已就位〕/ gsc_*.json / adsense_*.json）；运营脚本收敛为单一通用 CLI `xlxm-docs/bin/ops.py`（auth/fetch/sitemap/api 四子命令，源码零密钥，新增需求优先扩展它或用 `api` 通用调用，勿重复建脚本，见 ctx-0008.md 八）；xlxm-docs/.gitignore 已忽略凭证文件名；注意 E:\xfile\xdata 为 gitee 仓库（gitee.com/xlxdata/xdata），须防 git add 误提交凭证
