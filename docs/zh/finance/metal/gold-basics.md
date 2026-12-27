@@ -40,4 +40,4 @@ date: 2026-12-27
 
 > **风险提示**：本文仅为知识科普，不构成任何投资建议，不预测金价、不推荐具体产品。黄金价格存在波动风险，详见[免责声明](/zh/site/disclaimer)。
 
-延伸阅读：[期货合约与保证金](/zh/finance/futures/futures-basics) · [数据工具（AKShare）](https://xlxm.cn/document/akshare/document/tutorial)
+延伸阅读：[期货合约与保证金](/zh/finance/futures/futures-basics) · [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}

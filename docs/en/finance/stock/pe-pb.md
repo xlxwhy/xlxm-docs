@@ -47,4 +47,4 @@ PB = \frac{\text{Price}}{\text{Book Value per Share}} = \frac{\text{Market Cap}}
 
 > **Risk Notice**: Concept education only, **not investment advice**, no specific security evaluation. See [Disclaimer](/en/site/disclaimer).
 
-Further reading: [What Is a Stock](/en/finance/stock/what-is-stock) · [Data Tools (AKShare)](https://xlxm.cn/document/akshare/document/tutorial)
+Further reading: [What Is a Stock](/en/finance/stock/what-is-stock) · [Data Tools (AKShare)](/document/akshare/document/tutorial.html){target="_self"}

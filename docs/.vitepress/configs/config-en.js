@@ -1,6 +1,4 @@
 
-const BASEPATH = "https://xlxm.cn"
-
 module.exports = {
   outline: {
     label: "On this page"
@@ -12,7 +10,8 @@ module.exports = {
     { text: 'Futures', link: '/en/finance/futures/' },
     { text: 'Metals', link: '/en/finance/metal/' },
     { text: 'Crypto', link: '/en/finance/crypto/' },
-    { text: 'Data Tools', link: `${BASEPATH}/document/akshare/document/tutorial` },
+    // Internal sub-site, not an external link; target=_self avoids SPA 404
+    { text: 'Data Tools', link: '/document/akshare/document/tutorial.html', target: '_self' },
     { text: 'Support', link: '/en/site/support' },
     { text: 'About', link: '/en/site/about' },
   ],

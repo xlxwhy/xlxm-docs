@@ -22,7 +22,7 @@ description: 个人作品：基于行情数据的纯技术分析与金融知识�
 - [期货](/zh/finance/futures/)：合约机制、保证金与杠杆、套期保值
 - [贵金属](/zh/finance/metal/)：黄金定价逻辑、影响因素、投资工具
 - [数字货币](/zh/finance/crypto/)：区块链原理、钱包安全与合规科普
-- [数据工具（AKShare）](https://xlxm.cn/document/akshare/document/tutorial)：开源金融数据接口文档
+- [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}：开源金融数据接口文档
 
 ## 风险提示
 

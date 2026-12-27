@@ -40,4 +40,4 @@ These relationships are an empirical framework that can diverge; **not a trading
 
 > **Risk Notice**: Concept education only, **not investment advice**, no price forecast or product recommendation. See [Disclaimer](/en/site/disclaimer).
 
-Further reading: [Futures Contracts & Margin](/en/finance/futures/futures-basics) · [Data Tools (AKShare)](https://xlxm.cn/document/akshare/document/tutorial)
+Further reading: [Futures Contracts & Margin](/en/finance/futures/futures-basics) · [Data Tools (AKShare)](/document/akshare/document/tutorial.html){target="_self"}

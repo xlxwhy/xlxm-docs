@@ -18,6 +18,6 @@ description: 个人作品：基于行情数据的纯技术分析与金融知识�
 ## 板块导航
 
 - [股票](/zh/finance/stock/) · [基金](/zh/finance/fund/) · [期货](/zh/finance/futures/) · [贵金属](/zh/finance/metal/) · [数字货币](/zh/finance/crypto/)
-- [数据工具（AKShare）](https://xlxm.cn/document/akshare/document/tutorial)
+- [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}
 
 本站内容仅供学习参考，**不构成投资建议**。详见[免责声明](/zh/site/disclaimer)。

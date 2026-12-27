@@ -52,4 +52,4 @@ PB = \frac{股价}{每股净资产} = \frac{总市值}{净资产}
 
 > **风险提示**：本文仅为估值概念科普，不构成任何投资建议，不涉及任何具体标的的评价或推荐。投资有风险，请独立判断，详见[免责声明](/zh/site/disclaimer)。
 
-延伸阅读：[什么是股票](/zh/finance/stock/what-is-stock) · [数据工具（AKShare）](https://xlxm.cn/document/akshare/document/tutorial)
+延伸阅读：[什么是股票](/zh/finance/stock/what-is-stock) · [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}

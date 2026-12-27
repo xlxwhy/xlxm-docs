@@ -52,6 +52,19 @@
   - 二维码已配置：`docs/public/image/weixin-me.jpg`（微信加好友，昵称 xianxing）与 `weixin-pay.jpg`（微信支付打赏）；已核验两图均为纯二维码、无荐股/收益等违规文案。缺图时降级为占位提示，不会破图。
 - **后续须守住**：加微信后的私域沟通不得演变为荐股/带单/收费咨询；文案不得出现「进群领策略/付费看点位/跟单」等表述。
 
+## 三·补3、SPA 广告切换合规逻辑（2026-12-27）
+- **问题**：VitePress 是 SPA，原 `GoogleAdsense.vue` 在模板内重复加载 `adsbygoogle.js` 并用内联 script 只 push 一次，路由切换时组件复用、不重新请求广告 → 广告不切换。
+- **合规实现**（`src/components/GoogleAdsense.vue` + `ThemeLayout.vue`）：
+  - `adsbygoogle.js` 仅在 `config.js` head 全局加载一次（产物 HTML 仅 1 处），组件内不再重复引入。
+  - `ThemeLayout.vue` 用 `<GoogleAdsense :key="route.path">`，路由切换时销毁重建组件、生成全新 `<ins>`。
+  - `GoogleAdsense.vue` 在 `onMounted` 中检查 `data-adsbygoogle-status` 后 `push({})` 一次，确保每个新广告位仅请求一次。
+- **合规红线**：仅随真实页面导航（新 PV）请求广告；**禁止**同一广告位重复 push、定时/自动 refresh 刷展示、或强制 reload 刷广告（均违反 AdSense 广告刷新政策）；`hideAdContent` 页（合规页/支持页）保持不投广告。
+
+## 三·补4、数据工具站内链接规范（2026-12-27）
+- 数据工具（AKShare）不使用 `https://xlxm.cn/...` 外链，统一用站内路径 `/document/akshare/document/tutorial.html` + `target="_self"`。
+- 原因：AKShare 是拷入 `dist/document/akshare/` 的同夫子站，不在主站 VitePress 路由表中；普通站内链接会被 SPA 路由拦截并 404，`target="_self"` 使其走完整页面加载，既保持同域站内跳转、又避免外链新标签页与外部图标。
+- 配置写法：nav 用 `{ link: '/document/akshare/document/tutorial.html', target: '_self' }`；markdown 用 `[文本](/document/akshare/document/tutorial.html){target="_self"}`。
+
 ## 四、风险处置原则
 - **阻断式**：命中红线 1–5 的内容/功能一律不得上线，先改后发。
 - **记录式**：每轮迭代在 `ctx-plan.md` 的「合规检查记录」追加一行：日期、迭代内容、检查结果、风险与处置。

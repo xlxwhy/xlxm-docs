@@ -1,7 +1,4 @@
 
-const BASEPATH = "https://xlxm.cn"
-
-
 module.exports = {
   outline: {
     label: "目录大纲"
@@ -14,7 +11,8 @@ module.exports = {
     { text: '期货', link: '/zh/finance/futures/' },
     { text: '贵金属', link: '/zh/finance/metal/' },
     { text: '数字货币', link: '/zh/finance/crypto/' },
-    { text: '数据工具', link: `${BASEPATH}/document/akshare/document/tutorial` },
+    // 站内子站，非外链；target=_self 避免 SPA 路由拦截导致 404
+    { text: '数据工具', link: '/document/akshare/document/tutorial.html', target: '_self' },
     { text: '支持作者', link: '/zh/site/support' },
     { text: '关于', link: '/zh/site/about' },
   ],

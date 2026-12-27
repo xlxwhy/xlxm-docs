@@ -50,7 +50,7 @@
 **内容初步填充**（13 篇原创合规种子，复用 AKShare 文档）：
 - 板块概览 5 篇：`docs/zh/finance/{stock,fund,futures,metal,crypto}/index.md`
 - 科普文章 8 篇：stock/what-is-stock、stock/pe-pb、fund/fund-basics、fund/index-etf、futures/futures-basics、metal/gold-basics、crypto/crypto-basics（另含各板块互链）
-- 数据工具沿用 `document/akshare/`（nav 链接 `https://xlxm.cn/document/akshare/document/tutorial`）
+- 数据工具沿用 `document/akshare/`（站内链接 `/document/akshare/document/tutorial.html` + `target="_self"`，见第十一节/三·补4）
 
 **采集停用**：`.github/workflows/deploy-with-scheduler.yml` 注释 `schedule` 仅留 `workflow_dispatch`；`deploy-with-push.yml` 不变。
 
@@ -101,6 +101,8 @@
 | 2026-12-27 | 定名「金融小馆」（个人作品、非正式机构）并应用到代码 | 通过（无同名冲突） | 个人作品/非正式机构定位有助合规；仍须遵守红线 7：技术分析仅历史数据与方法教学，不预测涨跌、不给买卖点位 |
 | 2026-12-27 | 中英文自动识别切换 + 微信加好友/小费支持页 | 通过（附合规边界） | 双语内容同步补齐合规声明；支持页按「非投顾/非服务对价」设计并关广告，详见 `ctx-compliance.md` 三·补2 |
 | 2026-12-27 | 彻底删除旧站点残留内容与采集脚本 | 通过（遗留风险清零） | 历史采集内容不再构建发布、非金融子站移除、定时 workflow 删除；详见第十一节 |
+| 2026-12-27 | SPA 广告切换合规逻辑 | 通过 | adsbygoogle.js 仅加载一次，按 route.path 重建广告位并单次 push；无重复 push/定时刷新，符合 AdSense 政策，见 `ctx-compliance.md` 三·补3 |
+| 2026-12-27 | 数据工具改为站内链接 | 通过 | 移除 https://xlxm.cn 外链，改 /document/akshare/document/tutorial.html + target=_self，避免 SPA 404 与外链新标签，见 `ctx-compliance.md` 三·补4 |
 
 ## 十一、旧站点残留清理（2026-12-27 完成）
 - 目标：彻底删除旧「聚合文档与资讯」站点残留，仅保留新金融博客 + AKShare 数据工具，解决编译慢与合规遗留风险。

@@ -22,7 +22,7 @@ A personal, non-commercial project focused on **Stocks, Funds, Futures, Precious
 - [Futures](/en/finance/futures/): contracts, margin & leverage, hedging
 - [Precious Metals](/en/finance/metal/): gold pricing, drivers and instruments
 - [Crypto](/en/finance/crypto/): blockchain basics, wallet safety and compliance
-- [Data Tools (AKShare)](https://xlxm.cn/document/akshare/document/tutorial): open-source financial data API docs
+- [Data Tools (AKShare)](/document/akshare/document/tutorial.html){target="_self"}: open-source financial data API docs
 - [Support the Author](/en/site/support) · [About](/en/site/about)
 
 ## Risk Notice

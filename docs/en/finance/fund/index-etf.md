@@ -38,4 +38,4 @@ An index fund replicates a specified index's constituents and weights, aiming to
 
 > **Risk Notice**: Mechanism education only, **not investment advice**. Past index performance does not indicate future results. See [Disclaimer](/en/site/disclaimer).
 
-Further reading: [Fund Types & Terms](/en/finance/fund/fund-basics) · [Data Tools (AKShare)](https://xlxm.cn/document/akshare/document/tutorial)
+Further reading: [Fund Types & Terms](/en/finance/fund/fund-basics) · [Data Tools (AKShare)](/document/akshare/document/tutorial.html){target="_self"}

@@ -40,4 +40,4 @@ ETF 兼具指数基金与股票的交易特征：
 
 > **风险提示**：本文仅为机制科普，不构成任何投资建议或产品推荐。指数过往表现不代表未来，市场有风险，详见[免责声明](/zh/site/disclaimer)。
 
-延伸阅读：[基金分类与术语](/zh/finance/fund/fund-basics) · [数据工具（AKShare）](https://xlxm.cn/document/akshare/document/tutorial)
+延伸阅读：[基金分类与术语](/zh/finance/fund/fund-basics) · [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}
