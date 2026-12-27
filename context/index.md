@@ -1,41 +1,83 @@
-# CONTEXT INDEX — xlxm-docs
+# CONTEXT INDEX — xlxm-docs 知识库入口
 
-## META
-- repo: https://github.com/xlxwhy/xlxm-docs.git (owner xlxwhy)
-- domain: xlxm.cn (CNAME); legacy refs xlxf.cn
-- name: 聚合文档与资讯 → 「金融茶馆」（原「金融小馆」，2026-12-27 改名；个人作品、非正式金融机构）；定位「基于行情数据的纯技术分析 + 金融知识科普」（见 ctx-plan.md 第九节）
-- type: VitePress 1.6.3 static site + GitHub Actions Pages deploy + Google Adsense
-- purpose: 原创金融科普 + 行情数据纯技术分析内容做 SEO 获取 Google 自然流量，Adsense 变现（详见 ctx-plan.md、ctx-compliance.md）
-- lang: zh-CN (root locale active); en locale config exists but disabled in config.js
-- update_rule: 后续开发凡涉及架构/配置/采集/CI/数据格式/约定的关键变更，必须同步归纳到对应 ctx-xxxx.md 并更新本索引；新增领域用下一个 ctx-xxxx 编号
-- compliance_rule: 合规为最高优先级，每次迭代必须先对照 ctx-compliance.md 自查；发现合规风险必须明确指出问题并给出修正建议，不得带病上线
+> **AI 使用方式**：先读本页 → 用「三、按任务找文档」定位 → 只打开需要的文件。`archive/` 下为历史归档，默认**不要读**，除非要追溯改造前的架构。
 
-## DOMAIN MAP
-| id | domain | keywords |
-|----|--------|----------|
-| ctx-0001 | 项目总览与目录架构 | overview, structure, tech-stack, directory, nav, sidebar |
-| ctx-0002 | 站点配置与主题组件 | vitepress config, config-zh, config-en, theme, Vue, Adsense, qrcode, frontmatter, search, sitemap |
-| ctx-0003 | 子文档聚合机制 | document/*, sub-docs, base path, build-document.sh, akshare, openai, vitejs, vitepress |
-| ctx-0004 | 资讯采集与翻译 | collect.js, xinhua, wikipedia, google, Tencent TMT, translate, latest.json, cache, content.md |
-| ctx-0005 | CI/CD 与部署 | workflow, deploy-with-push, deploy-with-scheduler, cron, secrets, GitHub Pages, daily commit |
-| ctx-0006 | 内容数据与静态资源 | docs/zh, news format, public, ads.txt, robots.txt, photo.html, include |
-| ctx-0007 | 脚本命令与工具约定 | package.json scripts, helper, AxiosRequest, FormatHelper, minimist argv, conventions, pitfalls |
-| ctx-0008 | 运营数据获取与授权（AdSense + Search Console） | adsense, search-console, gsc, api, oauth, refresh-token, 运营数据, 授权 |
-| ctx-0009 | 运营知识库与按天分析日志规范 | ops-log, 运营知识库, 每日分析, 日报, conclusion |
-| ctx-plan | 金融博客重新定位实施计划 | finance blog, SEO, Adsense compliance, YMYL, roadmap, content architecture, 增长路线, Gate, 收录, 变现 |
-| ctx-compliance | 合规红线与迭代检查清单（最高优先级） | compliance, checklist, YMYL, red lines, risk audit, 合规自查 |
+## 一、三条硬规则（违反即返工）
 
-## QUICK FACTS
-- build: `npm run i && npm run build && npm run build:document:akshare`（主站 ~9s，akshare 子站 ~26s）
-- output: `docs/.vitepress/dist/`（akshare 子站拷入 `dist/document/akshare/`）
-- CI node: 18.x；仅 `.github/workflows/deploy-with-push.yml`；Adsense: ca-pub-6579111049316949 (slot 8705179855)
-- 旧采集脚本/定时 workflow/非金融子站已删除，见 ctx-plan.md 第十一节
-- site_name: 金融茶馆（原「金融小馆」，2026-12-27 改名；个人作品、非正式金融机构）；已应用到 config.js、首页、关于页、免责声明、支持作者组件（中英对照）
-- i18n: locales root(zh-CN)/en(en-US)，head 内联脚本按 navigator.language 自动跳 /en/（首次访问且无 localStorage.jr_xg_lang 偏好），ThemeLayout 记录手动选择；英文内容在 docs/en/
-- support: 支持作者页 docs/{zh,en}/site/support.md + 组件 src/components/SupportAuthor.vue；二维码已配置 `/image/weixin-me.jpg`(加好友) 与 `/image/weixin-pay.jpg`(微信支付打赏)，源文件在 docs/public/image/；合规边界见 ctx-compliance.md 三·补2
-- status: 已落地合规/导航/中英文 i18n/支持作者/二维码配置，并彻底删除旧站点残留内容（2026-12-27）；主站构建 8.86s（原约 8 分钟）。ctx-0001~0007 为改造前历史架构归档（对应内容已删除），当前有效状态以 ctx-plan、ctx-compliance 及本索引为准
-- ops_data: xlxm.cn 已在 GSC 验证（网域属性 `sc-domain:xlxm.cn`，用户为拥有者）、ca-pub-6579111049316949 已通过 AdSense 审核（账号 READY、可拉取报告，用户为拥有者；当前 0 收益/0 流量）；按需手动拉取分析、暂不定时；另授权按实际情况主动向 GSC 提交/刷新 sitemap（需 webmasters 读写 scope）；授权获取与合规边界见 ctx-0008.md
-- ops_log: 运营分析结论按天记录在私密目录 `E:\xfile\xdata\content\xlxm\ops\`（`YYYY-MM-DD.md` + index.md + _template.md），由 `bin/ops.py note` 生成骨架；规范见 ctx-0009.md
-- seo: 主站 `config.js` 的 `transformHead` 统一注入 canonical / hreflang(zh-CN↔en↔x-default) / og / JSON-LD（文章 Article、其余 WebSite）；`/zh/` 与 `/` 内容重复，canonical 归并到 `/` 并从 sitemap 剔除（主站 sitemap 42 URL）；板块页文章列表与文章页「相关阅读」由 `createContentLoader` 数据自动生成（`SectionArticles.vue` / `RelatedArticles.vue`）；`document/akshare` 第三方文档镜像整站 `noindex, follow`、不再提交其 sitemap
-- index_status: 2026-12-27 用 `ops.py inspect` 实测 `/finance/` 30 条 URL **收录率 0%**（多为「Google 无法识别此网址」，少数「已发现-尚未编入索引」），是当前增长瓶颈；快照 `snapshots/index_status_20261227.json`
-- private_dir: 私密根目录 `E:\xfile\xdata\content\xlxm\` 分区——根：凭证（client_secret.json / credentials.json〔已就位〕）；`snapshots\`：数据快照（gsc_*.json / adsense_*.json）；`ops\`：每日分析日志（见 ops_log）；运营脚本收敛为单一通用 CLI `xlxm-docs/bin/ops.py`（auth/fetch/sitemap/api/note 五子命令，源码零密钥，新增需求优先扩展它或用 `api` 通用调用，勿重复建脚本，见 ctx-0008.md 八）；xlxm-docs/.gitignore 已忽略凭证文件名；注意 E:\xfile\xdata 为 gitee 仓库（gitee.com/xlxdata/xdata），须防 git add 误提交凭证
+1. **合规优先于一切**：任何改动先对照 `ctx-compliance.md` 第一、二节自查；发现风险必须指出问题并给修正建议，不得带病上线。
+2. **每篇文章必须走写作流程**：硬门槛 8 条 + AI 痕迹自查，见 `ctx-writing.md` 第一、二节。缺任一条不发。
+3. **变更必须回填**：架构/配置/内容策略的变更同步写进对应文档，并在本页「四、当前事实快照」更新受影响的事实；新增领域用下一个 `ctx-XXXX` 编号。
+
+## 二、文档地图
+
+| 文档 | 类别 | 何时读 | 关键词 |
+|------|------|--------|--------|
+| `ctx-plan.md` | 策略与路线 | 定选题、排优先级、看阶段目标与 Gate、查历史决策 | 定位、内容架构、P0–P3、Gate 0–3、增长路线、变现、站名沿革 |
+| `ctx-compliance.md` | 合规（最高优先级） | 每次迭代、每篇文章、每次新增功能 | 红线 1–7、必查清单、YMYL、风险处置、命名、广告合规 |
+| `ctx-writing.md` | 写作规范 | 写/改/译任何一篇文章之前 | 硬门槛、AI 痕迹、技术痕迹、数据来源、内链、发布流程 |
+| `ctx-0008.md` | 运营数据 | 拉 GSC/AdSense 数据、授权、`ops.py` 用法 | OAuth、GSC、AdSense、快照、sitemap 提交、私有凭证 |
+| `ctx-0009.md` | 运营日志规范 | 写每日运营分析日志 | ops 日志、按天文件、结论格式 |
+| `archive/ctx-0001..0007.md` | 历史归档 | 仅追溯改造前架构（对应功能已删除） | 旧采集、旧子站、旧 CI、旧主题 |
+
+## 三、按任务找文档
+
+| 我要做… | 读 |
+|---------|-----|
+| 写一篇新文章 | `ctx-writing.md` 全篇 → `ctx-compliance.md` 第一、二节 → `ctx-plan.md` 第十二节（选题） |
+| 判断某个表述是否违规 | `ctx-compliance.md` 第一节（红线）、第二节（清单） |
+| 改站点配置 / SEO head / sitemap | `ctx-plan.md` 第十二节 P0 表 + 「四、当前事实快照」的 seo 行 |
+| 拉运营数据 / 提交 sitemap | `ctx-0008.md`；命令速查见本页「五」 |
+| 记录当日运营结论 | `ctx-0009.md` + 私密 `ops/YYYY-MM-DD.md` |
+| 新增板块或页面 | `ctx-plan.md` 第三节（架构） + `ctx-writing.md` 第五节（frontmatter/侧栏） |
+| 查某个决策为什么这么定 | `ctx-plan.md` 第十节（合规记录时间线）、第九节（命名沿革） |
+
+## 四、当前事实快照（随发布更新）
+
+**站点**
+- 站名：**金融茶馆**（2026-12-27 由「金融小馆」改名）；英文名 `Financial Teahouse`
+- 定位：个人作品、非正式金融机构、不提供持牌服务；基于行情数据的纯技术分析 + 金融知识科普
+- 域名 `xlxm.cn`（CNAME）；仓库 `github.com/xlxwhy/xlxm-docs`
+- 技术栈：VitePress 1.6.3（Node 18）+ GitHub Actions Pages 部署 + Google AdSense（`ca-pub-6579111049316949`）
+
+**内容**
+- 五大板块各 1 篇概览 + 14 篇原创文章：股票 5、基金 5、期货 1、贵金属 1、数字货币 1、资讯专题 1
+- 新增文章必须手工加入 `docs/.vitepress/configs/config-zh.js` 的 sidebar（列表页与首页卡片是自动的）
+
+**SEO 现状（2026-12-27）**
+- `config.js` 的 `transformHead` 统一注入 canonical / og / JSON-LD；hreflang **仅中文页**输出 `zh-CN` + `x-default`
+- **en 站整体 `noindex,follow`**：不进 sitemap、不参与 hreflang；内容保留不删，恢复条件见 `ctx-plan.md` D2
+- sitemap：仅主站一条，27 URL；`/zh/` 重复首页归并到 `/`；首页条目的 `xhtml:link` 已剔除
+- `document/akshare`（第三方文档镜像）整站 `noindex, follow`，其 sitemap 既不提交也不保留在 GSC
+- GSC 收录：`/finance/` 相关 33 条 URL **1/33**（`/zh/finance/futures/`）；Gate 0（≥80%）未达成
+
+**运营数据**
+- 私密根目录 `E:\xfile\xdata\content\xlxm\`：根为凭证（`credentials.json` 已就位）、`snapshots\` 为数据快照、`ops\` 为每日分析日志
+- 注意：`E:\xfile\xdata` 本身是 gitee 仓库，须防 `git add` 误提交凭证
+
+**已知遗留（非阻塞）**
+- VitePress 语言切换器在 `/zh/...` 页生成 `/en/zh/...` 死链（root locale 与 `/zh/` 前缀不匹配）
+- `docs/zh/site/contact.html` 内容偏单薄
+- 已删除旧 URL 保持 404，**不做承接**（2026-12-27 决策，见 `ctx-compliance.md` 三·补8）
+- GitHub Actions：`deploy-pages` 偶发「找不到 github-pages 产物」竞态，重跑即可；`checkout@v3`/`setup-node@v3`/`configure-pages@v2` 有 Node20 弃用告警
+
+## 五、命令速查
+
+```powershell
+# 本地构建（默认 node 为 v14，必须指定 18）
+& "C:\Users\Administrator\.nvm\versions\node\v18.20.8\bin\node.exe" node_modules\vitepress\bin\vitepress.js build docs
+
+# 运营 CLI（python 是 Store 占位符，用 py；访问 Google 需代理）
+$env:HTTPS_PROXY='http://127.0.0.1:1080'
+py bin/ops.py sitemap --submit --force     # 提交/刷新主站 sitemap（带合规自查）
+py bin/ops.py sitemap --delete             # 删除主站之外的 sitemap
+py bin/ops.py inspect --match /finance/    # 批量查收录，快照存私密 snapshots/
+py bin/ops.py fetch --days 30              # 拉 GSC + AdSense 快照
+```
+
+## 六、术语
+
+- **红线 1–7**：`ctx-compliance.md` 第一节，7 条不得触碰的底线（不荐股、不预测、不采集洗稿等）
+- **红线 7**：技术分析只能做历史数据客观描述 + 指标原理与方法教学，禁止后市预测、目标价、买卖点位、交易信号
+- **Gate 0–3**：增长阶段验收线，见 `ctx-plan.md` 第十二节
+- **pillar / cluster**：每板块 1 篇枢纽长文 + 6–10 篇长尾，簇内互链
+- **zh-only**：只做中文、不做英文对照的文章；en 站当前整体 noindex，不受影响

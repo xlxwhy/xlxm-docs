@@ -40,6 +40,9 @@ module.exports = {
         { text: '板块概览', link: '/zh/finance/fund/' },
         { text: '基金分类与术语', link: '/zh/finance/fund/fund-basics' },
         { text: '指数基金与 ETF', link: '/zh/finance/fund/index-etf' },
+        { text: '费率与费后收益', link: '/zh/finance/fund/fee-after-cost' },
+        { text: '跟踪误差怎么算', link: '/zh/finance/fund/tracking-error' },
+        { text: 'ETF 折溢价', link: '/zh/finance/fund/premium-discount' },
       ]}
     ],
     "/zh/finance/futures/": [
