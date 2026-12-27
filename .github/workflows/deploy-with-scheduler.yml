@@ -2,11 +2,12 @@
 
 name: deploy-with-scheduler
 
+# 站点已重新定位为金融博客，停用非金融资讯的定时采集；仅保留手动触发备用。
 on:
   # push:
   #   branches: ["main"]
-  schedule:
-    - cron: "0 23,1,4,8,10,13 * * *"
+  # schedule:
+  #   - cron: "0 23,1,4,8,10,13 * * *"
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages

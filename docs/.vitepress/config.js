@@ -10,27 +10,34 @@ module.exports = {
   appearance: "light", 
   ignoreDeadLinks: true,
   locales: {
-    root: { 
-      title: '聚合文档与资讯',
-      description: '聚合文档与资讯',
+    root: {
+      label: '简体中文',
+      lang: 'zh-CN',
+      title: '金融小馆',
+      description: '个人金融技术分析与知识科普：基于行情数据的纯趋势技术分析，覆盖股票、基金、期货、贵金属、数字货币。非投资建议。',
       themeConfig: configZh
     },
-    // "zh": {
-    //   label: '中文', 
-    //   title: 'xlxm',
-    //   description: '云平台技术资讯及服务',
-    //   themeConfig: configZh
-    // },
-    // "en": {
-    //   label: 'English', 
-    //   title: 'XiaoLu School',
-    //   description: 'A network school',
-    //   themeConfig: configEn
-    // }
+    en: {
+      label: 'English',
+      lang: 'en-US',
+      title: 'Jinrong Xiaoguan',
+      description: 'Personal notes on pure technical analysis of market data and financial education. Not investment advice.',
+      themeConfig: configEn
+    }
   },
   
   // vitepress对自动广告的适应比较差
   head: [
+    // 浏览器语言自动识别：首次访问且无手动偏好时，英文浏览器跳 /en/
+    [
+      'script',
+      {},
+      `(function(){try{var k='jr_xg_lang';if(localStorage.getItem(k))return;
+        var l=(navigator.language||'').toLowerCase();if(l.indexOf('en')!==0)return;
+        var p=location.pathname;if(p!=='/'&&p!=='/index.html')return;
+        localStorage.setItem(k,'en');location.replace('/en/');
+      }catch(e){}})();`
+    ],
     // <!-- Clarity tracking code for https://xlxf.cn/ -->
     // [
     //   'script',
@@ -111,11 +118,7 @@ module.exports = {
 
 
     locales: {
-      // 原本 themeConfig 下所有需要转换的信息通过手动写两套配置的方式全部处理一下
-      // 例如 
-      // 中文展示 docFooter: { prev: "上一页", next: "下一页" }
-      // 英文展示 docFooter: { prev: "Pre page", next: "Next page" }
-      "/zh": configZh,
+      "/": configZh,
       "/en/": configEn
     },
 
@@ -127,7 +130,16 @@ module.exports = {
     }
   },
   sitemap: {
-    hostname: 'https://xlxm.cn'
+    hostname: 'https://xlxm.cn',
+    // 仅提交金融博客（中/英）与站点合规页，排除历史采集资讯与非金融内容
+    // 注意：item.url 无前导斜杠，如 zh/finance/stock/
+    transformItems(items) {
+      return items.filter(item =>
+        item.url.startsWith('zh/finance/') ||
+        item.url.startsWith('zh/site/') ||
+        (item.url.startsWith('en/') && !item.url.startsWith('en/news/'))
+      )
+    }
   }
 }
 

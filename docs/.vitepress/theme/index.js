@@ -3,6 +3,7 @@ import DefaultTheme from 'vitepress/theme'
 import qrcode from '../../../src/components/qrcode.vue'
 import ThemeLayout from '../../../src/components/ThemeLayout.vue'
 import GoogleAdsense from '../../../src/components/GoogleAdsense.vue'
+import SupportAuthor from '../../../src/components/SupportAuthor.vue'
 
 export default {
   extends: DefaultTheme,
@@ -12,6 +13,7 @@ export default {
   enhanceApp({ app }) {
     app.component('qrcode', qrcode)
     app.component('GoogleAdsense', GoogleAdsense)
+    app.component('SupportAuthor', SupportAuthor)
   }
 }
 
