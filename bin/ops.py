@@ -304,8 +304,8 @@ def cmd_sitemap(args):
         print("  已提交：", feedpath)
     if not args.submit:
         print("\n（当前为查看模式；加 --submit 才会提交）")
-    print("\n合规提醒：crypto 板块页面尚未设 hideAdContent:true（见 ctx-compliance.md 第三节），"
-          "提交含加密页的 sitemap 前建议先补齐。")
+    print("\n合规提醒：提交前须确认 crypto 板块页面已设 hideAdContent:true 并已部署"
+          "（2026-12-27 已补齐，见 ctx-compliance.md 第三节）。")
 
 
 # ---------------- 子命令 api（通用调用，免写新脚本） ----------------

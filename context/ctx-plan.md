@@ -111,6 +111,7 @@
 | 2026-12-27 | 新增专题流 + 金融科普总览 + 首篇专题 | 通过 | 首页展示最近 10 个专题、nav 增「金融科普」「专题」入口；`docs/{zh,en}/finance/topics/` 存专题、`docs/{zh,en}/finance/index.md` 收拢零散科普文章；`docs/.vitepress/data/topics.data.mjs`（createContentLoader 按 frontmatter 自动按 lang/date 生成，新增专题无需手改首页/列表）+ `src/components/TopicStream.vue`；首篇「后量子密码与区块链钱包签名安全」纯技术科普设 `hideAdContent:true`；中英对等、Node18 构建 + 本地预览验证通过 |
 | 2026-12-27 | 导航收敛为「金融科普」下拉 + 重设计首页 | 通过 | `configs/config-{zh,en}.js` 将股票/基金/期货/贵金属/数字货币收进「金融科普」下拉，nav 减至 5 项，「资讯专题」为独立一级入口；新增 `src/components/HomePortal.vue`（Hero + 资讯专题在前 + 金融科普五大板块卡片在后 + 工具入口 + 风险提示）与 `docs/.vitepress/data/articles.data.mjs`（createContentLoader 按 lang/section 自动聚合板块文章），三份首页 `<HomePortal />` 保持 `layout:doc` 以保留 `#doc-top` 广告位；文案统一：「按板块浏览」→「金融科普」、「专题」→「资讯专题」（中英对等，英文 Financial Education / Insights）；合规：无荐股/预测/收益承诺、数字货币标注仅技术科普、保留免责声明入口；Node18 构建 + 本地预览验证通过 |
 | 2026-12-27 | 知识库新增「去 AI 痕迹 + 原创痕迹」通用写作要求 | 通过 | `ctx-compliance.md` 清单 #1 扩展并新增三·补7，`ctx-plan.md` 三模板要点/六合规红线同步；要求全站文章尽量去除套话、机械排比、空泛升华，适当增加真实可核验的亲算例子/来源日期/个人判断；强调原创痕迹须真实、不虚构数据或亲历，不借个人观点写成预测/买卖建议；本次仅更新知识库，未批量改写既有文章 |
+| 2026-12-27 | crypto 板块补 `hideAdContent:true` 并刷新 sitemap | 通过 | 为 `docs/{zh,en}/finance/crypto/` 4 页补 `hideAdContent:true`，随 commit `ce1a7229` 部署验证线上 crypto 页无广告位后，经 `ops.py sitemap --submit --force` 刷新两条 sitemap（主站 43 URL 合规自查通过，akshare 子站）；GSC `lastSubmitted`/`lastDownloaded` 均更新至 2026-12-27T09:19Z；同步更新 `ctx-compliance.md`/`ops.py` 中 crypto 待处理表述为已解决 |
 
 ## 十一、旧站点残留清理（2026-12-27 完成）
 - 目标：彻底删除旧「聚合文档与资讯」站点残留，仅保留新金融博客 + AKShare 数据工具，解决编译慢与合规遗留风险。

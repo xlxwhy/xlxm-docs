@@ -37,7 +37,7 @@
 | push workflow 仍构建非金融子站 | **已解决** | `deploy-with-push.yml` 仅保留 `build:document:akshare` |
 | 站点名称与他方投资咨询门户重名（「金融客栈」） | **已解决** | 定名「金融小馆」，无同名冲突 |
 | 免责声明/隐私 git lastmod 偏旧 | 非阻塞 | 合规页已重写，时间戳随提交刷新 |
-| **数字货币页展示广告** | **待处理** | `docs/zh/finance/crypto/` 页面未设 `hideAdContent`，AdSense 对加密内容审核严格 → 为 crypto 板块（中/英）页面 frontmatter 加 `hideAdContent:true` |
+| 数字货币页展示广告 | **已解决** | 2026-12-27 为 `docs/{zh,en}/finance/crypto/` 下 4 个页面 frontmatter 加 `hideAdContent:true`，已部署验证线上 crypto 页无广告位，随后刷新 sitemap |
 
 ## 三·补、个人作品定位的合规含义（2026-12-27）
 - 「金融小馆」为个人作品、非正式金融机构，明确不提供持牌服务——**有利于**规避「暗示持牌金融服务」红线，已在首页/关于/免责声明声明。
@@ -76,7 +76,7 @@
 ## 三·补6、运营数据 API 授权与 sitemap 提交的合规边界（2026-12-27）
 - 仅走 Google 官方 API，不用密码/Cookie/爬虫；AdSense 用 `adsense.readonly`；GSC 因提交 sitemap 需 `webmasters` 读写 scope（写权限严格限定于 sitemap 提交/刷新，不用于改站点设置/删资源/Indexing API 批量推送）。
 - 凭证不进公开仓库，仅存本地忽略路径；查询词与收益明细不对外泄露；不刷点击/展示/提交频次。
-- 主动提交/刷新 sitemap 前须先对照本清单自查 URL 均为合规页，且 crypto 页 `hideAdContent:true`（第三节待处理项）建议补齐后再提交含加密页的 sitemap。详见 `ctx-0008.md`。
+- 主动提交/刷新 sitemap 前须先对照本清单自查 URL 均为合规页，且 crypto 页 `hideAdContent:true`（第三节已解决）已补齐部署后再提交含加密页的 sitemap。详见 `ctx-0008.md`。
 
 ## 三·补7、去 AI 痕迹与原创痕迹（2026-12-27，全站文章通用要求）
 - **目标**：所有文章（含中英、板块科普、专题、合规页除外的正文）尽量降低「AI 生成」观感，适当增加可辨识的个人原创痕迹；既满足 AdSense / Google 对「原创与实质价值」的 E-E-A-T 要求，也避免千篇一律的模板化内容拉低阅读体验与信任度。
