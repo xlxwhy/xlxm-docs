@@ -29,15 +29,15 @@
 | 10 | 隐私与 Cookie | 保留 Google AdSense 第三方 Cookie 说明与隐私条款 |
 | 11 | 技术分析边界 | 仅历史数据描述与方法教学；无后市预测、目标价、买卖点位、交易信号；示例标来源与日期 |
 
-## 三、当前已知合规风险与修正建议（2026-12-27 迭代自查）
+## 三、合规风险自查（2026-12-27；前 4 项已随残留清理与定名解决）
 
-| 风险 | 位置/证据 | 修正建议 |
-|------|-----------|----------|
-| **历史采集内容仍被构建发布** | `docs/zh/news/` 约 36M、1200+ 篇采集资讯，`docs/zh/article/`、`docs/zh/document/`、`docs/en/` 仍在 `docs/` 下，VitePress 会将其构建进 `dist` 并随 GitHub Pages 发布，用户可直接访问；仅靠 robots/sitemap 屏蔽不够（robots 禁止抓取不等于不发布/不索引） | 将这些目录移出 `docs/` 到仓库根的 `archive/`（不物理删除），彻底不参与构建；CI 只发布金融内容 |
-| **push workflow 仍构建非金融子站** | `.github/workflows/deploy-with-push.yml` 第 46–49 行仍执行 `build:document:{openai,vitejs,vitepress}` | 仅保留 `build:document:akshare`，移除其余三个非金融文档构建 |
-| **数字货币页展示广告** | `docs/zh/finance/crypto/` 页面未设 `hideAdContent`，AdSense 对加密内容审核严格 | 为 crypto 板块页面 frontmatter 加 `hideAdContent:true`，关闭该板块广告 |
-| **站点名称与他方投资咨询门户重名** | 「金融客栈」已被 `www.jrkz.com`（耀天投资咨询，提供外汇/贵金属「操作指导、投资增值服务」）使用，易混同且违背「不暗示投资咨询」红线 | 见本轮回复建议：避免采用或改用差异化名称；详见 `ctx-plan.md` 第九节 |
-| **免责声明/隐私的 git lastmod 偏旧** | `config.js` 的 `lastUpdated:true` 会显示 git 提交时间，历史文件 lastmod 为 2024 年 | 合规页可设 `lastUpdated:false` 或提交一次更新以刷新时间戳（非阻塞） |
+| 风险 | 状态 | 处置 |
+|------|------|------|
+| 历史采集内容仍被构建发布 | **已解决** | 2026-12-27 删除 `docs/zh/news/` 等全部旧内容，不再参与构建 |
+| push workflow 仍构建非金融子站 | **已解决** | `deploy-with-push.yml` 仅保留 `build:document:akshare` |
+| 站点名称与他方投资咨询门户重名（「金融客栈」） | **已解决** | 定名「金融小馆」，无同名冲突 |
+| 免责声明/隐私 git lastmod 偏旧 | 非阻塞 | 合规页已重写，时间戳随提交刷新 |
+| **数字货币页展示广告** | **待处理** | `docs/zh/finance/crypto/` 页面未设 `hideAdContent`，AdSense 对加密内容审核严格 → 为 crypto 板块（中/英）页面 frontmatter 加 `hideAdContent:true` |
 
 ## 三·补、个人作品定位的合规含义（2026-12-27）
 - 「金融小馆」为个人作品、非正式金融机构，明确不提供持牌服务——**有利于**规避「暗示持牌金融服务」红线，已在首页/关于/免责声明声明。

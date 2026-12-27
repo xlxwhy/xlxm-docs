@@ -6,18 +6,9 @@
   "scripts": {
     "i": "npm install  --registry https://registry.npmmirror.com  --legacy-peer-deps",
     "build:document:akshare": "sh ./bin/build-document.sh akshare ",
-    "build:document:openai": "sh ./bin/build-document.sh openai ",
-    "build:document:vitejs": "sh ./bin/build-document.sh vitejs ",
-    "build:document:vitepress": "sh ./bin/build-document.sh vitepress ",
     "dev": "vitepress dev docs ",
-    "collect:google": " node src/google/collect.js ",
-    "collect:wikipedia:dev": " node src/wikipedia/collect.js  --date=2023/10/14  && npm run dev",
-    "collect:wikipedia:latest": " node src/wikipedia/collect.js --latest=true",
     "build": "git fetch --unshallow && vitepress build docs",
     "serve": "vitepress serve docs",
-    "docs:dev": "vuepress dev docs",
-    "docs:build": " set NODE_OPTIONS=--openssl-legacy-provider && vuepress build docs",
-    "docs:build:linux": " export NODE_OPTIONS=--openssl-legacy-provider && vuepress build docs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",

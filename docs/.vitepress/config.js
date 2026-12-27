@@ -130,16 +130,8 @@ module.exports = {
     }
   },
   sitemap: {
-    hostname: 'https://xlxm.cn',
-    // 仅提交金融博客（中/英）与站点合规页，排除历史采集资讯与非金融内容
-    // 注意：item.url 无前导斜杠，如 zh/finance/stock/
-    transformItems(items) {
-      return items.filter(item =>
-        item.url.startsWith('zh/finance/') ||
-        item.url.startsWith('zh/site/') ||
-        (item.url.startsWith('en/') && !item.url.startsWith('en/news/'))
-      )
-    }
+    hostname: 'https://xlxm.cn'
+    // 全部内容均为本站金融博客（中/英），无需过滤
   }
 }
 

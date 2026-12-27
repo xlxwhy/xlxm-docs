@@ -100,3 +100,17 @@
 | 2026-12-27 | 定位细化为「行情数据纯技术分析 + 科普」，定名「观数知势」 | 通过（新增边界提示） | 「趋势/技术分析」易滑向后市预测与买卖信号 → 新增红线 7 限定为历史数据与方法教学；站名已规避同名冲突与投顾暗示 |
 | 2026-12-27 | 定名「金融小馆」（个人作品、非正式机构）并应用到代码 | 通过（无同名冲突） | 个人作品/非正式机构定位有助合规；仍须遵守红线 7：技术分析仅历史数据与方法教学，不预测涨跌、不给买卖点位 |
 | 2026-12-27 | 中英文自动识别切换 + 微信加好友/小费支持页 | 通过（附合规边界） | 双语内容同步补齐合规声明；支持页按「非投顾/非服务对价」设计并关广告，详见 `ctx-compliance.md` 三·补2 |
+| 2026-12-27 | 彻底删除旧站点残留内容与采集脚本 | 通过（遗留风险清零） | 历史采集内容不再构建发布、非金融子站移除、定时 workflow 删除；详见第十一节 |
+
+## 十一、旧站点残留清理（2026-12-27 完成）
+- 目标：彻底删除旧「聚合文档与资讯」站点残留，仅保留新金融博客 + AKShare 数据工具，解决编译慢与合规遗留风险。
+- 已删除目录/文件：
+  - `docs/zh/news/`(1617 md, 36M)、`docs/zh/article/`(6)、`docs/zh/document/`(2)、`docs/en/news/`(1)
+  - `docs/public/{xinhua,wikipedia,temp,photo}/`（约 35M 缓存与旧工具）
+  - `document/{openai,vitejs,vitepress}/`（非金融子站，保留 `document/akshare/`）
+  - `src/{google,wikipedia,xinhua,translate,sites,helper,http}/`（旧采集脚本，保留 `src/components/`）
+  - `.github/workflows/deploy-with-scheduler.yml`（已停用的定时采集）
+  - `docs/.vitepress/{dist,cache}/`（旧构建产物）
+- 同步清理：`deploy-with-push.yml` 仅保留 `build:document:akshare`；`package.json` 移除 collect:* 与非金融 build:document:*；`robots.txt` 仅留主站+akshare sitemap；`config.js` 移除 sitemap 过滤（全站均为合规内容）。
+- 效果：主站 `vitepress build docs` 从约 8 分钟降至 **8.86s**；sitemap 37 个 URL；`document/akshare` 子站构建 26.41s 正常。
+- 合规遗留风险（历史采集内容仍被构建发布、push workflow 构建非金融子站等）随之全部消除。

@@ -1,9 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: .js$
-Disallow: /zh/news/
-Disallow: /zh/article/
-Disallow: /zh/document/
-Disallow: /en/news/
 Sitemap: https://xlxm.cn/sitemap.xml
 Sitemap: https://xlxm.cn/document/akshare/sitemap.xml

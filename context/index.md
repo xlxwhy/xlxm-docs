@@ -24,12 +24,11 @@
 | ctx-compliance | 合规红线与迭代检查清单（最高优先级） | compliance, checklist, YMYL, red lines, risk audit, 合规自查 |
 
 ## QUICK FACTS
-- build: `npm run i && npm run build && npm run build:document:{akshare,openai,vitejs,vitepress}`
-- output: `docs/.vitepress/dist/` (sub-docs copied into `dist/document/<name>/`)
-- CI node: 18.x; secrets: TENCENT_SECRET_ID, TENCENT_SECRET_KEY, GITHUB_TOKEN
-- Adsense: ca-pub-6579111049316949 (slot 8705179855)
-- collectors: `node src/{xinhua,wikipedia}/collect.js --latest=true --TENCENT_SECRET_ID=... --TENCENT_SECRET_KEY=...`（计划停用，见 ctx-plan.md）
+- build: `npm run i && npm run build && npm run build:document:akshare`（主站 ~9s，akshare 子站 ~26s）
+- output: `docs/.vitepress/dist/`（akshare 子站拷入 `dist/document/akshare/`）
+- CI node: 18.x；仅 `.github/workflows/deploy-with-push.yml`；Adsense: ca-pub-6579111049316949 (slot 8705179855)
+- 旧采集脚本/定时 workflow/非金融子站已删除，见 ctx-plan.md 第十一节
 - site_name: 金融小馆（个人作品、非正式金融机构）；已应用到 config.js、首页、关于页、免责声明
 - i18n: locales root(zh-CN)/en(en-US)，head 内联脚本按 navigator.language 自动跳 /en/（首次访问且无 localStorage.jr_xg_lang 偏好），ThemeLayout 记录手动选择；英文内容在 docs/en/
 - support: 支持作者页 docs/{zh,en}/site/support.md + 组件 src/components/SupportAuthor.vue；二维码已配置 `/image/weixin-me.jpg`(加好友) 与 `/image/weixin-pay.jpg`(微信支付打赏)，源文件在 docs/public/image/；合规边界见 ctx-compliance.md 三·补2
-- status: 已落地 P0 合规与导航 + 五大板块 13 篇原创建模内容（详见 ctx-plan.md 第四节）；ctx-0001~0007 描述改造前原始架构，ctx-plan 为目标方案与落地状态
+- status: 已落地合规/导航/中英文 i18n/支持作者/二维码配置，并彻底删除旧站点残留内容（2026-12-27）；主站构建 8.86s（原约 8 分钟）。ctx-0001~0007 为改造前历史架构归档（对应内容已删除），当前有效状态以 ctx-plan、ctx-compliance 及本索引为准
