@@ -6,6 +6,8 @@ module.exports = {
   lastUpdatedText: "最近更新",
 
   nav: [
+    { text: '金融科普', link: '/zh/finance/' },
+    { text: '专题', link: '/zh/finance/topics/' },
     { text: '股票', link: '/zh/finance/stock/' },
     { text: '基金', link: '/zh/finance/fund/' },
     { text: '期货', link: '/zh/finance/futures/' },

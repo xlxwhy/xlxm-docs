@@ -5,6 +5,8 @@ module.exports = {
   },
   lastUpdatedText: "Last Updated",
   nav: [
+    { text: 'Financial Education', link: '/en/finance/' },
+    { text: 'Topics', link: '/en/finance/topics/' },
     { text: 'Stocks', link: '/en/finance/stock/' },
     { text: 'Funds', link: '/en/finance/fund/' },
     { text: 'Futures', link: '/en/finance/futures/' },

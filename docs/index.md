@@ -17,12 +17,17 @@ description: 个人作品：基于行情数据的纯技术分析与金融知识�
 
 ## 板块导航
 
+- [金融科普](/zh/finance/)：按板块收拢全部原创科普文章
 - [股票](/zh/finance/stock/)：股票基础、估值指标（PE/PB）、技术分析与市场规则
 - [基金](/zh/finance/fund/)：基金分类、指数基金与 ETF、费率与持仓
 - [期货](/zh/finance/futures/)：合约机制、保证金与杠杆、套期保值
 - [贵金属](/zh/finance/metal/)：黄金定价逻辑、影响因素、投资工具
 - [数字货币](/zh/finance/crypto/)：区块链原理、钱包安全与合规科普
 - [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}：开源金融数据接口文档
+
+<TopicStream :limit="10" />
+
+[查看全部专题](/zh/finance/topics/)
 
 ## 风险提示
 

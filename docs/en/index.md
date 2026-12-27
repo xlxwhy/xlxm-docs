@@ -17,6 +17,7 @@ A personal, non-commercial project focused on **Stocks, Funds, Futures, Precious
 
 ## Sections
 
+- [Financial Education](/en/finance/): all original educational articles by section
 - [Stocks](/en/finance/stock/): basics, valuation ratios (P/E, P/B), market rules
 - [Funds](/en/finance/fund/): fund types, index funds & ETFs, fees and holdings
 - [Futures](/en/finance/futures/): contracts, margin & leverage, hedging
@@ -24,6 +25,10 @@ A personal, non-commercial project focused on **Stocks, Funds, Futures, Precious
 - [Crypto](/en/finance/crypto/): blockchain basics, wallet safety and compliance
 - [Data Tools (AKShare)](/document/akshare/document/tutorial.html){target="_self"}: open-source financial data API docs
 - [Support the Author](/en/site/support) · [About](/en/site/about)
+
+<TopicStream :limit="10" />
+
+[View all topics](/en/finance/topics/)
 
 ## Risk Notice
 

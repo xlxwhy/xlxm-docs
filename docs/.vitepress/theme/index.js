@@ -4,6 +4,7 @@ import qrcode from '../../../src/components/qrcode.vue'
 import ThemeLayout from '../../../src/components/ThemeLayout.vue'
 import GoogleAdsense from '../../../src/components/GoogleAdsense.vue'
 import SupportAuthor from '../../../src/components/SupportAuthor.vue'
+import TopicStream from '../../../src/components/TopicStream.vue'
 
 export default {
   extends: DefaultTheme,
@@ -14,6 +15,7 @@ export default {
     app.component('qrcode', qrcode)
     app.component('GoogleAdsense', GoogleAdsense)
     app.component('SupportAuthor', SupportAuthor)
+    app.component('TopicStream', TopicStream)
   }
 }
 
