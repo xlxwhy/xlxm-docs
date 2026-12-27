@@ -12,7 +12,7 @@ This section provides **technical and compliance education only**: blockchain fu
 
 ## Articles
 
-- [Blockchain & Wallet Safety](/en/finance/crypto/crypto-basics): distributed ledger, public/private keys, seed phrases and security risks
+<SectionArticles section="crypto" />
 
 ## Compliance & Risk
 

@@ -6,6 +6,8 @@ import GoogleAdsense from '../../../src/components/GoogleAdsense.vue'
 import SupportAuthor from '../../../src/components/SupportAuthor.vue'
 import TopicStream from '../../../src/components/TopicStream.vue'
 import HomePortal from '../../../src/components/HomePortal.vue'
+import SectionArticles from '../../../src/components/SectionArticles.vue'
+import RelatedArticles from '../../../src/components/RelatedArticles.vue'
 
 export default {
   extends: DefaultTheme,
@@ -18,6 +20,8 @@ export default {
     app.component('SupportAuthor', SupportAuthor)
     app.component('TopicStream', TopicStream)
     app.component('HomePortal', HomePortal)
+    app.component('SectionArticles', SectionArticles)
+    app.component('RelatedArticles', RelatedArticles)
   }
 }
 

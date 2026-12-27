@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: .js$
+# document/akshare 为第三方文档镜像，整站 noindex，故不再声明其 sitemap
 Sitemap: https://xlxm.cn/sitemap.xml
-Sitemap: https://xlxm.cn/document/akshare/sitemap.xml

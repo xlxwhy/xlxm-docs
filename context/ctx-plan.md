@@ -112,6 +112,7 @@
 | 2026-12-27 | 导航收敛为「金融科普」下拉 + 重设计首页 | 通过 | `configs/config-{zh,en}.js` 将股票/基金/期货/贵金属/数字货币收进「金融科普」下拉，nav 减至 5 项，「资讯专题」为独立一级入口；新增 `src/components/HomePortal.vue`（Hero + 资讯专题在前 + 金融科普五大板块卡片在后 + 工具入口 + 风险提示）与 `docs/.vitepress/data/articles.data.mjs`（createContentLoader 按 lang/section 自动聚合板块文章），三份首页 `<HomePortal />` 保持 `layout:doc` 以保留 `#doc-top` 广告位；文案统一：「按板块浏览」→「金融科普」、「专题」→「资讯专题」（中英对等，英文 Financial Education / Insights）；合规：无荐股/预测/收益承诺、数字货币标注仅技术科普、保留免责声明入口；Node18 构建 + 本地预览验证通过 |
 | 2026-12-27 | 知识库新增「去 AI 痕迹 + 原创痕迹」通用写作要求 | 通过 | `ctx-compliance.md` 清单 #1 扩展并新增三·补7，`ctx-plan.md` 三模板要点/六合规红线同步；要求全站文章尽量去除套话、机械排比、空泛升华，适当增加真实可核验的亲算例子/来源日期/个人判断；强调原创痕迹须真实、不虚构数据或亲历，不借个人观点写成预测/买卖建议；本次仅更新知识库，未批量改写既有文章 |
 | 2026-12-27 | crypto 板块补 `hideAdContent:true` 并刷新 sitemap | 通过 | 为 `docs/{zh,en}/finance/crypto/` 4 页补 `hideAdContent:true`，随 commit `ce1a7229` 部署验证线上 crypto 页无广告位后，经 `ops.py sitemap --submit --force` 刷新两条 sitemap（主站 43 URL 合规自查通过，akshare 子站）；GSC `lastSubmitted`/`lastDownloaded` 均更新至 2026-12-27T09:19Z；同步更新 `ctx-compliance.md`/`ops.py` 中 crypto 待处理表述为已解决 |
+| 2026-12-27 | P0 可索引化（SEO head / 内链 / sitemap 去重 / akshare noindex / 广告位 SPA 修正 / ops.py inspect） | 通过（附遗留项） | 全站注入 canonical+hreflang+JSON-LD、板块页与文章页内链自动生成、主站 sitemap 42 URL 且剔除重复首页、`document/akshare` 整站 noindex 停止提交、广告位随真实 PV 重建；实测 `/finance/` 收录率 0%（非合规问题，属未部署+未被发现）；本地 Node18 构建通过但**未提交未部署**；遗留：语言切换器在 `/zh/` 页生成 `/en/zh/...` 死链 |
 
 ## 十一、旧站点残留清理（2026-12-27 完成）
 - 目标：彻底删除旧「聚合文档与资讯」站点残留，仅保留新金融博客 + AKShare 数据工具，解决编译慢与合规遗留风险。
@@ -125,3 +126,58 @@
 - 同步清理：`deploy-with-push.yml` 仅保留 `build:document:akshare`；`package.json` 移除 collect:* 与非金融 build:document:*；`robots.txt` 仅留主站+akshare sitemap；`config.js` 移除 sitemap 过滤（全站均为合规内容）。
 - 效果：主站 `vitepress build docs` 从约 8 分钟降至 **8.86s**；sitemap 37 个 URL；`document/akshare` 子站构建 26.41s 正常。
 - 合规遗留风险（历史采集内容仍被构建发布、push workflow 构建非金融子站等）随之全部消除。
+
+## 十二、增长与变现路线（2026-12-27 规划，分阶段 Gate）
+
+> 第五节 P1–P3 为粗粒度阶段；本节是可执行的分阶段路线，顺序不可颠倒。
+
+**收益模型**：`收益 = 搜索展现 × CTR × 落地页 PV × 广告展示率 × eCPM ÷ 1000`。
+**基线证据**（`ops/2026-12-27.md`）：近 30 天 GSC 展现 98 / 点击 0，且展现全部来自已下线的历史页；`/zh/finance/*` 零曝光；sitemap `indexed=0`；AdSense 全年 0 展示 0 收益。
+→ 当前瓶颈在**收录**，不在内容数量、更不在广告位；在「有点击」之前做任何广告优化都是零收益。
+
+### P0 可索引化（当前最高杠杆）——2026-12-27 已全部落地（未提交/未部署）
+| # | 动作 | 落点 |
+|---|------|------|
+| 1 | ✅ 收录体检：`ops.py inspect`（URL Inspection API）批量查收录，实测 `/finance/` 30 条 URL **收录率 0%**（多为「Google 无法识别此网址」），快照 `snapshots/index_status_20261227.json` | `bin/ops.py` |
+| 2 | ✅ `transformHead` 统一注入 canonical、hreflang（zh-CN↔en↔x-default）、og/twitter、JSON-LD（文章 `Article`，其余 `WebSite`）；`/zh/` 与 `/` 重复页 canonical 归并到 `/` 并从 sitemap 剔除（42 URL） | `docs/.vitepress/config.js` |
+| 3 | ✅ 内链自动化：板块页 `<SectionArticles section="x" />`、文章页 `#doc-footer-before` 注入「相关阅读」，均由 `createContentLoader` 数据生成（替代手写列表） | `src/components/{Section,Related}Articles.vue`、`ThemeLayout.vue` |
+| 4 | ✅ sitemap 去重 + robots 只声明主站一条；`document/akshare` 整站 `noindex, follow`（重复镜像，不再提交其 sitemap） | `config.js` / `robots.txt` / `document/akshare/.vitepress/config.ts` |
+| 5 | ✅ 广告位 SPA 重建：`ThemeLayout.vue` 加 `:key="'top-' + route.path"`；`GoogleAdsense.vue` 去掉模板内重复引脚本，改为 `onMounted` 单次 push + status 守卫 | `src/components/*.vue` |
+| 6 | ⚠️ 未修（已知遗留）：VitePress 语言切换器在 `/zh/...` 页生成 `/en/zh/...` 死链（root locale 与 `/zh/` 前缀不匹配），需隐藏内置切换器或改为显式对应页链接 | `ThemeLayout.vue` / `configs` |
+
+**Gate 0**：sitemap 重新提交后，`/zh/finance/*` 收录率 ≥80%，且 GSC 出现 ≥1 条金融相关 query 的展现。
+
+### P1 内容集群（决定流量天花板：7 篇 → 40 篇）
+- 选题三条线：① 概念与口径长尾（PE 三种口径、ETF 折溢价、保证金怎么算…）；② **AKShare 公开数据的历史统计 + 方法演示**（红线 7 允许：历史数据客观描述 + 方法教学，每篇标数据来源与抓取日期）；③ 工具/口径类（三张表勾稽、指数编制与调仓、费后收益计算，易获外链）。
+- 集群结构：每板块 1 篇 pillar（1500–2500 字，即 hub 页正文）+ 6–10 篇长尾（1200–2000 字），簇内互链。
+- 单篇硬门槛（缺一不发）：≥1500 字；1 个自算示例（来源+日期）；1 张自制表/图；FAQ 3 条；≥3 条站内链接；风险提示；无预测/点位。
+- 中英策略：**zh 优先**，en 仅对 pillar 做人工级翻译，避免机翻痕迹拖累 E-E-A-T。
+
+**Gate 1**：累计 ≥40 篇合规内容；GSC 30 天点击 ≥50，且 ≥10 个 query 有展现。
+
+### P2 点击率与会话深度（同流量下倍增收益）
+1. 对位置 5–20、展现 ≥30 的页重写 title/description，观察 28 天 CTR。
+2. 会话深度：相关阅读、系列导航、专题聚合、站内搜索落地页 → 目标 PV/UV ≥1.5。
+3. 广告结构：长文第 2 屏加 in-article 单元、文末加单元，做 2 周 AB 对照 RPM；顶部单元保留但监测误点；crypto/合规/支持页继续 `hideAdContent`。
+4. 移动端速度与 CLS（中文金融长尾多为移动端）。
+
+**Gate 2**：30 天点击 ≥300、PV/UV ≥1.5、AdSense 出现稳定非零收益。
+
+### P3 放量、复利与多元
+1. 周复盘机制：`ops.py` 周报（GSC page 级 + AdSense page 级），按「展现→CTR→PV→RPM」四段定位瓶颈，结论写 `ops/`。
+2. 旧文加厚优先于新写：每季把位置 11–30 的页补数据/FAQ/内链。
+3. 数据专题模板化复用（换品种/周期），但每篇必须有独立分析，**严禁纯程序化换标题**（YMYL 最大雷区）。
+4. 白帽分发：GitHub 仓库说明、知乎/掘金等平台摘要 + 回流链接；AKShare 数据工具教程页可自然获链。
+5. 变现多元暂缓：Ezoic/Mediavine 门槛约 10 万 PV/月，未达标前只提升 eCPM 与题材，不接第三方广告网络。
+
+**Gate 3**：稳定 1000+ PV/天，收益进入可预测区间，按月复盘 RPM 与合规。
+
+### 待决策项
+- **D1 AKShare 文档镜像**：45 个 URL 常年 `indexed=0` 且与官方文档重复（薄/重复内容），建议整站 `noindex`，把权重集中到原创；后续用「AKShare 数据说明 + 原创示例」页替代。
+- **D2 en 版本**：短期 `noindex` 或仅 pillar 人工翻译，待中文起量再放开。
+- **D3 产能**：每周 5 篇是成败变量；人力不足则降为每周 2 篇、每篇 2500 字 + 数据图，宁少勿滥。
+
+### 预期与风险
+- 中文金融内容 RPM 约 $1–3/1000 PV 属正常，1000 PV/天 ≈ 每月数十美元量级；收益在流量起量前近似为零，需按此设定投入预期。
+- 合规仍是最大风险：程序化数据页、批量 AI 内容、任何「预测/点位/收益」表述都可能触发拒审或封号。
+

@@ -1,6 +1,80 @@
 
 const configEn=require("./configs/config-en.js")
 const configZh=require("./configs/config-zh.js")
+
+const SITE_URL = 'https://xlxm.cn'
+const SITE_NAME_ZH = '金融小馆'
+const SITE_NAME_EN = 'Jinrong Xiaoguan'
+
+// 构建产物路径：index.md → 目录式 URL，其余 → .html（本站 cleanUrls 未开启）
+function toPath(relativePath) {
+  let p = '/' + String(relativePath || 'index.md').replace(/\.md$/, '')
+  if (p.endsWith('/index')) p = p.slice(0, -'index'.length)
+  else p += '.html'
+  return p
+}
+
+// 统一注入 canonical / hreflang / og / JSON-LD，避免逐页手写
+function buildSeoHead({ pageData }) {
+  const rel = pageData.relativePath || 'index.md'
+  const path = toPath(rel)
+  const isEn = rel.startsWith('en/')
+  const fm = pageData.frontmatter || {}
+  const desc = pageData.description || fm.description || ''
+  const title = fm.title || pageData.title || (isEn ? SITE_NAME_EN : SITE_NAME_ZH)
+
+  // /zh/ 与 / 内容完全相同，统一指向根路径，避免重复首页
+  const canonical = SITE_URL + (path === '/zh/' ? '/' : path)
+  const isHome = path === '/' || path === '/zh/' || path === '/en/'
+  const zhHref = isHome ? SITE_URL + '/' : (isEn ? SITE_URL + '/zh' + path.slice(3) : SITE_URL + path)
+  const enHref = isEn ? SITE_URL + path : SITE_URL + (isHome ? '/en/' : '/en' + path.slice(3))
+
+  const isArticle = !!fm.date && /^\/(zh|en)\/finance\//.test(path)
+  const modified = pageData.lastUpdated ? new Date(pageData.lastUpdated).toISOString() : undefined
+
+  const head = [
+    ['link', { rel: 'canonical', href: canonical }],
+    ['link', { rel: 'alternate', hreflang: 'zh-CN', href: zhHref }],
+    ['link', { rel: 'alternate', hreflang: 'en', href: enHref }],
+    ['link', { rel: 'alternate', hreflang: 'x-default', href: zhHref }],
+    ['meta', { property: 'og:type', content: isArticle ? 'article' : 'website' }],
+    ['meta', { property: 'og:site_name', content: isEn ? SITE_NAME_EN : SITE_NAME_ZH }],
+    ['meta', { property: 'og:title', content: title }],
+    ['meta', { property: 'og:description', content: desc }],
+    ['meta', { property: 'og:url', content: canonical }],
+    ['meta', { property: 'og:locale', content: isEn ? 'en_US' : 'zh_CN' }],
+    ['meta', { name: 'twitter:card', content: 'summary' }],
+    ['meta', { name: 'twitter:title', content: title }],
+    ['meta', { name: 'twitter:description', content: desc }],
+  ]
+
+  if (isArticle) {
+    head.push(['meta', { property: 'article:published_time', content: String(fm.date) }])
+    if (modified) head.push(['meta', { property: 'article:modified_time', content: modified }])
+  }
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': isArticle ? 'Article' : 'WebSite',
+    name: isArticle ? undefined : (isEn ? SITE_NAME_EN : SITE_NAME_ZH),
+    headline: isArticle ? title : undefined,
+    description: desc,
+    url: canonical,
+    inLanguage: isEn ? 'en-US' : 'zh-CN',
+  }
+  if (isArticle) {
+    jsonLd.datePublished = String(fm.date)
+    if (modified) jsonLd.dateModified = modified
+    jsonLd.mainEntityOfPage = { '@type': 'WebPage', '@id': canonical }
+    jsonLd.author = { '@type': 'Organization', name: SITE_NAME_ZH, url: SITE_URL }
+    jsonLd.publisher = { '@type': 'Organization', name: SITE_NAME_ZH, url: SITE_URL }
+    jsonLd.isAccessibleForFree = true
+  }
+  Object.keys(jsonLd).forEach((k) => { if (jsonLd[k] === undefined) delete jsonLd[k] })
+  head.push(['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd)])
+
+  return head
+}
  
  
 module.exports = {
@@ -129,9 +203,13 @@ module.exports = {
       provider: 'local'
     }
   },
+  transformHead: buildSeoHead,
   sitemap: {
-    hostname: 'https://xlxm.cn'
-    // 全部内容均为本站金融博客（中/英），无需过滤
+    hostname: SITE_URL,
+    // /zh/ 与 / 内容重复，仅保留根路径，避免同页两个 URL 竞争
+    transformItems(items) {
+      return items.filter((i) => !/^\/?zh(\/index\.html)?\/?$/.test(String(i.url)))
+    }
   }
 }
 

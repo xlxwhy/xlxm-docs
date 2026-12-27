@@ -12,7 +12,7 @@ keywords: 数字货币, 区块链, 钱包安全, 合规, 加密资产科普
 
 ## 文章列表
 
-- [区块链与钱包安全科普](/zh/finance/crypto/crypto-basics)：分布式账本、公私钥与助记词、常见安全风险
+<SectionArticles section="crypto" />
 
 ## 合规与风险提示
 

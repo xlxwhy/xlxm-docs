@@ -26,6 +26,9 @@ export default defineConfig({
 
   /* prettier-ignore */
   head: [ 
+    // 本站为第三方文档镜像（与官方文档重复、长期零收录），整站不参与搜索收录，
+    // 仅作为主站「数据工具」入口保留，权重集中给主站原创内容。
+    ['meta', { name: 'robots', content: 'noindex, follow' }],
  
 
     // <!-- Clarity tracking code for https://xlxf.cn/ -->

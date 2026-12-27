@@ -11,6 +11,6 @@ Precious metals (gold, silver, platinum-group metals) carry industrial, monetary
 
 ## Articles
 
-- [Gold Pricing & Drivers](/en/finance/metal/gold-basics): attributes, pricing mechanism, key drivers and instrument comparison
+<SectionArticles section="metal" />
 
 > **Risk Notice**: Educational only, **not investment advice**, no price forecasts. See [Disclaimer](/en/site/disclaimer).

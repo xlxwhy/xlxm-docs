@@ -11,7 +11,7 @@ keywords: 贵金属, 黄金, 白银, 金价, 黄金ETF, 避险
 
 ## 文章列表
 
-- [黄金定价与影响因素](/zh/finance/metal/gold-basics)：黄金的属性、价格影响因素与常见投资工具对比
+<SectionArticles section="metal" />
 
 ## 学习路径建议
 

@@ -11,6 +11,6 @@ A futures contract is a standardized agreement to buy or sell an underlying asse
 
 ## Articles
 
-- [Futures Contracts & Margin](/en/finance/futures/futures-basics): contract specs, margin and leverage, daily settlement, delivery and forced liquidation
+<SectionArticles section="futures" />
 
 > **Risk Notice**: Futures use margin and leverage and can lead to losses exceeding initial capital. Educational only, **not investment advice**. See [Disclaimer](/en/site/disclaimer).

@@ -9,12 +9,14 @@ E:\\xfile\\xdata\\content\\xlxm（--dir 可覆盖）。
   auth      一次性离线 OAuth，生成 credentials.json
   fetch     拉取 GSC + AdSense 运营数据快照（只读）
   sitemap   查看/提交 sitemap（带合规自查）
+  inspect   批量核对 sitemap URL 的收录状态（URL Inspection API，只读）
   api       通用 Google API 调用，免写新脚本
 
 示例：
   py bin/ops.py auth
   py bin/ops.py fetch --days 30
   py bin/ops.py sitemap --submit
+  py bin/ops.py inspect --match /zh/finance/
   py bin/ops.py api GET /webmasters/v3/sites
 """
 import argparse
@@ -39,6 +41,9 @@ ADSENSE_BASE = "https://adsense.googleapis.com/v2"
 
 SITEMAPS = [
     "https://xlxm.cn/sitemap.xml",
+]
+# document/akshare 为第三方文档镜像，已整站 noindex，不再提交其 sitemap
+NOINDEX_SITEMAPS = [
     "https://xlxm.cn/document/akshare/sitemap.xml",
 ]
 DISALLOWED_PATH_PARTS = ["/zh/news/", "/zh/article/", "/zh/document/"]
@@ -341,6 +346,59 @@ def cmd_api(args):
         save_snapshot(args.dir, args.save, res)
 
 
+# ---------------- 子命令 inspect（URL Inspection：核对收录状态） ----------------
+INSPECT_API = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
+
+
+def local_sitemap_urls(repo_root):
+    path = os.path.join(repo_root, "docs/.vitepress/dist/sitemap.xml")
+    if not os.path.exists(path):
+        raise SystemExit("未找到本地 sitemap：%s（请先本地构建 vitepress build docs）" % path)
+    with open(path, "r", encoding="utf-8") as f:
+        return re.findall(r"<loc>(.*?)</loc>", f.read())
+
+
+def inspect_one(token, site_url, url):
+    res = api_request("POST", INSPECT_API, token, {
+        "inspectionUrl": url, "siteUrl": site_url, "languageCode": "zh-CN",
+    }) or {}
+    st = (res.get("inspectionResult") or {}).get("indexStatusResult") or {}
+    return {
+        "url": url,
+        "verdict": st.get("verdict", "-"),
+        "coverageState": st.get("coverageState", "-"),
+        "indexingState": st.get("indexingState", "-"),
+        "robotsTxtState": st.get("robotsTxtState", "-"),
+        "pageFetchState": st.get("pageFetchState", "-"),
+        "lastCrawlTime": st.get("lastCrawlTime", "-"),
+        "googleCanonical": st.get("googleCanonical", "-"),
+        "userCanonical": st.get("userCanonical", "-"),
+    }
+
+
+def cmd_inspect(args):
+    creds = load_credentials(args.dir)
+    token = refresh_access_token(creds)
+    site = pick_gsc_site(token, args.site_url)
+    urls = args.url or local_sitemap_urls(args.repo)
+    if args.match:
+        urls = [u for u in urls if re.search(args.match, u)]
+    if args.max:
+        urls = urls[:args.max]
+    if not urls:
+        raise SystemExit("没有待检查的 URL")
+    print("GSC 资源：%s\n待检查 URL：%d 条\n" % (site, len(urls)))
+    rows = [inspect_one(token, site, u) for u in urls]
+    for r in rows:
+        print("[%s] %s\n      覆盖=%s | 编制=%s | robots=%s | 抓取=%s | 上次抓取=%s" % (
+            r["verdict"], r["url"], r["coverageState"], r["indexingState"],
+            r["robotsTxtState"], r["pageFetchState"], r["lastCrawlTime"]))
+    passed = sum(1 for r in rows if r["verdict"] == "PASS")
+    print("\n汇总：已收录 %d / %d（收录率 %.0f%%）" % (passed, len(rows), passed * 100.0 / len(rows)))
+    stamp = dt.date.today().strftime("%Y%m%d")
+    save_snapshot(args.dir, "index_status_%s.json" % stamp, {"site_url": site, "rows": rows})
+
+
 # ---------------- 子命令 note（按天生成运营分析日志骨架，纯本地） ----------------
 def _latest_snapshot(private_dir, prefix):
     d = snapshot_dir(private_dir)
@@ -505,6 +563,15 @@ def build_parser():
     sp.add_argument("--base", choices=["gsc", "adsense"], help="显式指定 API 基址")
     sp.add_argument("--save", help="将响应存为私密目录下的文件名")
     sp.set_defaults(func=cmd_api)
+
+    sp = sub.add_parser("inspect", help="批量核对 sitemap URL 收录状态（URL Inspection API）")
+    add_common(sp)
+    sp.add_argument("--url", action="append", help="只检查指定 URL，可重复传入")
+    sp.add_argument("--match", help="用正则筛选本地 sitemap 中的 URL，如 /zh/finance/")
+    sp.add_argument("--max", type=int, default=0, help="最多检查条数（0 表示不限）")
+    sp.add_argument("--site-url")
+    sp.add_argument("--repo", default=DEFAULT_REPO)
+    sp.set_defaults(func=cmd_inspect)
 
     sp = sub.add_parser("note", help="从最新快照生成当天运营分析日志骨架（纯本地）")
     add_common(sp)

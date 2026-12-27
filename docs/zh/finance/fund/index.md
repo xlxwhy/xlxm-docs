@@ -11,8 +11,7 @@ keywords: 基金, 基金入门, 指数基金, ETF, 公募基金
 
 ## 文章列表
 
-- [基金分类与术语](/zh/finance/fund/fund-basics)：按投资标的与运作方式的分类，净值、份额、费率等概念
-- [指数基金与 ETF](/zh/finance/fund/index-etf)：被动跟踪机制、ETF 特点与主要差异
+<SectionArticles section="fund" />
 
 ## 学习路径建议
 

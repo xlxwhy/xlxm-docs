@@ -11,7 +11,7 @@ keywords: 期货, 期货入门, 保证金, 杠杆, 套期保值, 交割
 
 ## 文章列表
 
-- [期货合约与保证金](/zh/finance/futures/futures-basics)：标准化合约要素、保证金与杠杆、交割与强平机制
+<SectionArticles section="futures" />
 
 ## 学习路径建议
 

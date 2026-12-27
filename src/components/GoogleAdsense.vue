@@ -1,41 +1,36 @@
 <template>
     <div :class="'ad-container  ad-container-' + padding">
         <div class="ad-content">
-            <script async
-                src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6579111049316949"
-                crossorigin="anonymous"></script>
-            <!-- 模向广告 -->
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6579111049316949"
+            <!-- 模向广告；adsbygoogle.js 由 .vitepress/config.js 全局只加载一次 -->
+            <ins ref="slotEl" class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6579111049316949"
                 data-ad-slot="8705179855" data-ad-format="auto" data-full-width-responsive="true"></ins>
-            <component :is="'script'">
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            </component>
         </div>
     </div>
 </template>
-<script>
 
-export default {
-    props: {
-        padding: {
-            type: [String],
-            default: "article"
-        },
-    },
-    data() {
-        return {
-        }
-    },
-    components: {
-    },
-    mounted() {
-    },
-    methods: {
+<script setup>
+import { onMounted, ref } from 'vue'
 
+defineProps({
+    padding: {
+        type: String,
+        default: "article"
+    },
+})
+
+const slotEl = ref(null)
+
+// 合规：每个新建广告位只随真实页面导航 push 一次，禁止重复 push 或定时刷新
+onMounted(() => {
+    const el = slotEl.value
+    if (!el || el.dataset.adsbygoogleStatus) return
+    try {
+        ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+    } catch (e) {
+        // 广告脚本被拦截时不影响正文阅读
     }
-}
+})
 </script>
-
 
 <style lang="scss">
 .ad-container {

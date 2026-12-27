@@ -11,8 +11,7 @@ keywords: 股票, 股票入门, 市盈率, 市净率, A股
 
 ## 文章列表
 
-- [什么是股票](/zh/finance/stock/what-is-stock)：股票的本质、股东权利与基本特征
-- [市盈率 PE 与市净率 PB](/zh/finance/stock/pe-pb)：两种常用估值指标的定义、算法与局限
+<SectionArticles section="stock" />
 
 ## 学习路径建议
 

@@ -11,7 +11,6 @@ A stock represents an ownership claim in a company. This section covers basic co
 
 ## Articles
 
-- [What Is a Stock](/en/finance/stock/what-is-stock): nature of stocks, shareholder rights, primary vs secondary market
-- [P/E and P/B](/en/finance/stock/pe-pb): definitions, formulas and limitations
+<SectionArticles section="stock" />
 
 > **Risk Notice**: Educational only, **not investment advice** — no stock picks, no price forecasts, no return promises. See [Disclaimer](/en/site/disclaimer).
