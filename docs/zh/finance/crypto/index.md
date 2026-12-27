@@ -1,5 +1,6 @@
 ---
 layout: doc
+hideAdContent: true
 title: 数字货币
 description: 区块链与数字货币基础知识科普：技术原理、钱包安全与合规风险提示。仅作技术与合规科普，不构成投资建议，不涉及交易推广。
 keywords: 数字货币, 区块链, 钱包安全, 合规, 加密资产科普

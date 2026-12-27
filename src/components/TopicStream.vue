@@ -42,8 +42,8 @@ const items = computed(() => {
 
 const label = computed(() =>
   lang.value === 'en'
-    ? { title: 'Latest Topics', more: 'View all topics', empty: 'No topics yet.' }
-    : { title: '最新专题', more: '查看全部专题', empty: '暂无专题。' }
+    ? { title: 'Latest Insights', more: 'View all insights', empty: 'No insights yet.' }
+    : { title: '资讯专题', more: '查看全部资讯专题', empty: '暂无资讯专题。' }
 )
 </script>
 

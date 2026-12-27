@@ -40,7 +40,7 @@ description: 金融小馆金融科普总览：按板块收拢股票、基金、�
 ## 数据工具
 - [AKShare 开源金融数据接口文档](/document/akshare/document/tutorial.html){target="_self"}
 
-## 专题
+## 资讯专题
 
 <TopicStream :limit="10" />
 

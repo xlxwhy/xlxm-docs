@@ -1,5 +1,6 @@
 ---
 layout: doc
+hideAdContent: true
 title: Blockchain & Wallet Safety
 description: Distributed ledger principles, public/private keys, seed phrases, wallet types and security risks. Technical education only, not investment advice.
 keywords: blockchain, distributed ledger, consensus, private key, seed phrase, wallet safety

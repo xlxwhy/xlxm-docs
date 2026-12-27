@@ -1,6 +1,6 @@
 ---
 layout: doc
-title: All Topics
+title: Insights
 sidebar: false
 footer: true
 prev: false
@@ -9,7 +9,7 @@ hideAdContent: true
 description: All original topic articles on Jinrong Xiaoguan, listed newest first, covering cryptography, wallet safety and financial education. Not investment advice.
 ---
 
-# All Topics
+# Insights
 
 This page lists all original topics in reverse chronological order. Topics focus on **technical principles, mechanism explanations and method teaching**, and are not investment advice or trading guidance.
 

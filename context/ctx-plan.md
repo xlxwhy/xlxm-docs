@@ -32,7 +32,7 @@
 | 贵金属 | `docs/zh/finance/metal/` | 黄金定价逻辑、影响因素、参与工具 |
 | 数字货币 | `docs/zh/finance/crypto/` | 区块链原理、钱包安全、合规科普（**避免交易引导/币种推广**） |
 
-模板要点：frontmatter 含 `title`/`description`(SEO 摘要)/`keywords`/`date`；正文「概念→原理/算法→举例→风险提示→站内互链」；页脚固定「不构成投资建议」提示。
+模板要点：frontmatter 含 `title`/`description`(SEO 摘要)/`keywords`/`date`；正文「概念→原理/算法→举例→风险提示→站内互链」；页脚固定「不构成投资建议」提示。写作上不套死板模板：尽量去除 AI 痕迹（套话、机械排比、空泛升华），适当增加真实可核验的原创痕迹（亲算例子、具体来源与日期、个人判断与适用边界），详见 `ctx-compliance.md` 三·补7。
 
 ## 四、落地状态（2026-12-27 已完成 P0 合规与导航 + 初步填充）
 
@@ -71,6 +71,7 @@
 - 数字货币格外谨慎：仅技术与合规科普，禁止 ICO/交易所推广/挖矿/收益承诺；必要时该板块 `hideAdContent:true`。
 - 页面完整性：标题/正文/关于/联系/免责/隐私入口齐全；无死链、无空页。
 - 广告规范：不诱导点击、不伪装广告；保持 `ads.txt` 有效。
+- 写作风格：全站文章尽量去除 AI 痕迹、适当增加真实原创痕迹；不得虚构亲历/数据，也不得借「个人观点」写成预测或买卖建议，见 `ctx-compliance.md` 三·补7。
 
 ## 七、收益预期与风险
 
@@ -108,6 +109,8 @@
 | 2026-12-27 | 新增运营知识库（按天分析日志） | 通过 | 每日结论存私密 `E:\xfile\xdata\content\xlxm\ops\YYYY-MM-DD.md`（+ index.md/_template.md），由 `ops.py note` 生成骨架；规范见 `ctx-0009.md`，不含原始查询词/收益数值于公开仓库 |
 | 2026-12-27 | AKShare 子站站内链接相对化 + 广告刷新 | 通过 | `document/akshare/.vitepress/config.ts` sidebar `base` 由绝对 `https://xlxm.cn/...` 改为相对 `/document/`，消除外链新标签/图标、恢复 SPA 导航使 `:key=route.path` 广告位随真实 PV 刷新；nav 跨应用跳主站加 `target=_self`+`noIcon`；Node18 构建验证通过，见 `ctx-compliance.md` 三·补5 |
 | 2026-12-27 | 新增专题流 + 金融科普总览 + 首篇专题 | 通过 | 首页展示最近 10 个专题、nav 增「金融科普」「专题」入口；`docs/{zh,en}/finance/topics/` 存专题、`docs/{zh,en}/finance/index.md` 收拢零散科普文章；`docs/.vitepress/data/topics.data.mjs`（createContentLoader 按 frontmatter 自动按 lang/date 生成，新增专题无需手改首页/列表）+ `src/components/TopicStream.vue`；首篇「后量子密码与区块链钱包签名安全」纯技术科普设 `hideAdContent:true`；中英对等、Node18 构建 + 本地预览验证通过 |
+| 2026-12-27 | 导航收敛为「金融科普」下拉 + 重设计首页 | 通过 | `configs/config-{zh,en}.js` 将股票/基金/期货/贵金属/数字货币收进「金融科普」下拉，nav 减至 5 项，「资讯专题」为独立一级入口；新增 `src/components/HomePortal.vue`（Hero + 资讯专题在前 + 金融科普五大板块卡片在后 + 工具入口 + 风险提示）与 `docs/.vitepress/data/articles.data.mjs`（createContentLoader 按 lang/section 自动聚合板块文章），三份首页 `<HomePortal />` 保持 `layout:doc` 以保留 `#doc-top` 广告位；文案统一：「按板块浏览」→「金融科普」、「专题」→「资讯专题」（中英对等，英文 Financial Education / Insights）；合规：无荐股/预测/收益承诺、数字货币标注仅技术科普、保留免责声明入口；Node18 构建 + 本地预览验证通过 |
+| 2026-12-27 | 知识库新增「去 AI 痕迹 + 原创痕迹」通用写作要求 | 通过 | `ctx-compliance.md` 清单 #1 扩展并新增三·补7，`ctx-plan.md` 三模板要点/六合规红线同步；要求全站文章尽量去除套话、机械排比、空泛升华，适当增加真实可核验的亲算例子/来源日期/个人判断；强调原创痕迹须真实、不虚构数据或亲历，不借个人观点写成预测/买卖建议；本次仅更新知识库，未批量改写既有文章 |
 
 ## 十一、旧站点残留清理（2026-12-27 完成）
 - 目标：彻底删除旧「聚合文档与资讯」站点残留，仅保留新金融博客 + AKShare 数据工具，解决编译慢与合规遗留风险。

@@ -5,13 +5,18 @@ module.exports = {
   },
   lastUpdatedText: "Last Updated",
   nav: [
-    { text: 'Financial Education', link: '/en/finance/' },
-    { text: 'Topics', link: '/en/finance/topics/' },
-    { text: 'Stocks', link: '/en/finance/stock/' },
-    { text: 'Funds', link: '/en/finance/fund/' },
-    { text: 'Futures', link: '/en/finance/futures/' },
-    { text: 'Metals', link: '/en/finance/metal/' },
-    { text: 'Crypto', link: '/en/finance/crypto/' },
+    {
+      text: 'Financial Education',
+      items: [
+        { text: 'Overview', link: '/en/finance/' },
+        { text: 'Stocks', link: '/en/finance/stock/' },
+        { text: 'Funds', link: '/en/finance/fund/' },
+        { text: 'Futures', link: '/en/finance/futures/' },
+        { text: 'Metals', link: '/en/finance/metal/' },
+        { text: 'Crypto', link: '/en/finance/crypto/' },
+      ]
+    },
+    { text: 'Insights', link: '/en/finance/topics/' },
     // Internal sub-site, not an external link; target=_self avoids SPA 404
     { text: 'Data Tools', link: '/document/akshare/document/tutorial.html', target: '_self' },
     { text: 'Support', link: '/en/site/support' },

@@ -1,5 +1,6 @@
 ---
 layout: doc
+hideAdContent: true
 title: 区块链与钱包安全科普
 description: 区块链分布式账本原理、公私钥与助记词机制、钱包类型及常见安全风险的知识科普，不构成投资建议，不涉及交易推广。
 keywords: 区块链, 分布式账本, 共识机制, 公钥, 私钥, 助记词, 钱包安全

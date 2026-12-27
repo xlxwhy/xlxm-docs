@@ -1,5 +1,6 @@
 ---
 layout: doc
+hideAdContent: true
 title: Crypto
 description: Blockchain and digital asset technology and compliance education only. No trading promotion, not investment advice.
 keywords: blockchain, wallet safety, compliance, crypto education

@@ -40,7 +40,7 @@ This is a personal project focused on **pure technical analysis based on market 
 ## Data Tools
 - [AKShare Open-Source Financial Data API Docs](/document/akshare/document/tutorial.html){target="_self"}
 
-## Topics
+## Insights
 
 <TopicStream :limit="10" />
 
