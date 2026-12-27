@@ -210,11 +210,17 @@ module.exports = {
   sitemap: {
     hostname: SITE_URL,
     // /zh/ 与 / 内容重复，仅保留根路径；en 站整体 noindex，不再进入 sitemap
+    // 同时清掉条目上的 alternateLinks（VitePress 会自动写入指向 /en/ 的 hreflang）
     transformItems(items) {
-      return items.filter((i) => {
-        const u = String(i.url)
-        return !/^\/?zh(\/index\.html)?\/?$/.test(u) && !/^\/?en(\/|$)/.test(u)
-      })
+      return items
+        .filter((i) => {
+          const u = String(i.url)
+          return !/^\/?zh(\/index\.html)?\/?$/.test(u) && !/^\/?en(\/|$)/.test(u)
+        })
+        .map((i) => {
+          delete i.links
+          return i
+        })
     }
   }
 }
