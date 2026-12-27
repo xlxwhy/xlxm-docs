@@ -1,89 +1,69 @@
 # 最新资讯  
-## 阿琳娜_萨巴伦卡   
-Aryna Siarhiejeŭna Sabalenka is a Belarusian professional tennis player. She is a former world No. 1 in both singles and doubles by the Women's Tennis Association (WTA). Sabalenka has won two major singles titles, at the 2023 and 2024 Australian Opens, and two major doubles titles, at the 2019 US Open and the 2021 Australian Open, both partnering with Elise Mertens. She has won 21 career titles in total, 15 in singles and six in doubles.Sabalenka was relatively unknown until 2017, when together with Aliaksandra Sasnovich they led the Belarus Fed Cup team to a runner-up finish, despite both of them being ranked outside the top 75 at the time. She finished both 2018 and 2019 ranked No. 11 in the world in singles. Following two major singles semifinal appearances in 2021, Sabalenka peaked at the world No. 2 ranking, but struggled to consistently maintain that success in 2022. In 2023, she won her first major singles title at the Australian Open, reached the semifinals at all four major tournaments, and obtained the world No. 1 ranking, being named the ITF World Champion for the season.Sabalenka also began playing doubles regularly in 2019. With Mertens as her partner, she completed the Sunshine Double by winning the two Premier Mandatory tournaments in March, the Indian Wells Open and the Miami Open. After the US Open doubles title later in the year, she also qualified for the WTA Finals for the first time. With the 2021 Australian Open doubles title, she became the world No. 1 in the discipline.Sabalenka has a very aggressive style of play, often accumulating high numbers of winners and unforced errors. With her height, she also has a very powerful serve.   
+## Google_Chrome   
+Google Chrome is a web browser developed by Google. It was first released in 2008 for Microsoft Windows, built with free software components from Apple WebKit and Mozilla Firefox. Versions were later released for Linux, macOS, iOS, iPadOS, and also for Android, where it is the default browser. The browser is also the main component of ChromeOS, where it serves as the platform for web applications.   
 
-Aryna Siarhiejeŭna Sabalenka是白俄罗斯职业网球运动员。她是前女子网球协会(WTA)单打和双打世界排名第一的选手。萨巴伦卡在2023年和2024年澳大利亚网球公开赛上赢得了两次主要单打冠军，在2019年美国网球公开赛和2021年澳大利亚网球公开赛上赢得了两次主要双打冠军，这两次都是与埃莉斯·默滕斯合作。萨巴伦卡总共赢得了21个职业生涯冠军，其中15个是单打冠军，6个是双打冠军。直到2017年，萨巴伦卡还相对默默无闻，当时他们与阿利亚克桑德拉·萨斯诺维奇一起带领白俄罗斯联邦杯球队获得亚军，尽管他们当时都排在前75名之外。她在2018年和2019年的单打世界排名都是第11位。在2021年两次出现在单打半决赛之后，萨巴伦卡在世界排名第二的位置上达到了顶峰，但在2022年一直难以保持这一成功。2023年，她在澳大利亚网球公开赛上赢得了自己的第一个大单打冠军，在所有四大赛事中都进入了半决赛，并获得了世界排名第一，被评为ITF当季世界冠军。萨巴伦卡也从2019年开始定期打双打。与默滕斯搭档，她完成了阳光双打，赢得了3月份的两项顶级强制性锦标赛，印第安威尔斯公开赛和迈阿密公开赛。在今年晚些时候获得美国网球公开赛双打冠军后，她也第一次获得了进入WTA总决赛的资格。凭借2021年澳大利亚网球公开赛双打冠军，萨巴伦卡成为该项目的世界排名第一。萨巴伦卡的打法非常咄咄逼人，经常积累大量的获胜者和非受迫性失误。以她的身高，她的发球也非常有力。   
+Google Chrome是谷歌开发的网络浏览器。它于2008年首次在Microsoft Windows上发布，采用Apple WebKit和Firefox的免费软件组件构建。后来发布了适用于Linux、macOS、iOS、iPadOS以及Android（它是默认浏览器）的版本。该浏览器也是ChromeOS的主要组件，它充当Web应用程序的平台。   
 
-阅读延伸[50222577]: [https://en.wikipedia.org/wiki/Aryna_Sabalenka](https://en.wikipedia.org/wiki/Aryna_Sabalenka)   
+阅读延伸[19133401]: [https://en.wikipedia.org/wiki/Google_Chrome](https://en.wikipedia.org/wiki/Google_Chrome)   
 
-## 阿曼达_阿尼西莫娃   
-Amanda Kay Victoria Anisimova is an American professional tennis player. She has a career-high singles ranking of world No. 7, achieved on 14 July 2025. Anisimova has won three WTA Tour titles, including a WTA 1000 event at the Qatar Ladies Open. Her best performance at the majors is a runner-up finish at the 2025 Wimbledon Championships.   
+## 女子板球世界杯   
+The ICC Women's Cricket World Cup is the quadrennial international championship of the One Day International format with 50 overs per team. It is organised by the International Cricket Council.   
 
-阿曼达·凯·维多利亚·阿尼西莫娃是一位美国职业网球运动员。她于2025年7月14日获得了职业生涯最高的单打排名，世界排名第七。阿尼西莫娃赢得了三项WTA巡回赛冠军，其中包括卡塔尔女子公开赛的WTA 1000赛事。她在大满贯赛事中的最佳表现是在2025年温布尔登锦标赛上获得亚军。   
+ICC女子板球世界杯是四年一度的单日国际锦标赛，每队有50场比赛。它由国际板球理事会组织。   
 
-阅读延伸[50729960]: [https://en.wikipedia.org/wiki/Amanda_Anisimova](https://en.wikipedia.org/wiki/Amanda_Anisimova)   
+阅读延伸[3977980]: [https://en.wikipedia.org/wiki/Women's_Cricket_World_Cup](https://en.wikipedia.org/wiki/Women's_Cricket_World_Cup)   
 
-## AJ_Lee   
-April Jeanette Mendez is an American professional wrestler, author and screenwriter. As of September 2025, she is signed to WWE, where she performs on the Raw brand under the ring name AJ Lee.   
+## 黛安_拉德   
+Rose Diane Ladd was an American actress. With a career spanning over 70 years, she appeared in over 200 films and television shows, receiving three Academy Award nominations for her roles in Alice Doesn't Live Here Anymore (1974), Wild at Heart (1990), and Rambling Rose (1991), the first of which won her a BAFTA Award. She was also nominated for three Primetime Emmy Awards and four Golden Globe Awards, winning one for her role in the sitcom Alice (1980–1981).   
 
-阿普丽尔·珍妮特·门德斯是一位美国职业摔跤手、作家和编剧。截至2025年9月，她与WWE签约，以AJ Lee的戒指名称在Raw品牌上表演。   
+罗斯·黛安·拉德是一位美国女演员。她的职业生涯跨越了70多年，出演了200多部电影和电视节目，凭借在《爱丽丝不再住在这里》（Alice Doesnt Live Here Anymore）（1974）、《狂野的心》（Wild at Heart）（1990）和《漫步的玫瑰》（1991）中的角色获得了三项奥斯卡提名，其中第一部为她赢得了英国电影和电视艺术学院奖。她还获得了三项黄金时段艾美奖和四项金球奖提名，其中凭借在情景喜剧《爱丽丝》（Alice，1980-1981）中的角色获得了一项提名。   
 
-阅读延伸[36618625]: [https://en.wikipedia.org/wiki/AJ_Lee](https://en.wikipedia.org/wiki/AJ_Lee)   
+阅读延伸[239664]: [https://en.wikipedia.org/wiki/Diane_Ladd](https://en.wikipedia.org/wiki/Diane_Ladd)   
 
-## 凯瑟琳，肯特郡公爵夫人   
-Katharine, Duchess of Kent, was a member of the British royal family. She was married to Prince Edward, Duke of Kent, a grandson of King George V.   
+## 佐兰_马姆达尼   
+Zohran Kwame Mamdani is an American politician who has served since 2021 as a member of the New York State Assembly from the 36th district, based in Queens. A member of the Democratic Party and the Democratic Socialists of America, he is the Democratic nominee for mayor of New York City in the 2025 election.   
 
-肯特公爵夫人凯瑟琳是英国王室成员。她嫁给了乔治五世国王的孙子肯特公爵爱德华王子。   
+佐兰·夸梅·马姆达尼（Zohran Kwame Mamdani）是一位美国政治家，自2021年以来一直担任纽约州议会议员，来自皇后区第36选区。他是民主党和美国民主社会主义者的成员，是2025年纽约市市长选举的民主党候选人。   
 
-阅读延伸[381923]: [https://en.wikipedia.org/wiki/Katharine%2C_Duchess_of_Kent](https://en.wikipedia.org/wiki/Katharine%2C_Duchess_of_Kent)   
+阅读延伸[64618347]: [https://en.wikipedia.org/wiki/Zohran_Mamdani](https://en.wikipedia.org/wiki/Zohran_Mamdani)   
 
-## _招魂：_最后_仪式   
-The Conjuring: Last Rites is a 2025 American supernatural horror film directed by Michael Chaves and written by Ian Goldberg, Richard Naing, and David Leslie Johnson-McGoldrick. Based on the true-life investigations of the Smurl haunting made by the Warrens through an original story co-authored by James Wan and Johnson-McGoldrick, the film stars Patrick Wilson and Vera Farmiga, who reprise their roles as paranormal investigators and authors Ed and Lorraine Warren, along with Mia Tomlinson and Ben Hardy. It is the sequel to The Conjuring: The Devil Made Me Do It (2021), and is the ninth and final installment of the first phase of The Conjuring Universe. Chaves returns as director from the previous film, and James Wan and Peter Safran return to produce.   
+## 2025年_纽约_纽约_城市_市长_选举   
+An election for the mayor of New York City is scheduled for November 4, 2025. Running in the election are Democratic state assemblyman Zohran Mamdani, Republican activist Curtis Sliwa, and independent former governor Andrew Cuomo. The winner will succeed Democratic incumbent Eric Adams.   
 
-招魂：《最后的仪式》是一部2025年的美国超自然恐怖电影，由迈克尔·查韦斯执导，伊恩·戈德堡、理查德·纳恩和大卫·莱斯利·约翰逊-麦戈德里克编剧。电影明星帕特里克·威尔逊和维拉·法米加根据沃伦夫妇通过詹姆斯·万和约翰逊-麦戈德里克共同创作的原创故事对蓝精灵闹鬼的真实生活调查，他们再次扮演超自然现象调查员和作家埃德和洛林·沃伦，以及米娅·汤姆林森和本·哈迪。这是《招魂：魔鬼让我这么做》（2021年）的续集，也是《招魂宇宙》第一阶段的第九部也是最后一部。查韦斯从上一部电影中回归导演，詹姆斯·万和彼得·萨夫兰回归制片。   
+纽约市市长选举定于2025年11月4日举行。参加选举的有民主党州议员佐兰·马姆达尼、共和党活动家柯蒂斯·斯利瓦和独立前州长安德鲁·科莫。获胜者将接替民主党现任议员埃里克·亚当斯。   
 
-阅读延伸[67894157]: [https://en.wikipedia.org/wiki/The_Conjuring%3A_Last_Rites](https://en.wikipedia.org/wiki/The_Conjuring%3A_Last_Rites)   
+阅读延伸[73831797]: [https://en.wikipedia.org/wiki/2025_New_York_City_mayoral_election](https://en.wikipedia.org/wiki/2025_New_York_City_mayoral_election)   
 
-## 肯特公爵爱德华王子   
-Prince Edward, Duke of Kent, is a member of the British royal family. The elder son of Prince George, Duke of Kent, and Princess Marina of Greece and Denmark, he is a grandson of King George V, nephew of Kings Edward VIII and George VI, and first cousin of Queen Elizabeth II. Edward's mother was also a first cousin of Prince Philip, Duke of Edinburgh, Elizabeth's husband, making him both a second cousin and first cousin once removed to King Charles III. He is 42nd in the line of succession to the British throne. Following the death of his wife, Katharine, Duchess of Kent, in September 2025, Edward became the oldest living member of the British royal family.    
+## 哈曼普雷特_考尔   
+Harmanpreet Kaur is an Indian cricketer who captains the India women's national team in all formats. Under her leadership, the team won the 2025 Women's Cricket World Cup against South Africa, on home soil and in her first World Cup as captain. She plays as an all-rounder. 
+In 2018, she became the first woman for India to score a century in a T20 International match. Kaur is the only Indian woman cricketer with more than 3,000 runs in T20Is. She is one of only three Indian women to score more than 3,000 runs in Women's ODI. 
+In 2019, during the series against South Africa, she became the first Indian cricketer to play in 100 international Twenty20 matches. In 2023, she became the first Indian cricketer—male or female—to appear in 150 T20 Internationals. She was also the first Indian woman to be named one of Wisden’s Five Cricketers of the Year and was the first Indian woman to be signed by an overseas T20 franchise, joining Sydney Thunder in Australia’s Women’s Big Bash League. 
+Under her captaincy, India achieved several historic victories, including their first bilateral ODI series win in England since 1999 in 2022, their first T20I series win against England in 2025, and their first-ever Test victory over Australia in women's cricket in 2023. 
+She plays for and captains Mumbai Indians in the Women's Premier League and made history by becoming the first captain in Women's Premier League history to lift multiple titles. 
+She was awarded the Arjuna Award in 2017.   
 
-肯特公爵爱德华王子是英国王室成员。他是肯特公爵乔治王子、希腊和丹麦玛丽娜公主的长子，国王乔治五世的孙子，国王爱德华八世和乔治六世的侄子，伊丽莎白二世女王的表弟。爱德华的母亲也是伊丽莎白丈夫爱丁堡公爵菲利普亲王的表弟，这使得他在被国王查理三世移交给后既是二表弟又是表弟。他是英国王位继承人中的第42位。2025年9月，他的妻子肯特公爵夫人凯瑟琳去世后，爱德华成为英国王室在世最年长的成员。   
+哈曼普雷特·考尔是一名印度板球运动员，担任印度女子国家队所有形式的队长。在她的领导下，球队在主场对阵南非的比赛中赢得了2025年女子板球世界杯冠军，这也是她作为队长的第一次参加世界杯。她扮演的是一名全能球员。 
+2018年，她成为印度第一位在T20国际比赛中获得一个世纪的女性。考尔是唯一一位在T20 I比赛中得分超过3，000次的印度女板球运动员。她是仅有的三名在女子ODI中得分超过3，000分的印度女性之一。 
+2019年，在对阵南非的系列赛中，她成为第一位参加100场Twenty 20国际比赛的印度板球运动员。2023年，她成为第一位出现在150场T20国际比赛中的印度板球运动员（无论男女）。她也是第一位被评为怀斯登年度五名板球运动员之一的印度女性，也是第一位被海外T20球队签约的印度女性，加入了澳大利亚女子大满贯联赛的悉尼雷霆队。 
+在她的队长任期内，印度取得了几场历史性的胜利，包括自1999年以来2022年在英格兰取得的首次双边ODI系列赛胜利、2025年首次T20 I系列赛战胜英格兰队，以及2023年在女子板球比赛中首次战胜澳大利亚队。 
+她在女子超级联赛中效力并担任孟买印第安人队队长，并成为女子超级联赛历史上第一位夺得多个冠军的队长，创造了历史。 
+2017年，她被授予阿诸那奖。   
 
-阅读延伸[280893]: [https://en.wikipedia.org/wiki/Prince_Edward%2C_Duke_of_Kent](https://en.wikipedia.org/wiki/Prince_Edward%2C_Duke_of_Kent)   
+阅读延伸[23335030]: [https://en.wikipedia.org/wiki/Harmanpreet_Kaur](https://en.wikipedia.org/wiki/Harmanpreet_Kaur)   
 
-## 詹尼克_罪人   
-Jannik Sinner is an Italian professional tennis player. He is currently ranked as the World No. 1 in singles by the Association of Tennis Professionals (ATP).
-Sinner has won 15 singles titles on the ATP Tour, including a Grand Slam title at the 2024 Australian Open and three Masters 1000 titles.   
+## 艾德·盖恩   
+Edward Theodore Gein, also known as "the Butcher of Plainfield" or "the Plainfield Ghoul", was an American murderer, suspected serial killer and body snatcher. Gein's crimes, committed around his hometown of Plainfield, Wisconsin, gathered widespread notoriety in 1957 after authorities discovered that he had exhumed corpses from local graveyards and fashioned keepsakes from their bones and skin. He also confessed to killing two women: tavern owner Mary Hogan in 1954, and hardware store owner Bernice Worden in 1957.   
 
-Jannik Sinner是一位意大利职业网球运动员。目前，他被职业网球协会（ATP）评为世界单打第一。
-Sinner在ATP巡回赛中赢得了15个单打冠军，其中包括2024年澳大利亚网球公开赛的大满贯冠军和三个大师赛1000冠军。   
+爱德华·西奥多·盖恩（Edward Theodore Gein），又名“普兰菲尔德屠夫”或“普兰菲尔德食尸鬼”，是一名美国杀人犯、疑似连环杀手和尸体抢夺者。吉恩的罪行发生在他的家乡威斯康星州普兰菲尔德附近，1957年当局发现他从当地墓地挖掘尸体并用尸体的骨头和皮肤制作纪念品后，他的罪行引起了广泛的恶名。他还承认杀害了两名女性：1954年的酒馆老板玛丽·霍根（Mary Hogan）和1957年的五金店老板伯尼斯·沃登（Bernice Worden）。   
 
-阅读延伸[60061043]: [https://en.wikipedia.org/wiki/Jannik_Sinner](https://en.wikipedia.org/wiki/Jannik_Sinner)   
+阅读延伸[71376]: [https://en.wikipedia.org/wiki/Ed_Gein](https://en.wikipedia.org/wiki/Ed_Gein)   
 
-## 巴吉_4   
-Baaghi 4 is a 2025 Indian Hindi-language action thriller film directed by A. Harsha in his Hindi film debut, and produced by Sajid Nadiadwala under Nadiadwala Grandson Entertainment. The film stars Tiger Shroff, Sanjay Dutt, Sonam Bajwa and Harnaaz Sandhu. It is the fourth installment in the Baaghi film series. It is an unofficial remake of the 2013 Tamil film Ainthu Ainthu Ainthu.   
+## Smriti_Mandhana   
+Smriti Mandhana is an Indian international cricketer and the vice-captain of the national team. She has the joint most international centuries and the second most ODI centuries. Mandhana has the second most runs in T20I and most fifty plus scores in the format. She is the first Indian woman to score a century in all formats. She holds the feat for the fastest ODI ton by an Indian, surpassing Virat Kohli's record.   
 
-《巴吉4》是一部2025年印度印地语动作惊悚电影，由A. Harsha在印地语电影处女作中，由Nadiadwala Grandson Entertainment旗下的Sajid Nadiadwala制作。这部电影由泰格·谢洛夫、桑杰·杜特、索纳姆·巴杰瓦和哈纳兹·桑杜主演。这是巴吉电影系列的第四部。这是2013年泰米尔电影《Ainthu Ainthu Ainthu》的非官方翻拍版。   
+Smriti Mandhana是印度国际板球运动员，也是国家队副队长。她拥有国际化最多的世纪和第二多的ODI世纪。Mandhana在T20 I中得分第二多，在该格式中得分最多50多分。她是第一位在所有形式上都获得百年成绩的印度女性。她保持着印度人ODI最快吨的壮举，超过了Virat Kohli的记录。   
 
-阅读延伸[78494249]: [https://en.wikipedia.org/wiki/Baaghi_4](https://en.wikipedia.org/wiki/Baaghi_4)   
-
-## 菲利克斯_奥格-阿利亚西姆   
-Félix Auger-Aliassime is a Canadian professional tennis player. He has a career-high singles ranking of No. 6, which he achieved on November 7, 2022, making him the second-highest-ranked Canadian man in ATP rankings history and the fourth-highest-ranked Canadian player in history. He has a career-high doubles ranking of No. 60, attained on November 1, 2021.   
-
-菲利克斯·奥格-阿利亚西姆是加拿大职业网球运动员。他于2022年11月7日获得了职业生涯最高的单打排名，成为ATP排名历史上排名第二的加拿大球员和历史上排名第四的加拿大球员。他于2021年11月1日获得了职业生涯最高的双打排名第60位。   
-
-阅读延伸[47705626]: [https://en.wikipedia.org/wiki/F%C3%A9lix_Auger-Aliassime](https://en.wikipedia.org/wiki/F%C3%A9lix_Auger-Aliassime)   
-
-## Lokah_Chapter_1：_Chandra   
-Lokah Chapter: 1 Chandra is a 2025 Indian Malayalam-language superhero film directed by Dominic Arun and produced by Dulquer Salmaan under his banner Wayfarer Films. Set as the first installment in the planned Wayfarer Cinematic Universe, the film stars Kalyani Priyadarshan, Naslen and Sandy, alongside Arun Kurian, Chandu Salimkumar, Nishanth Sagar, Raghunath Paleri, Vijayaraghavan, Nithya Shri and Sarath Sabha in supporting roles.   
-
-洛卡章：1 Chandra是一部2025年印度马来语超级英雄电影，由Dominic Arun执导，Dulquer Salmaan以Wayfarer Films的名义制作。这部电影是计划中的《Wayfarer Cinematic Universe》的第一部，由卡利亚尼·普里亚达山（Kalyani Priyadarshan）、纳斯伦（Naslen）和桑迪（Sandy）主演，以及阿伦·库里（Arun Kurian）、阿卢乌·萨利姆库马尔（Thomu Salimkumar）、尼尚思·萨加尔（Nishanthh Sagar）、拉古纳特·帕莱里（Raghunath Paleri）、维贾亚·拉加万（Vijayaraghavan）、尼蒂亚·什里（Nithya Shri）和萨拉特·萨巴（Sarath Sabha）担任配角。   
-
-阅读延伸[80228787]: [https://en.wikipedia.org/wiki/Lokah_Chapter_1%3A_Chandra](https://en.wikipedia.org/wiki/Lokah_Chapter_1%3A_Chandra)   
-
-## 星期三_（电视剧）   
-Wednesday is an American supernatural mystery comedy television series based on the character Wednesday Addams by Charles Addams. Created by Alfred Gough and Miles Millar, it stars Jenna Ortega as the titular character, with Gwendoline Christie, Riki Lindhome, Jamie McShane, Hunter Doohan, Percy Hynes White, Emma Myers, Joy Sunday, Georgie Farmer, Naomi J. Ogawa, Christina Ricci, and Moosa Mostafa appearing in supporting roles. Four out of the eight episodes of the first season were directed by Tim Burton, who also serves as executive producer. The first season revolves around Wednesday Addams, who attempts to solve a murder mystery at her new school.   
-
-《星期三》是一部美国超自然悬疑喜剧电视剧，根据查尔斯·亚当斯的《星期三·亚当斯》角色改编。该剧由阿尔弗雷德·高夫（Alfred Gough）和迈尔斯·米勒（Miles Millar）创作，珍娜·奥尔特加（Jenna Ortega）饰演名义角色，格温多琳·克里斯蒂（Gwendoline Christie）、里基·林德霍姆（Riki Lindhomome）、杰米·麦克肖恩（Jamie McShane）、亨特·杜汉（Hunter Doohan）、珀西·海因斯·怀特（Percy Hynes White）、艾玛·迈尔斯（Emma Myers）、乔伊·桑迪（Joy Sunday）、乔吉·法默（Georgie Farmer）、娜奥米·J·Ogawa、克里斯蒂娜·里奇（Christina Ricci）和穆萨·穆斯塔法（Moosa Mostafa）担任配角。第一季的八集中有四集由蒂姆·伯顿执导，他也担任执行制片人。第一季围绕周三·亚当斯展开，她试图在新学校解开谋杀案之谜。   
-
-阅读延伸[66740629]: [https://en.wikipedia.org/wiki/Wednesday_(TV_series)](https://en.wikipedia.org/wiki/Wednesday_(TV_series))   
-
-## 卡洛_Acutis   
-Carlo Acutis was a British-born Italian student celebrated for his devotion to the Eucharist and his use of digital media to promote Catholic devotion. Born in London and raised in Milan, he created a website documenting Eucharistic miracles and Marian apparitions. Diagnosed with leukemia, he died at age fifteen. Beatified by the Catholic Church in 2020, he is regarded as a model for young believers and is scheduled to be canonized as a saint on 7 September 2025. Acutis is often referred to as the "first millennial saint".   
-
-卡洛·阿库蒂斯（Carlo Acutis）是一名出生于英国的意大利学生，因对圣餐的奉献和使用数字媒体促进天主教奉献而闻名。他出生于伦敦，在米兰长大，创建了一个记录圣餐奇迹和玛丽安幽灵的网站。他被诊断出患有白血病，于十五岁去世。他于2020年受到天主教会的祝福，被视为年轻信徒的典范，并计划于2025年9月7日被封为圣人。阿库蒂斯经常被称为“第一个千年圣人”。   
-
-阅读延伸[53974686]: [https://en.wikipedia.org/wiki/Carlo_Acutis](https://en.wikipedia.org/wiki/Carlo_Acutis)   
+阅读延伸[42419782]: [https://en.wikipedia.org/wiki/Smriti_Mandhana](https://en.wikipedia.org/wiki/Smriti_Mandhana)   
 
 ## 死亡_in_2025   
 The following notable deaths occurred in 2025. Names are reported under the date of death, in alphabetical order. A typical entry reports information in the following sequence:Name, age, country of citizenship at birth, subsequent nationality, what subject was noted for, cause of death, and a reference.   
@@ -92,52 +72,80 @@ The following notable deaths occurred in 2025. Names are reported under the date
 
 阅读延伸[75715266]: [https://en.wikipedia.org/wiki/Deaths_in_2025](https://en.wikipedia.org/wiki/Deaths_in_2025)   
 
-## 乔治·阿玛尼   
-Giorgio Armani was an Italian fashion designer, known best for his eponymous company Armani. Initially gaining prominence for his work with fashion house Cerruti 1881, he established his own company Armani in 1975, and it subsequently diversified into music, sport, and luxury hotels. By 2001, Armani had achieved widespread acclaim as the most successful designer of Italian origin, and he was widely credited with pioneering red carpet fashion. At the time of his death, his empire was valued at more than $12.1 billion.   
+## 他妈   
+Fuck is profanity in the English language that often refers to the act of sexual intercourse, but is also commonly used as an intensifier or to convey disdain. While its origin is obscure, it is usually considered to be first attested to around 1475. In modern usage, the term fuck and its derivatives are used as a noun, a verb, an adjective, an infix, an interjection or an adverb. There are many common phrases that employ the word as well as compounds that incorporate it, such as motherfucker and fuck off.   
 
-Giorgio Armani是一位意大利时装设计师，以其著名的Armani公司而闻名。最初，他因与Cerruti 1881时装公司的合作而声名鹊起，1975年，他成立了自己的公司Armani，随后涉足音乐、运动和豪华酒店。到2001年，阿玛尼已经获得了广泛的赞誉，成为意大利最成功的设计师，他被广泛认为是红地毯时尚的先驱。在他去世时，他的帝国价值超过121亿美元。   
+Fuck在英语中是脏话，通常指性交行为，但也通常用作加强词或表达蔑视。虽然它的起源并不清楚，但通常被认为是在1475年左右首次得到证实的。在现代使用中，fuck一词及其衍生词被用作名词、动词、形容词、中词、感叹词或副词。有许多常用短语使用该词，以及包含该词的复合词，例如muddermuses和fuck off。   
 
-阅读延伸[406617]: [https://en.wikipedia.org/wiki/Giorgio_Armani](https://en.wikipedia.org/wiki/Giorgio_Armani)   
+阅读延伸[5575722]: [https://en.wikipedia.org/wiki/Fuck](https://en.wikipedia.org/wiki/Fuck)   
 
-## 斯威士兰   
-Eswatini, formally the Kingdom of Eswatini, also known by its former official names Swaziland and the Kingdom of Swaziland, is a landlocked country in Southern Africa. It is bordered by South Africa on all sides except the northeast, where it shares a border with Mozambique. At no more than 200 km (120 mi) north to south and 130 km (81 mi) east to west, Eswatini is one of the smallest countries in Africa; despite this, its climate and topography are diverse, ranging from a cool and mountainous highveld to a hot and dry lowveld. The executive capital and largest city is Mbabane, and the legislative and second capital is Lobamba.   
+## 欢迎来到德里   
+It: Welcome to Derry is an American supernatural horror television series based on Stephen King's 1986 novel It. Serving as a prequel to the films It (2017) and It Chapter Two (2019), the series was developed by Andy Muschietti, Barbara Muschietti and Jason Fuchs, all of whom were involved in the It films. The series stars Taylour Paige, Jovan Adepo, Chris Chalk, James Remar, Stephen Rider, Clara Stack, Amanda Christine, and Mikkal Karim-Fidler, with Bill Skarsgård reprising his role as Pennywise from the films.   
 
-埃斯瓦蒂尼，原名埃斯瓦蒂尼王国，也以其前官方名称斯威士兰和斯威士兰王国而闻名，是南部非洲的一个内陆国家。除东北部外，它与南非接壤，东北部与莫桑比克接壤。斯威士兰岛南北不超过200公里（120英里），东西不超过130公里（81英里），是非洲最小的国家之一;尽管如此，其气候和地形却多种多样，从凉爽的山地高原到炎热干燥的低地。行政首都和最大城市是姆巴巴内，立法首都和第二首都是洛班巴。   
+它：《欢迎来到德里》是一部根据斯蒂芬·金1986年小说《It》改编的美国超自然恐怖电视剧。该剧是电影《It》（2017年）和《It Chapter Two》（2019年）的前传，由安迪·穆斯基耶蒂、芭芭拉·穆斯基耶蒂和杰森·福克斯开发，他们都参与了《It》电影。该剧由泰勒·佩奇、乔万·阿德波、克里斯·乔克、詹姆斯·雷马尔、斯蒂芬·莱德、克拉拉·斯塔克、阿曼达·克里斯汀和米卡尔·卡里姆-菲德勒主演，比尔·斯卡斯加德（Bill Skarsgård）在电影中重新扮演潘尼怀斯（Pennywise）。   
 
-阅读延伸[27451]: [https://en.wikipedia.org/wiki/Eswatini](https://en.wikipedia.org/wiki/Eswatini)   
+阅读延伸[70439871]: [https://en.wikipedia.org/wiki/It_%E2%80%93_Welcome_to_Derry](https://en.wikipedia.org/wiki/It_%E2%80%93_Welcome_to_Derry)   
 
-## 美国战争部   
-The United States Department of War, also called the War Department, was the United States Cabinet department originally responsible for the operation and maintenance of the United States Army, also bearing responsibility for naval affairs until the establishment of the Navy Department in 1798, and for most land-based air forces until the creation of the Department of the Air Force on September 18, 1947.   
+## 米塔利_拉吉   
+Mithali Raj is an Indian former cricketer who captained the national team from 2004 to 2022. She is the highest run-scorer in women's international cricket, and ESPN ranked her as one of the greatest female cricketers of all time. Raj has received several national and international awards, including the Wisden Leading Woman Cricketer in the World in 2017, Arjuna Award in 2003, the Padma Shri in 2015, and Major Dhyan Chand Khel Ratna in 2021.   
 
-美国战争部，也称为战争部，是美国内阁部门，最初负责美国陆军的运营和维护，在1798年海军部成立之前还负责海军事务，并负责大多数陆地空军，直到1947年9月18日空军部成立。   
+米塔利·拉杰（Mithali Raj）是一名印度前板球运动员，曾于2004年至2022年担任国家队队长。她是女子国际板球比赛中得分最高的选手，ESPN将她列为有史以来最伟大的女子板球运动员之一。Raj曾荣获多项国内和国际奖项，包括2017年Wisden世界领先女子板球运动员、2003年阿诸那奖、2015年Padma Shri奖和2021年的Dhyan Chand Khel Ratna少校。   
 
-阅读延伸[373962]: [https://en.wikipedia.org/wiki/United_States_Department_of_War](https://en.wikipedia.org/wiki/United_States_Department_of_War)   
+阅读延伸[2646450]: [https://en.wikipedia.org/wiki/Mithali_Raj](https://en.wikipedia.org/wiki/Mithali_Raj)   
 
-## 肯_德莱顿   
-Kenneth Wayne Dryden was a Canadian professional ice hockey goaltender, politician, lawyer, businessman, and author. He played for the Montreal Canadiens of the National Hockey League (NHL) from 1971 to 1979, winning the Stanley Cup six times, the Vezina Trophy as the goaltender on the team allowing the fewest goals five times, and the Conn Smythe Trophy along with the Calder Memorial Trophy as the most valuable player of the playoffs and rookie of the year respectively over the course of his rookie campaign. He was elected as member of the Hockey Hall of Fame in 1983. Thereafter, Dryden served as a Liberal Member of Parliament from 2004 to 2011 and was appointed Minister of Social Development from 2004 to 2006 for which he named as an Officer of the Order of Canada. In 2017, the NHL commemorated him as one of the league's 100 Greatest Players. He received the Order of Hockey in Canada in 2020.   
+## 6-7_（模因）   
+The 6-7 meme ( ) is an internet meme and slang term that emerged in early 2025 on TikTok and Instagram Reels. It originated from the repeated lyric "6-7" in the song "Doot Doot " by Skrilla, which was used on social media in video edits of professional basketball players such as LaMelo Ball who is 6 feet 7 inches tall. The term "6-7" spread as slang among Generation Alpha and Generation Z. As the meme's reach expanded in August of 2025, one child became known as the "6-7 Kid" after a viral video showed him saying the term while moving his hands up and down at an Amateur Athletic Union basketball game. It is often compared to 41, a meme of similar origin, where rapper Blizzi Boi in his song "41 Song " repeats the number "41" throughout.   
 
-肯尼思·韦恩·德莱顿（Kenneth Wayne Dryden）是加拿大职业冰球守门员、政治家、律师、商人和作家。1971年至1979年，他为国家曲棍球联盟（NHL）蒙特利尔加拿大人队效力，六次赢得斯坦利杯，五次作为球队中进球最少的守门员赢得维齐纳杯，并获得康恩·斯迈特杯和考尔德纪念杯，分别作为季后赛最有价值球员和年度最佳新秀在他的新秀赛季。1983年，他当选为曲棍球名人堂成员。此后，德莱顿于2004年至2011年担任自由党议员，并于2004年至2006年被任命为社会发展部长，并因此被任命为加拿大勋章官员。2017年，NHL将他评为联盟最伟大的100名球员之一。他于2020年在加拿大获得曲棍球勋章。   
+6-7模因（）是一个互联网模因和俚语，于2025年初出现在TikTok和Instagram Reels上。它起源于Skrilla歌曲《Doot Doot》中重复的歌词“6-7”，该歌曲在社交媒体上被用于对身高6英尺7英寸的LaMelo Ball等职业篮球运动员进行视频编辑。“6-7”一词在Alpha世代和Z世代之间作为俚语传播。2025年8月，随着这个模因的影响范围扩大，一段广为流传的视频显示，一名孩子在业余田径联盟篮球比赛中上下移动双手时说出了这个词，因此被称为“6-7小子”。它经常被与41进行比较，41是一个起源相似的模因，说唱歌手Blizzi Boi在他的歌曲《41 Song》中自始至终重复了数字“41”。   
 
-阅读延伸[274752]: [https://en.wikipedia.org/wiki/Ken_Dryden](https://en.wikipedia.org/wiki/Ken_Dryden)   
+阅读延伸[80838096]: [https://en.wikipedia.org/wiki/6-7_(meme)](https://en.wikipedia.org/wiki/6-7_(meme))   
 
-## 马达拉西   
-Madharaasi is a 2025 Indian Tamil-language psychological action thriller film written and directed by A. R. Murugadoss. Produced by Sri Lakshmi Movies, the film stars Sivakarthikeyan, Rukmini Vasanth, Vidyut Jammwal, Biju Menon, Vikranth and Shabeer Kallarakkal in the lead roles. In the film, a patient with fregoli delusion becomes involved in an operation to stop a syndicate from North India from distributing guns across Tamil Nadu.   
+## 阿莫尔_穆宗达尔   
+Amol Anil Muzumdar is an Indian cricket coach and former cricketer who previously played for the cricket teams of Mumbai and Assam. He was primarily a right-handed batsman. He held the record for the most runs scored in the Ranji Trophy, India's premier domestic first-class cricket competition, beating the record previously held by Amarjit Kaypee. In October 2023, BCCI appointed Amol as the head coach of the India women's national cricket team. In 2025, under his coaching, the Indian women's cricket team won their maiden ICC Women's ODI World Cup.   
 
-《Madharaasi》是一部2025年印度泰米尔语心理动作惊悚电影，由A.编剧和导演。R.穆鲁加多斯。这部电影由Sri Lakshmi Movies制作，由Sivakarthikeyan、Rukmini Vasanth、Vidyut Jammwal、Biju Menon、Vikranth和Shabeer Kallarakkal主演。在影片中，一名患有弗雷戈里妄想症的患者参与了一项行动，以阻止来自北印度的一个集团在泰米尔纳德邦各地分发枪支。   
+Amol Anil Muzumdar是印度板球教练和前板球运动员，曾为孟买和阿萨姆邦板球队效力。他主要是一个右手击球手。他在印度首屈一指的国内一流板球比赛兰吉杯（Ranji Trophy）中保持了最多跑动的记录，击败了之前由Amarjit Kaypee保持的记录。2023年10月，BCCI任命Amol为印度女子国家板球队主教练。2025年，在他的执教下，印度女子板球队赢得了首届ICC女子ODI世界杯。   
 
-阅读延伸[74905616]: [https://en.wikipedia.org/wiki/Madharaasi](https://en.wikipedia.org/wiki/Madharaasi)   
+阅读延伸[8709800]: [https://en.wikipedia.org/wiki/Amol_Muzumdar](https://en.wikipedia.org/wiki/Amol_Muzumdar)   
 
-## UFC_Fight_Night：_Imavov_vs._博拉柳   
-UFC Fight Night: Imavov vs. Borralho was a mixed martial arts event produced by the Ultimate Fighting Championship that took place on September 6, 2025, at the Accor Arena in Paris, France.   
+## 美国政府关闭   
+In the United States, government shutdowns occur when funding legislation required to finance the federal government is not enacted before the next fiscal year begins. In a shutdown, the federal government curtails agency activities and services, ceases non-essential operations, furloughs non-essential workers, and retains only essential employees in departments that protect human life or property. Shutdowns can also disrupt state, territorial, and local levels of government.   
 
-UFC战斗之夜：Imavov vs. Borralho是由终极格斗锦标赛制作的一项综合武术赛事，于2025年9月6日在法国巴黎雅高竞技场举行。   
+在美国，当为联邦政府提供资金所需的资金立法在下一财年开始之前没有颁布时，就会发生政府关闭。在政府关门时，联邦政府会减少机构活动和服务，停止非必要业务，让非必要工人休假，并只保留保护人类生命或财产的部门的必要员工。关闭还可能扰乱州、地区和地方各级政府。   
 
-阅读延伸[79551939]: [https://en.wikipedia.org/wiki/UFC_Fight_Night%3A_Imavov_vs._Borralho](https://en.wikipedia.org/wiki/UFC_Fight_Night%3A_Imavov_vs._Borralho)   
+阅读延伸[2150997]: [https://en.wikipedia.org/wiki/Government_shutdowns_in_the_United_States](https://en.wikipedia.org/wiki/Government_shutdowns_in_the_United_States)   
 
-## 美国国防部   
-The United States Department of Defense (DoD), secondarily but unofficially named the United States Department of War (DoW), is an executive department of the U.S. federal government charged with coordinating and supervising the U.S. Armed Forces—the Army, Navy, Marines, Air Force, Space Force, and, for some purposes, the Coast Guard—and related functions and agencies. Headquartered at the Pentagon in Arlington County, Virginia, just outside Washington, D.C., the Department of Defense's stated mission is "to provide the military forces needed to deter war and ensure our nation's security". The current secretary of defense is Pete Hegseth.   
+## 大谷翔平   
+Shohei Ohtani  is a Japanese professional baseball pitcher and designated hitter for the Los Angeles Dodgers of Major League Baseball (MLB). Nicknamed "Shotime", he has previously played in MLB for the Los Angeles Angels and the Hokkaido Nippon-Ham Fighters of Nippon Professional Baseball (NPB). Because of his elite contributions as a hitter and as a pitcher, a rarity as a two-way player, Ohtani's 2021–2024 seasons are considered among the greatest in baseball history, with some comparing them favorably to the early career of Babe Ruth.   
 
-美国国防部（DoD），次要但非正式名称为美国战争部（DoW），是美国联邦政府的一个执行部门，负责协调和监督美国武装部队（陆军、海军、海军陆战队、空军、太空部队，以及出于某些目的，海岸警卫队）以及相关职能和机构。总部位于华盛顿特区郊外弗吉尼亚州阿灵顿县的五角大楼，国防部的既定使命是“提供阻止战争并确保我们国家安全所需的军事力量”。现任国防部长是皮特·赫格塞斯。   
+大谷翔平是日本职业棒球投手，也是美国职业棒球大联盟（MLB）洛杉矶道奇队的指定击球手。他绰号“Shottime”，此前曾在美国职业棒球大联盟效力于洛杉矶天使队和日本职业棒球（NPB）的北海道日火腿斗士队。由于大谷作为击球手和投手的精英贡献，作为双向球员是罕见的，因此他的2021-2024赛季被认为是棒球历史上最伟大的赛季之一，一些人将其与贝比·露丝的早期职业生涯进行了比较。   
 
-阅读延伸[7279897]: [https://en.wikipedia.org/wiki/United_States_Department_of_Defense](https://en.wikipedia.org/wiki/United_States_Department_of_Defense)   
+阅读延伸[37426141]: [https://en.wikipedia.org/wiki/Shohei_Ohtani](https://en.wikipedia.org/wiki/Shohei_Ohtani)   
+
+## 柯蒂斯_斯利瓦   
+Curtis Anthony Sliwa is an American politician, activist, radio talk show host, and founder and chief executive officer of the Guardian Angels, a nonprofit crime prevention organization.   
+
+柯蒂斯·安东尼·斯利瓦（Curtis Anthony Sliwa）是一位美国政治家、活动家、广播脱口秀主持人，也是非营利性犯罪预防组织“卫报天使”（Guardian Angels）的创始人兼首席执行官。   
+
+阅读延伸[1002871]: [https://en.wikipedia.org/wiki/Curtis_Sliwa](https://en.wikipedia.org/wiki/Curtis_Sliwa)   
+
+## 印度_女子_国家_板球_队   
+The India women's national cricket team, also known as Women in Blue, represents India in international cricket. It is governed by the Board of Control for Cricket in India, and is a full member of the International Cricket Council with Test, ODI and T20I status. They are the reigning World Cup and Asian Games champions. Harmanpreet Kaur is the captain while Smriti Mandhana is the vice captain.   
+
+印度女子国家板球队，也被称为女子蓝衣队，代表印度参加国际板球比赛。它由印度板球控制委员会管理，是国际板球理事会的正式成员，具有Test、ODI和T20 I地位。他们是世界杯和亚运会卫冕冠军。哈曼普雷特·考尔（Harmanpreet Kaur）是队长，斯姆里蒂·曼达纳（Smriti Mandhana）是副队长。   
+
+阅读延伸[2281524]: [https://en.wikipedia.org/wiki/India_women's_national_cricket_team](https://en.wikipedia.org/wiki/India_women's_national_cricket_team)   
+
+## Yoshinobu_山本   
+Yoshinobu Yamamoto  is a Japanese professional baseball pitcher for the Los Angeles Dodgers of Major League Baseball (MLB). He previously played in Nippon Professional Baseball (NPB) for the Orix Buffaloes, where he became one of the most decorated pitchers in league history. Between 2021 and 2023, Yamamoto won three consecutive Pacific League Most Valuable Player Awards, three Eiji Sawamura Awards, and three Triple Crowns, leading the league in wins, strikeouts, and earned run average in each of those seasons. He also threw two no-hitters and was a key figure in Orix’s 2022 Japan Series championship.   
+
+山本义信是美国职业棒球大联盟（MLB）洛杉矶道奇队的日本职业棒球投手。他此前曾在日本职业棒球（NPB）效力于欧力士水牛队，成为联盟历史上获得荣誉最多的投手之一。2021年至2023年间，山本连续三次荣获太平洋联盟最有价值球员奖、三次泽村英司奖和三次三冠王，在每个赛季的胜率、三振率和平均分方面均领先联盟。他还投出了两个无安打者，并且是Orix 2022年日本系列赛冠军的关键人物。   
+
+阅读延伸[58563166]: [https://en.wikipedia.org/wiki/Yoshinobu_Yamamoto](https://en.wikipedia.org/wiki/Yoshinobu_Yamamoto)   
+
+## 艾琳_沃尔诺斯   
+Aileen Carol Wuornos was an American serial killer. Between 1989 and 1990, while engaging in street prostitution along highways in Florida, Wuornos shot dead and robbed seven of her male clients. She claimed that her victims had either raped or attempted to rape her, and that the homicides were committed in self-defense. Wuornos was sentenced to death for six of the murders and was executed in 2002 after spending more than ten years on Florida's death row.   
+
+艾琳·卡罗尔·伍尔诺斯是一名美国连环杀手。1989年至1990年间，沃尔诺斯在佛罗里达州高速公路沿线从事街头卖淫时开枪打死并抢劫了她的七名男性客户。她声称受害者要么强奸了她，要么试图强奸她，而且凶杀案是出于自卫。沃尔诺斯因其中六起谋杀案被判处死刑，并在佛罗里达州死囚牢房服刑十多年后于2002年被处决。   
+
+阅读延伸[214928]: [https://en.wikipedia.org/wiki/Aileen_Wuornos](https://en.wikipedia.org/wiki/Aileen_Wuornos)   
 
