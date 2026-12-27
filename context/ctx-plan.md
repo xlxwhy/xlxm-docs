@@ -43,13 +43,13 @@
 
 **导航与首页**：
 - `configs/config-zh.js`：`nav` 改为五大板块 + 数据工具(AKShare) + 关于；`sidebar` 按板块与站点信息分组。
-- `config.js`：`title/description` 改为金融博客；`sitemap.transformItems` 仅提交 `/zh/finance/` 与 `/zh/site/`。
+- `config.js`：`title/description` 改为金融博客；sitemap 仅设 `hostname: 'https://xlxm.cn'`（旧 `sitemap.transformItems` 过滤已随历史内容物理删除而移除，见第十一节）。
 - `docs/index.md`、`docs/zh/index.md`：移除 xinhua include，改为金融博客首页（板块入口 + 风险提示）。
-- `docs/public/robots.txt`：Disallow `/zh/news/`、`/zh/article/`、`/zh/document/`、`/en/`；仅留主站与 akshare sitemap。
+- `docs/public/robots.txt`：仅 `Disallow: .js$`，声明主站与 akshare 两条 Sitemap（旧 Disallow 历史路径已随物理删除移除，见第十一节）。
 
-**内容初步填充**（13 篇原创合规种子，复用 AKShare 文档）：
-- 板块概览 5 篇：`docs/zh/finance/{stock,fund,futures,metal,crypto}/index.md`
-- 科普文章 8 篇：stock/what-is-stock、stock/pe-pb、fund/fund-basics、fund/index-etf、futures/futures-basics、metal/gold-basics、crypto/crypto-basics（另含各板块互链）
+**内容初步填充**（每语种 12 篇原创合规种子，含中英对应；复用 AKShare 文档）：
+- 板块概览 5 篇：`docs/{zh,en}/finance/{stock,fund,futures,metal,crypto}/index.md`
+- 科普文章 7 篇：`{stock/what-is-stock,stock/pe-pb,fund/fund-basics,fund/index-etf,futures/futures-basics,metal/gold-basics,crypto/crypto-basics}.md`（另含各板块互链）
 - 数据工具沿用 `document/akshare/`（站内链接 `/document/akshare/document/tutorial.html` + `target="_self"`，见第十一节/三·补4）
 
 **采集停用**：`.github/workflows/deploy-with-scheduler.yml` 注释 `schedule` 仅留 `workflow_dispatch`；`deploy-with-push.yml` 不变。
@@ -90,13 +90,12 @@
 - 曾推荐但未采用：「观数知势」（4 字，更贴合数据/趋势/科普定位，用户偏好「小馆」的轻量个人感）。
 - 备选（均 4 字、合规）：「析数观势」（重数据分析）、「明数识势」（重科普启蒙）、「量价观微」（重技术面、偏窄）。
 - 否决「金融客栈」：已存在同名投资咨询门户 `www.jrkz.com`（耀天投资咨询，含外汇/贵金属「操作指导、投资增值服务」），易混同且触碰「不暗示投资咨询」红线；「客栈」休闲意象弱化专业感、无 SEO 关键词。详见 `ctx-compliance.md`。
-- 否决「微观金融」（2026-12-27）：系强既有术语，一指 Microfinance（普惠金融/小额信贷/MFI），二指「微观金融学」（投资学、公司金融等学科分支）；与本站「行情数据纯技术分析 + 科普」内容错配，导致受众与 SEO 定位混乱、术语误用削弱 E-E-A-T 专业感，且为通用学科词无法独占品牌；「微观」与「趋势分析」语义亦相悖。合规上无直接红线，但属定位风险。维持「观数知势」。
-- 「金融小馆」（2026-12-27）：Web 核查无同名金融/投顾站点，**合规安全**（无荐股/预测/投顾暗示、无重名冲突），但「小馆」为休闲轻量意象（与「金融客栈」同类），不体现「行情数据/技术分析/趋势/科普」定位，弱化 E-E-A-T 专业感且无 SEO 关键词。结论：可用但不最优；若采用须加副标题「行情数据纯技术分析 · 金融知识科普」补强。推荐维持「观数知势」。
+- 否决「微观金融」（2026-12-27）：系强既有术语，一指 Microfinance（普惠金融/小额信贷/MFI），二指「微观金融学」（投资学、公司金融等学科分支）；与本站「行情数据纯技术分析 + 科普」内容错配，导致受众与 SEO 定位混乱、术语误用削弱 E-E-A-T 专业感，且为通用学科词无法独占品牌；「微观」与「趋势分析」语义亦相悖。合规上无直接红线，但属定位风险。
 
 ## 十、合规检查记录（每次迭代必填）
 | 日期 | 迭代内容 | 结果 | 风险与处置 |
 |------|----------|------|------------|
-| 2026-12-27 | P0 合规与导航 + 13 篇原创种子 | 通过（发现遗留风险） | 历史采集内容仍被构建发布、push workflow 仍构建非金融子站、crypto 页未关广告、命名与持牌机构重名 → 详见 `ctx-compliance.md` 第三节，待修正 |
+| 2026-12-27 | P0 合规与导航 + 12 篇原创种子（每语种） | 通过（发现遗留风险） | 历史采集内容仍被构建发布、push workflow 仍构建非金融子站、crypto 页未关广告、命名与持牌机构重名 → 详见 `ctx-compliance.md` 第三节，待修正 |
 | 2026-12-27 | 定位细化为「行情数据纯技术分析 + 科普」，定名「观数知势」 | 通过（新增边界提示） | 「趋势/技术分析」易滑向后市预测与买卖信号 → 新增红线 7 限定为历史数据与方法教学；站名已规避同名冲突与投顾暗示 |
 | 2026-12-27 | 定名「金融小馆」（个人作品、非正式机构）并应用到代码 | 通过（无同名冲突） | 个人作品/非正式机构定位有助合规；仍须遵守红线 7：技术分析仅历史数据与方法教学，不预测涨跌、不给买卖点位 |
 | 2026-12-27 | 中英文自动识别切换 + 微信加好友/小费支持页 | 通过（附合规边界） | 双语内容同步补齐合规声明；支持页按「非投顾/非服务对价」设计并关广告，详见 `ctx-compliance.md` 三·补2 |
@@ -108,6 +107,7 @@
 | 2026-12-27 | 运营脚本收敛为单一通用 CLI `bin/ops.py` | 通过 | 源码零密钥进公开仓库，凭证与快照入 `E:\xfile\xdata\content\xlxm\`（credentials.json 已就位）；子命令 auth/fetch/sitemap/api/note，新增需求优先扩展或走 api 通用调用，勿重复建脚本；`.gitignore` 忽略凭证文件名；提交 sitemap 前自动阻断含已下线历史内容的 sitemap，见 `ctx-0008.md` 八 |
 | 2026-12-27 | 新增运营知识库（按天分析日志） | 通过 | 每日结论存私密 `E:\xfile\xdata\content\xlxm\ops\YYYY-MM-DD.md`（+ index.md/_template.md），由 `ops.py note` 生成骨架；规范见 `ctx-0009.md`，不含原始查询词/收益数值于公开仓库 |
 | 2026-12-27 | AKShare 子站站内链接相对化 + 广告刷新 | 通过 | `document/akshare/.vitepress/config.ts` sidebar `base` 由绝对 `https://xlxm.cn/...` 改为相对 `/document/`，消除外链新标签/图标、恢复 SPA 导航使 `:key=route.path` 广告位随真实 PV 刷新；nav 跨应用跳主站加 `target=_self`+`noIcon`；Node18 构建验证通过，见 `ctx-compliance.md` 三·补5 |
+| 2026-12-27 | 修 SPA 切页广告偶发空白 | 通过 | `GoogleAdsense.vue` 改 `requestAnimationFrame` 等容器宽度 ≥250px 后单次 push、卸载时取消帧，消除 `availableWidth=0` 静默丢请求竞态；仍单次 push/真实 PV、无定时刷新；Node18 构建 + 本地预览多次切页均 800×280 正常展示，见 `ctx-compliance.md` 三·补3 |
 
 ## 十一、旧站点残留清理（2026-12-27 完成）
 - 目标：彻底删除旧「聚合文档与资讯」站点残留，仅保留新金融博客 + AKShare 数据工具，解决编译慢与合规遗留风险。

@@ -57,7 +57,8 @@
 - **合规实现**（`src/components/GoogleAdsense.vue` + `ThemeLayout.vue`）：
   - `adsbygoogle.js` 仅在 `config.js` head 全局加载一次（产物 HTML 仅 1 处），组件内不再重复引入。
   - `ThemeLayout.vue` 用 `<GoogleAdsense :key="route.path">`，路由切换时销毁重建组件、生成全新 `<ins>`。
-  - `GoogleAdsense.vue` 在 `onMounted` 中检查 `data-adsbygoogle-status` 后 `push({})` 一次，确保每个新广告位仅请求一次。
+  - `GoogleAdsense.vue` 在 `onMounted` 中经 `requestAnimationFrame` 等容器布局就绪（宽度 ≥250px，最多 10 帧）后检查 `data-adsbygoogle-status` 并 `push({})` 一次，`onBeforeUnmount` 取消未完成帧，确保每个新广告位仅请求一次。
+  - 修「偶发空白」：SPA 切页瞬间容器可能尚未布局，若宽度为 0，AdSense 会因 `availableWidth=0` 静默丢弃该次请求；等宽度就绪再单次 push 可消除此竞态（仅等布局，非定时刷新）。
 - **合规红线**：仅随真实页面导航（新 PV）请求广告；**禁止**同一广告位重复 push、定时/自动 refresh 刷展示、或强制 reload 刷广告（均违反 AdSense 广告刷新政策）；`hideAdContent` 页（合规页/支持页）保持不投广告。
 
 ## 三·补4、数据工具站内链接规范（2026-12-27）
