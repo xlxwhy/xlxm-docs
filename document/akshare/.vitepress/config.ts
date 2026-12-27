@@ -74,7 +74,9 @@ export default defineConfig({
     nav: nav(),
 
     sidebar: {
-      '/document/': { base: `${BASEURL}/document/`, items: document() },
+      // 用站内相对 base（VitePress 会再拼 base:'/document/akshare'），
+      // 避免生成 https://xlxm.cn/... 绝对外链 → 保持 SPA 导航，广告随 route.path 正常刷新
+      '/document/': { base: '/document/', items: document() },
       // '/api-reference/': { base: '/api-reference/', items: sidebarReference() }
     },
 
@@ -101,8 +103,11 @@ export default defineConfig({
 function nav(): DefaultTheme.NavItem[] {
   return [
     {
+      // 主站是另一套 VitePress 应用，跨应用跳转用同标签页打开、不显示外链图标
       text: '资讯首页',
       link: `${BASEHOST}`,
+      target: '_self',
+      noIcon: true,
       activeMatch: '/'
     },
     {

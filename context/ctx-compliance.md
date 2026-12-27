@@ -52,11 +52,6 @@
   - 二维码已配置：`docs/public/image/weixin-me.jpg`（微信加好友，昵称 xianxing）与 `weixin-pay.jpg`（微信支付打赏）；已核验两图均为纯二维码、无荐股/收益等违规文案。缺图时降级为占位提示，不会破图。
 - **后续须守住**：加微信后的私域沟通不得演变为荐股/带单/收费咨询；文案不得出现「进群领策略/付费看点位/跟单」等表述。
 
-## 三·补5、运营数据 API 授权与 sitemap 提交的合规边界（2026-12-27）
-- 仅走 Google 官方 API，不用密码/Cookie/爬虫；AdSense 用 `adsense.readonly`；GSC 因提交 sitemap 需 `webmasters` 读写 scope（写权限严格限定于 sitemap 提交/刷新，不用于改站点设置/删资源/Indexing API 批量推送）。
-- 凭证不进公开仓库，仅存本地忽略路径；查询词与收益明细不对外泄露；不刷点击/展示/提交频次。
-- 主动提交/刷新 sitemap 前须先对照本清单自查 URL 均为合规页，且 crypto 页 `hideAdContent:true`（第三节待处理项）建议补齐后再提交含加密页的 sitemap。详见 `ctx-0008.md`。
-
 ## 三·补3、SPA 广告切换合规逻辑（2026-12-27）
 - **问题**：VitePress 是 SPA，原 `GoogleAdsense.vue` 在模板内重复加载 `adsbygoogle.js` 并用内联 script 只 push 一次，路由切换时组件复用、不重新请求广告 → 广告不切换。
 - **合规实现**（`src/components/GoogleAdsense.vue` + `ThemeLayout.vue`）：
@@ -69,6 +64,19 @@
 - 数据工具（AKShare）不使用 `https://xlxm.cn/...` 外链，统一用站内路径 `/document/akshare/document/tutorial.html` + `target="_self"`。
 - 原因：AKShare 是拷入 `dist/document/akshare/` 的同夫子站，不在主站 VitePress 路由表中；普通站内链接会被 SPA 路由拦截并 404，`target="_self"` 使其走完整页面加载，既保持同域站内跳转、又避免外链新标签页与外部图标。
 - 配置写法：nav 用 `{ link: '/document/akshare/document/tutorial.html', target: '_self' }`；markdown 用 `[文本](/document/akshare/document/tutorial.html){target="_self"}`。
+
+## 三·补5、AKShare 子站站内链接相对化与广告刷新（2026-12-27）
+- **问题**：`document/akshare/.vitepress/config.ts` 的 sidebar `base` 原为 `${BASEURL}/document/`（`https://xlxm.cn/document/akshare/document/`），VitePress 将全部侧栏链接判为外链（新标签页 + 外部图标），破坏 SPA 导航，导致 `<GoogleAdsense :key="route.path">` 不随站内跳转重建、广告不刷新。
+- **修正**（`document/akshare/.vitepress/config.ts`）：
+  - sidebar `base` 改为站内相对 `/document/`（VitePress 再拼 `base:'/document/akshare'` 生成 `/document/akshare/document/*.html`），全部侧栏链接为站内相对路径 → 触发 SPA 导航 → `route.path` 变化 → 广告位销毁重建并单次 `push({})`，随真实 PV 合理刷新。
+  - nav「资讯首页」跨应用跳主站，保留 `https://xlxm.cn` 但加 `target: '_self'` + `noIcon: true`，同标签页打开、不显示外链图标（主站为另一套 VitePress 应用，相对 base 无法直接指向根域）。
+- **合规红线**：仅随真实页面导航刷新广告；**不**同广告位重复 push、**不**定时/自动 refresh、**不**刷点击/展示；`adsbygoogle.js` 仍全局仅加载一次。markdown 正文中的第三方外链（github、docker 等）为真实外部资源，保持外链不变。
+- **实测**：Node 18 本地构建通过，渲染后侧栏/正文站内链接均为 `/document/akshare/...` 相对路径，每页 `adsbygoogle.js` 仅 1 处、SPA 广告切换逻辑完整。
+
+## 三·补6、运营数据 API 授权与 sitemap 提交的合规边界（2026-12-27）
+- 仅走 Google 官方 API，不用密码/Cookie/爬虫；AdSense 用 `adsense.readonly`；GSC 因提交 sitemap 需 `webmasters` 读写 scope（写权限严格限定于 sitemap 提交/刷新，不用于改站点设置/删资源/Indexing API 批量推送）。
+- 凭证不进公开仓库，仅存本地忽略路径；查询词与收益明细不对外泄露；不刷点击/展示/提交频次。
+- 主动提交/刷新 sitemap 前须先对照本清单自查 URL 均为合规页，且 crypto 页 `hideAdContent:true`（第三节待处理项）建议补齐后再提交含加密页的 sitemap。详见 `ctx-0008.md`。
 
 ## 四、风险处置原则
 - **阻断式**：命中红线 1–5 的内容/功能一律不得上线，先改后发。

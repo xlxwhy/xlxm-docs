@@ -30,6 +30,8 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 DEFAULT_PRIVATE_DIR = r"E:\xfile\xdata\content\xlxm"
+SNAPSHOT_SUBDIR = "snapshots"   # 数据快照统一存 <私密目录>/snapshots/
+OPS_SUBDIR = "ops"              # 每日分析日志统一存 <私密目录>/ops/
 DEFAULT_REPO = r"D:\ndev\temp\xlxm-docs"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 GSC_BASE = "https://www.googleapis.com/webmasters/v3"
@@ -92,9 +94,14 @@ def api_request(method, url, token, body=None):
             e.code, url, e.read().decode("utf-8", errors="replace"), e.reason))
 
 
+def snapshot_dir(private_dir):
+    d = os.path.join(private_dir, SNAPSHOT_SUBDIR)
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
 def save_snapshot(private_dir, name, payload):
-    os.makedirs(private_dir, exist_ok=True)
-    path = os.path.join(private_dir, name)
+    path = os.path.join(snapshot_dir(private_dir), name)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     print("已写入：", path)
@@ -103,17 +110,18 @@ def save_snapshot(private_dir, name, payload):
 
 def pick_gsc_site(token, preferred=None):
     res = api_request("GET", GSC_BASE + "/sites", token) or {}
-    sites = [s.get("siteUrl") for s in res.get("site", [])]
+    sites = [s.get("siteUrl") for s in res.get("siteEntry", []) or res.get("site", [])]
     if preferred:
         if preferred not in sites:
             raise SystemExit("指定 siteUrl 不在已验证资源中：%s\n可选：%s" % (preferred, sites))
         return preferred
+    # 精确匹配 xlxm.cn（排除 xlxf.cn、isemes.com 等其他资源）
+    for exact in ("sc-domain:xlxm.cn", "https://xlxm.cn/", "http://xlxm.cn/"):
+        if exact in sites:
+            return exact
     candidates = [s for s in sites if "xlxm.cn" in s]
     if not candidates:
         raise SystemExit("未找到 xlxm.cn 的 GSC 已验证资源：%s" % sites)
-    for s in candidates:
-        if s.startswith("sc-domain:"):
-            return s
     return candidates[0]
 
 
@@ -223,7 +231,8 @@ def fetch_adsense(token, account, start, end):
     params += [("metrics", m) for m in ADSENSE_METRICS]
     url = "%s/%s/reports:generate?%s" % (ADSENSE_BASE, account, urllib.parse.urlencode(params))
     res = api_request("GET", url, token) or {}
-    headers = res.get("headers", [])
+    raw_headers = res.get("headers", [])
+    headers = [h["name"] if isinstance(h, dict) else h for h in raw_headers]
     rows = [dict(zip(headers, r.get("cells", []))) for r in res.get("rows", [])]
     return {"account": account, "start": start, "end": end, "headers": headers,
             "total_matched_rows": res.get("totalMatchedRows"), "rows": rows}
@@ -274,13 +283,15 @@ def cmd_sitemap(args):
     token = refresh_access_token(creds)
     site = pick_gsc_site(token, args.site_url)
     q = urllib.parse.quote(site, safe="")
-    submitted = {s.get("feedPath"): s for s in (api_request("GET", "%s/sites/%s/sitemaps" % (GSC_BASE, q), token) or {}).get("sitemap", [])}
+    raw_sitemaps = (api_request("GET", "%s/sites/%s/sitemaps" % (GSC_BASE, q), token) or {}).get("sitemap", [])
+    submitted = {(s.get("path") or s.get("feedPath")): s for s in raw_sitemaps}
     print("GSC 资源：%s" % site)
     print("当前已提交 sitemap：%s\n" % (list(submitted.keys()) or "无"))
     for feedpath in SITEMAPS:
         st = submitted.get(feedpath, {})
-        print("待处理：%s | 状态=%s | 上次提交=%s" % (
-            feedpath, st.get("status", "未提交"), st.get("lastSubmitted", "-")))
+        indexed = st.get("contents", [{}])[0].get("indexed", "-") if st.get("contents") else "-"
+        print("待处理：%s | 已提交=%s | 上次提交=%s | 上次抓取=%s | 已收录=%s" % (
+            feedpath, bool(st), st.get("lastSubmitted", "-"), st.get("lastDownloaded", "-"), indexed))
         if not args.submit:
             continue
         if feedpath in submitted and not args.force:
@@ -332,10 +343,11 @@ def cmd_api(args):
 
 # ---------------- 子命令 note（按天生成运营分析日志骨架，纯本地） ----------------
 def _latest_snapshot(private_dir, prefix):
-    files = [f for f in os.listdir(private_dir) if f.startswith(prefix) and f.endswith(".json")]
+    d = snapshot_dir(private_dir)
+    files = [f for f in os.listdir(d) if f.startswith(prefix) and f.endswith(".json")]
     if not files:
         return None
-    path = os.path.join(private_dir, sorted(files)[-1])
+    path = os.path.join(d, sorted(files)[-1])
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
@@ -378,7 +390,7 @@ def _adsense_stats(data):
 def cmd_note(args):
     """从最新快照生成当天运营分析日志骨架（含核心指标自动填充），纯本地不联网。"""
     day = args.date or dt.date.today().isoformat()
-    ops_dir = os.path.join(args.dir, "ops")
+    ops_dir = os.path.join(args.dir, OPS_SUBDIR)
     os.makedirs(ops_dir, exist_ok=True)
     note_path = os.path.join(ops_dir, "%s.md" % day)
     if os.path.exists(note_path) and not args.force:
@@ -396,7 +408,7 @@ def cmd_note(args):
         "## 一、数据来源与口径",
         "- 分析日期：%s（数据延迟：GSC T-2~T-3、AdSense T-2）" % day,
         "- 数据区间：%s ~ %s" % (start or "?", period or "?"),
-        "- 快照：%s" % (", ".join(f for f in sorted(os.listdir(args.dir)) if f.startswith(("gsc_", "adsense_")) and f.endswith(".json")) or "无（先运行 py bin/ops.py fetch）"),
+        "- 快照：`%s/` 下 %s" % (SNAPSHOT_SUBDIR, ", ".join(f for f in sorted(os.listdir(snapshot_dir(args.dir))) if f.startswith(("gsc_", "adsense_")) and f.endswith(".json")) or "无（先运行 py bin/ops.py fetch）"),
         "", "## 二、核心指标（自动填充）",
         "| 指标 | 本期 | 环比/上期 | 备注 |", "|------|------|-----------|------|",
     ]
