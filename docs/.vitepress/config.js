@@ -1,4 +1,6 @@
 
+const fs = require('fs')
+const path = require('path')
 const configEn=require("./configs/config-en.js")
 const configZh=require("./configs/config-zh.js")
 
@@ -12,6 +14,33 @@ function toPath(relativePath) {
   if (p.endsWith('/index')) p = p.slice(0, -'index'.length)
   else p += '.html'
   return p
+}
+
+// 内容根目录（docs/）：用于判断对应语种页面是否真实存在。
+// config 可能被打包到 .vitepress/cache 下执行，因此向上查找含 .vitepress 的目录，而非直接依赖 __dirname。
+function findDocsRoot() {
+  let dir = __dirname
+  for (let i = 0; i < 6; i++) {
+    if (fs.existsSync(path.join(dir, '.vitepress'))) return dir
+    const up = path.dirname(dir)
+    if (up === dir) break
+    dir = up
+  }
+  return null
+}
+const DOCS_ROOT = findDocsRoot()
+
+function urlToMd(urlPath) {
+  const r = String(urlPath || '/').replace(/^\//, '')
+  if (r === '') return 'index.md'
+  if (r.endsWith('/')) return r + 'index.md'
+  return r.replace(/\.html$/, '.md')
+}
+
+// 找不到内容根目录时按「存在」处理，保持原有输出行为
+function hasPage(urlPath) {
+  if (!DOCS_ROOT) return true
+  return fs.existsSync(path.join(DOCS_ROOT, urlToMd(urlPath)))
 }
 
 // 统一注入 canonical / hreflang / og / JSON-LD，避免逐页手写
@@ -28,15 +57,18 @@ function buildSeoHead({ pageData }) {
   const isHome = path === '/' || path === '/zh/' || path === '/en/'
   const zhHref = isHome ? SITE_URL + '/' : (isEn ? SITE_URL + '/zh' + path.slice(3) : SITE_URL + path)
   const enHref = isEn ? SITE_URL + path : SITE_URL + (isHome ? '/en/' : '/en' + path.slice(3))
+  const zhExists = isHome ? true : hasPage(isEn ? '/zh' + path.slice(3) : path)
+  const enExists = isHome ? hasPage('/en/') : hasPage(isEn ? path : '/en' + path.slice(3))
 
   const isArticle = !!fm.date && /^\/(zh|en)\/finance\//.test(path)
   const modified = pageData.lastUpdated ? new Date(pageData.lastUpdated).toISOString() : undefined
 
-  const head = [
-    ['link', { rel: 'canonical', href: canonical }],
-    ['link', { rel: 'alternate', hreflang: 'zh-CN', href: zhHref }],
-    ['link', { rel: 'alternate', hreflang: 'en', href: enHref }],
-    ['link', { rel: 'alternate', hreflang: 'x-default', href: zhHref }],
+  const head = [['link', { rel: 'canonical', href: canonical }]]
+  // 仅为真实存在的对应语种页面输出 hreflang，避免只做了中文的页面把 en 指向 404
+  if (zhExists) head.push(['link', { rel: 'alternate', hreflang: 'zh-CN', href: zhHref }])
+  if (enExists) head.push(['link', { rel: 'alternate', hreflang: 'en', href: enHref }])
+  head.push(['link', { rel: 'alternate', hreflang: 'x-default', href: zhExists ? zhHref : enHref }])
+  head.push(
     ['meta', { property: 'og:type', content: isArticle ? 'article' : 'website' }],
     ['meta', { property: 'og:site_name', content: isEn ? SITE_NAME_EN : SITE_NAME_ZH }],
     ['meta', { property: 'og:title', content: title }],
@@ -46,7 +78,7 @@ function buildSeoHead({ pageData }) {
     ['meta', { name: 'twitter:card', content: 'summary' }],
     ['meta', { name: 'twitter:title', content: title }],
     ['meta', { name: 'twitter:description', content: desc }],
-  ]
+  )
 
   if (isArticle) {
     head.push(['meta', { property: 'article:published_time', content: String(fm.date) }])

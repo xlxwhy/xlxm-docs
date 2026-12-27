@@ -30,6 +30,9 @@ module.exports = {
         { text: '板块概览', link: '/zh/finance/stock/' },
         { text: '什么是股票', link: '/zh/finance/stock/what-is-stock' },
         { text: '市盈率 PE 与市净率 PB', link: '/zh/finance/stock/pe-pb' },
+        { text: 'K 线四价与成交量', link: '/zh/finance/stock/kline-volume' },
+        { text: '移动平均线 MA 与滞后性', link: '/zh/finance/stock/ma-lag' },
+        { text: '波动率怎么算', link: '/zh/finance/stock/volatility-std' },
       ]}
     ],
     "/zh/finance/fund/": [

@@ -112,7 +112,8 @@
 | 2026-12-27 | 导航收敛为「金融科普」下拉 + 重设计首页 | 通过 | `configs/config-{zh,en}.js` 将股票/基金/期货/贵金属/数字货币收进「金融科普」下拉，nav 减至 5 项，「资讯专题」为独立一级入口；新增 `src/components/HomePortal.vue`（Hero + 资讯专题在前 + 金融科普五大板块卡片在后 + 工具入口 + 风险提示）与 `docs/.vitepress/data/articles.data.mjs`（createContentLoader 按 lang/section 自动聚合板块文章），三份首页 `<HomePortal />` 保持 `layout:doc` 以保留 `#doc-top` 广告位；文案统一：「按板块浏览」→「金融科普」、「专题」→「资讯专题」（中英对等，英文 Financial Education / Insights）；合规：无荐股/预测/收益承诺、数字货币标注仅技术科普、保留免责声明入口；Node18 构建 + 本地预览验证通过 |
 | 2026-12-27 | 知识库新增「去 AI 痕迹 + 原创痕迹」通用写作要求 | 通过 | `ctx-compliance.md` 清单 #1 扩展并新增三·补7，`ctx-plan.md` 三模板要点/六合规红线同步；要求全站文章尽量去除套话、机械排比、空泛升华，适当增加真实可核验的亲算例子/来源日期/个人判断；强调原创痕迹须真实、不虚构数据或亲历，不借个人观点写成预测/买卖建议；本次仅更新知识库，未批量改写既有文章 |
 | 2026-12-27 | crypto 板块补 `hideAdContent:true` 并刷新 sitemap | 通过 | 为 `docs/{zh,en}/finance/crypto/` 4 页补 `hideAdContent:true`，随 commit `ce1a7229` 部署验证线上 crypto 页无广告位后，经 `ops.py sitemap --submit --force` 刷新两条 sitemap（主站 43 URL 合规自查通过，akshare 子站）；GSC `lastSubmitted`/`lastDownloaded` 均更新至 2026-12-27T09:19Z；同步更新 `ctx-compliance.md`/`ops.py` 中 crypto 待处理表述为已解决 |
-| 2026-12-27 | P0 可索引化（SEO head / 内链 / sitemap 去重 / akshare noindex / 广告位 SPA 修正 / ops.py inspect） | 通过（附遗留项） | 全站注入 canonical+hreflang+JSON-LD、板块页与文章页内链自动生成、主站 sitemap 42 URL 且剔除重复首页、`document/akshare` 整站 noindex 停止提交、广告位随真实 PV 重建；实测 `/finance/` 收录率 0%（非合规问题，属未部署+未被发现）；本地 Node18 构建通过但**未提交未部署**；遗留：语言切换器在 `/zh/` 页生成 `/en/zh/...` 死链 |
+| 2026-12-27 | P0 可索引化（SEO head / 内链 / sitemap 去重 / akshare noindex / 广告位 SPA 修正 / ops.py inspect） | 通过（附遗留项） | 全站注入 canonical+hreflang+JSON-LD、板块页与文章页内链自动生成、主站 sitemap 42 URL 且剔除重复首页、`document/akshare` 整站 noindex 停止提交、广告位随真实 PV 重建；实测 `/finance/` 收录率 0%（非合规问题，属未部署+未被发现）；本地 Node18 构建通过，随后由用户发布上线；遗留：语言切换器在 `/zh/` 页生成 `/en/zh/...` 死链 |
+| 2026-12-27 | P1 第一批 3 篇（股票簇 K 线/均线/波动率）+ hreflang 按页存在性输出 | 通过 | 三篇均 ≥1800 汉字、1 自算示例（标来源+取数日）、3 条 FAQ、≥3 内链、风险提示；红线 7 自查：只描述历史数据与算法，均线交叉/长上影明确写为「事后描述、不含预测信息」，无目标价/点位/信号；因新增文章为 zh-only，`config.js` 改为仅在对应语种页存在时输出 hreflang（有对应页的旧文输出不变，已验证 pe-pb 仍为 zh+en+x-default），sitemap 42→45；本地 Node18 构建通过 |
 
 ## 十一、旧站点残留清理（2026-12-27 完成）
 - 目标：彻底删除旧「聚合文档与资讯」站点残留，仅保留新金融博客 + AKShare 数据工具，解决编译慢与合规遗留风险。
@@ -135,7 +136,7 @@
 **基线证据**（`ops/2026-12-27.md`）：近 30 天 GSC 展现 98 / 点击 0，且展现全部来自已下线的历史页；`/zh/finance/*` 零曝光；sitemap `indexed=0`；AdSense 全年 0 展示 0 收益。
 → 当前瓶颈在**收录**，不在内容数量、更不在广告位；在「有点击」之前做任何广告优化都是零收益。
 
-### P0 可索引化（当前最高杠杆）——2026-12-27 已全部落地（未提交/未部署）
+### P0 可索引化（当前最高杠杆）——2026-12-27 已全部落地并部署上线
 | # | 动作 | 落点 |
 |---|------|------|
 | 1 | ✅ 收录体检：`ops.py inspect`（URL Inspection API）批量查收录，实测 `/finance/` 30 条 URL **收录率 0%**（多为「Google 无法识别此网址」），快照 `snapshots/index_status_20261227.json` | `bin/ops.py` |
@@ -152,6 +153,10 @@
 - 集群结构：每板块 1 篇 pillar（1500–2500 字，即 hub 页正文）+ 6–10 篇长尾（1200–2000 字），簇内互链。
 - 单篇硬门槛（缺一不发）：≥1500 字；1 个自算示例（来源+日期）；1 张自制表/图；FAQ 3 条；≥3 条站内链接；风险提示；无预测/点位。
 - 中英策略：**zh 优先**，en 仅对 pillar 做人工级翻译，避免机翻痕迹拖累 E-E-A-T。
+- **进度**：
+  - 2026-12-27 第一批 3 篇（股票簇）已写完并本地构建通过，待发布：`docs/zh/finance/stock/{kline-volume,ma-lag,volatility-std}.md`，汉字数 1807/1950/2038，均含 1 个自算示例（新浪财经 sh000001 日 K，2026-09-11~12-25，取数日 2026-12-27）、3–4 张自制表、3 条 FAQ、6 条站内内链、风险提示，无预测/点位。
+  - 因 3 篇为 zh-only，`transformHead` 已改为**仅在对应语种页面真实存在时**输出 hreflang（避免把 en 版指向 404）；有对应页的旧文输出不变，sitemap 由 42 条增至 45 条。
+  - 下一批：基金簇 3 篇（费率与费后收益、跟踪误差、折溢价）→ 期货簇 3 篇（保证金与强平线计算、基差、展期）→ 回填 stock pillar（`stock/index.md` 正文加厚）。
 
 **Gate 1**：累计 ≥40 篇合规内容；GSC 30 天点击 ≥50，且 ≥10 个 query 有展现。
 
