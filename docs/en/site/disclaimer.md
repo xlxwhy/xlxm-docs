@@ -12,7 +12,7 @@ title: Disclaimer
 
 ## Investment Disclaimer
 
-**Jinrong Xiaoguan** is a **personal, non-commercial project, not a licensed financial institution**, and provides no regulated financial services. All content (including technical analysis, articles, data, charts and tool introductions on stocks, funds, futures, precious metals and crypto) is **for learning and information only and does not constitute investment advice, an offer, solicitation or recommendation**.
+**Financial Teahouse** is a **personal, non-commercial project, not a licensed financial institution**, and provides no regulated financial services. All content (including technical analysis, articles, data, charts and tool introductions on stocks, funds, futures, precious metals and crypto) is **for learning and information only and does not constitute investment advice, an offer, solicitation or recommendation**.
 
 Technical analysis content is based solely on historical market data for explaining indicator principles, patterns and trend-identification methods. It is a description of historical phenomena and method teaching, **not a forecast of future prices, buy/sell points or trading signals**.
 

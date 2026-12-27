@@ -3,7 +3,7 @@
 ## META
 - repo: https://github.com/xlxwhy/xlxm-docs.git (owner xlxwhy)
 - domain: xlxm.cn (CNAME); legacy refs xlxf.cn
-- name: 聚合文档与资讯 → 「金融小馆」（个人作品、非正式金融机构，2026-12-27 定稿）；定位「基于行情数据的纯技术分析 + 金融知识科普」（见 ctx-plan.md 第九节）
+- name: 聚合文档与资讯 → 「金融茶馆」（原「金融小馆」，2026-12-27 改名；个人作品、非正式金融机构）；定位「基于行情数据的纯技术分析 + 金融知识科普」（见 ctx-plan.md 第九节）
 - type: VitePress 1.6.3 static site + GitHub Actions Pages deploy + Google Adsense
 - purpose: 原创金融科普 + 行情数据纯技术分析内容做 SEO 获取 Google 自然流量，Adsense 变现（详见 ctx-plan.md、ctx-compliance.md）
 - lang: zh-CN (root locale active); en locale config exists but disabled in config.js
@@ -30,7 +30,7 @@
 - output: `docs/.vitepress/dist/`（akshare 子站拷入 `dist/document/akshare/`）
 - CI node: 18.x；仅 `.github/workflows/deploy-with-push.yml`；Adsense: ca-pub-6579111049316949 (slot 8705179855)
 - 旧采集脚本/定时 workflow/非金融子站已删除，见 ctx-plan.md 第十一节
-- site_name: 金融小馆（个人作品、非正式金融机构）；已应用到 config.js、首页、关于页、免责声明
+- site_name: 金融茶馆（原「金融小馆」，2026-12-27 改名；个人作品、非正式金融机构）；已应用到 config.js、首页、关于页、免责声明、支持作者组件（中英对照）
 - i18n: locales root(zh-CN)/en(en-US)，head 内联脚本按 navigator.language 自动跳 /en/（首次访问且无 localStorage.jr_xg_lang 偏好），ThemeLayout 记录手动选择；英文内容在 docs/en/
 - support: 支持作者页 docs/{zh,en}/site/support.md + 组件 src/components/SupportAuthor.vue；二维码已配置 `/image/weixin-me.jpg`(加好友) 与 `/image/weixin-pay.jpg`(微信支付打赏)，源文件在 docs/public/image/；合规边界见 ctx-compliance.md 三·补2
 - status: 已落地合规/导航/中英文 i18n/支持作者/二维码配置，并彻底删除旧站点残留内容（2026-12-27）；主站构建 8.86s（原约 8 分钟）。ctx-0001~0007 为改造前历史架构归档（对应内容已删除），当前有效状态以 ctx-plan、ctx-compliance 及本索引为准

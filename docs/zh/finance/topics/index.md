@@ -6,7 +6,7 @@ footer: true
 prev: false
 next: false
 hideAdContent: true
-description: 金融小馆资讯专题：按发布时间倒序收录所有原创专题文章，涵盖密码学、钱包安全与金融知识科普，不构成投资建议。
+description: 金融茶馆资讯专题：按发布时间倒序收录所有原创专题文章，涵盖密码学、钱包安全与金融知识科普，不构成投资建议。
 ---
 
 # 资讯专题

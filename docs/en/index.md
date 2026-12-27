@@ -1,6 +1,6 @@
 ---
 layout: doc
-title: Jinrong Xiaoguan
+title: Financial Teahouse
 sidebar: false
 footer: true
 prev: false

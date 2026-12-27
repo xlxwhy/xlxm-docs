@@ -84,10 +84,11 @@
 - `npm run build` 含 `git fetch --unshallow`，本地完整仓库会报错；本地直接 `vitepress build docs` 即可。
 
 ## 九、站点命名（2026-12-27 定稿）
-- **站名：「金融小馆」（用户最终选定）**
+- **站名：「金融茶馆」（2026-12-27 二次调整，用户最终选定；此前为「金融小馆」）**
   - 定位补充：个人作品，不追求正式正规品牌；后续发布基于行情数据的纯技术分析 + 金融知识科普；**非正式金融机构、不提供持牌服务**。
   - 合规核查：Web 检索无同名金融/投顾站点，无重名冲突；名称无荐股/预测/收益/投顾暗示，不触碰红线。
-  - 已应用到代码：`config.js`(title/description)、`docs/index.md`、`docs/zh/index.md`、`docs/zh/site/about.md`、`docs/zh/site/disclaimer.md`，均明确「个人作品/非正式金融机构/纯技术分析不预测涨跌」。
+  - 已应用到代码：`config.js`(SITE_NAME_ZH/EN、title/description)、`docs/index.md`、`docs/zh/index.md`、`docs/zh/finance/{,topics/}index.md`、`docs/zh/site/about.md`、`docs/zh/site/disclaimer.md`、`src/components/SupportAuthor.vue` 及 en 站对照文案；英文名由 `Jinrong Xiaoguan` 改为 `Financial Teahouse`。
+  - 改名代价（已在决策时确认接受）：①「茶馆」为社交/休闲意象，会持续吸引「有没有票推荐/能否进群」类访客，需靠内容与免责声明反复纠正预期；② 语义紧邻「金融茶」（2023 年前后媒体密集报道的茶叶金融化炒作爆雷模式），存在负面联想；③ 通用词品牌可识别性弱，品牌词搜索会混入茶楼/茶饮意图。
 - 曾推荐但未采用：「观数知势」（4 字，更贴合数据/趋势/科普定位，用户偏好「小馆」的轻量个人感）。
 - 备选（均 4 字、合规）：「析数观势」（重数据分析）、「明数识势」（重科普启蒙）、「量价观微」（重技术面、偏窄）。
 - 否决「金融客栈」：已存在同名投资咨询门户 `www.jrkz.com`（耀天投资咨询，含外汇/贵金属「操作指导、投资增值服务」），易混同且触碰「不暗示投资咨询」红线；「客栈」休闲意象弱化专业感、无 SEO 关键词。详见 `ctx-compliance.md`。
@@ -114,6 +115,10 @@
 | 2026-12-27 | crypto 板块补 `hideAdContent:true` 并刷新 sitemap | 通过 | 为 `docs/{zh,en}/finance/crypto/` 4 页补 `hideAdContent:true`，随 commit `ce1a7229` 部署验证线上 crypto 页无广告位后，经 `ops.py sitemap --submit --force` 刷新两条 sitemap（主站 43 URL 合规自查通过，akshare 子站）；GSC `lastSubmitted`/`lastDownloaded` 均更新至 2026-12-27T09:19Z；同步更新 `ctx-compliance.md`/`ops.py` 中 crypto 待处理表述为已解决 |
 | 2026-12-27 | P0 可索引化（SEO head / 内链 / sitemap 去重 / akshare noindex / 广告位 SPA 修正 / ops.py inspect） | 通过（附遗留项） | 全站注入 canonical+hreflang+JSON-LD、板块页与文章页内链自动生成、主站 sitemap 42 URL 且剔除重复首页、`document/akshare` 整站 noindex 停止提交、广告位随真实 PV 重建；实测 `/finance/` 收录率 0%（非合规问题，属未部署+未被发现）；本地 Node18 构建通过，随后由用户发布上线；遗留：语言切换器在 `/zh/` 页生成 `/en/zh/...` 死链 |
 | 2026-12-27 | P1 第一批 3 篇（股票簇 K 线/均线/波动率）+ hreflang 按页存在性输出 | 通过 | 三篇均 ≥1800 汉字、1 自算示例（标来源+取数日）、3 条 FAQ、≥3 内链、风险提示；红线 7 自查：只描述历史数据与算法，均线交叉/长上影明确写为「事后描述、不含预测信息」，无目标价/点位/信号；因新增文章为 zh-only，`config.js` 改为仅在对应语种页存在时输出 hreflang（有对应页的旧文输出不变，已验证 pe-pb 仍为 zh+en+x-default），sitemap 42→45；本地 Node18 构建通过 |
+| 2026-12-27 | P1 首批 3 篇部署上线 + sitemap 刷新 + 收录复测 | 通过 | run #297 因 `deploy-pages` 读取产物元数据竞态失败（artifact 实际已上传成功，属 GitHub 侧抖动），重新触发 run #298 成功；3 页线上 200、canonical 正确、无错误 en hreflang；sitemap 提交 45 URL；`/finance/` 收录 1/33（前基线 0/30），Google 已抓取 `/zh/finance/crypto/`（2026-12-27T10:33Z），Gate 0（≥80%）尚未达成 |
+| 2026-12-27 | en 站 noindex + 取消 en hreflang + sitemap 剔除 en | 通过 | 依据 GSC 28 天页面级数据：`/en/*` 展现 0、点击 0、未被收录，机会成本为零；内容为中文直译属 thin，故 noindex 而非删除；zh 页 hreflang 仅保留 zh-CN + x-default（指向 noindex 页属无效信号）；sitemap 45→24 |
+| 2026-12-27 | 撤销旧链承接页 + `ops.py sitemap --delete` | 通过 | 决策：不刻意承接旧链接流量，已删除 30 个承接页与生成器 `bin/gen-legacy-redirects.mjs`，旧 URL 维持 404；`ops.py sitemap` 新增 `--delete`（判据：除主站 sitemap 外全部删除），已清掉 openai/vitepress/vitejs 三条失效 sitemap，并随后删除 akshare 子站 sitemap（该子站整站 noindex，sitemap 既不提交也不保留，避免 GSC 出现「已提交但被 noindex 排除」噪声） |
+| 2026-12-27 | 站名由「金融小馆」改为「金融茶馆」 | 通过（附定位风险） | 全站中英文案、`SITE_NAME_ZH/EN`、`SupportAuthor.vue` 共 13 处已同步；英文名改 `Financial Teahouse`。合规上无红线（无持牌暗示、无同名冲突），但「茶馆」社交意象易招来荐股/进群类预期，语义紧邻「金融茶」炒作爆雷词，已记入第九节作为长期需守的边界 |
 
 ## 十一、旧站点残留清理（2026-12-27 完成）
 - 目标：彻底删除旧「聚合文档与资讯」站点残留，仅保留新金融博客 + AKShare 数据工具，解决编译慢与合规遗留风险。
@@ -154,9 +159,11 @@
 - 单篇硬门槛（缺一不发）：≥1500 字；1 个自算示例（来源+日期）；1 张自制表/图；FAQ 3 条；≥3 条站内链接；风险提示；无预测/点位。
 - 中英策略：**zh 优先**，en 仅对 pillar 做人工级翻译，避免机翻痕迹拖累 E-E-A-T。
 - **进度**：
-  - 2026-12-27 第一批 3 篇（股票簇）已写完并本地构建通过，待发布：`docs/zh/finance/stock/{kline-volume,ma-lag,volatility-std}.md`，汉字数 1807/1950/2038，均含 1 个自算示例（新浪财经 sh000001 日 K，2026-09-11~12-25，取数日 2026-12-27）、3–4 张自制表、3 条 FAQ、6 条站内内链、风险提示，无预测/点位。
+  - 2026-12-27 第一批 3 篇（股票簇）**已上线**（commit `ed0f59a`，run #298）：`docs/zh/finance/stock/{kline-volume,ma-lag,volatility-std}.md`，汉字数 1807/1950/2038，均含 1 个自算示例（新浪财经 sh000001 日 K，2026-09-11~12-25，取数日 2026-12-27）、3–4 张自制表、3 条 FAQ、6 条站内内链、风险提示，无预测/点位。线上已验证 3 页 200、canonical 正确、无错误 en hreflang；sitemap 已刷新提交（45 URL）。
+  - 数据校验（发布前）：同一接口两次抓取零差异；与腾讯行情交叉验证重叠 30 个交易日 OHLC 全一致；70 个交易日无周末日期，断档与中秋/国庆休市吻合；文中 48 个数值全部脚本断言通过。
   - 因 3 篇为 zh-only，`transformHead` 已改为**仅在对应语种页面真实存在时**输出 hreflang（避免把 en 版指向 404）；有对应页的旧文输出不变，sitemap 由 42 条增至 45 条。
   - 下一批：基金簇 3 篇（费率与费后收益、跟踪误差、折溢价）→ 期货簇 3 篇（保证金与强平线计算、基差、展期）→ 回填 stock pillar（`stock/index.md` 正文加厚）。
+  - **Gate 0 进展（2026-12-27 复测）**：`/finance/` 相关 33 条 URL 收录 **1/33（3%）**，基线为 0/30；`/zh/finance/futures/` 已收录，`/zh/finance/crypto/` 已抓取未编入索引（Google 抓取时间 2026-12-27T10:33Z，说明 P0 部署后爬虫已进入）。前基线快照另存 `baseline_index_status_20261227_pre_p0.json`。
 
 **Gate 1**：累计 ≥40 篇合规内容；GSC 30 天点击 ≥50，且 ≥10 个 query 有展现。
 
@@ -179,7 +186,7 @@
 
 ### 待决策项
 - **D1 AKShare 文档镜像**：45 个 URL 常年 `indexed=0` 且与官方文档重复（薄/重复内容），建议整站 `noindex`，把权重集中到原创；后续用「AKShare 数据说明 + 原创示例」页替代。
-- **D2 en 版本**：短期 `noindex` 或仅 pillar 人工翻译，待中文起量再放开。
+- **D2 en 版本（2026-12-27 已决策并执行）**：en 全站 `noindex,follow` + 移出 sitemap + 取消指向 en 的 hreflang；内容保留不删。依据：GSC 近 28 天 `/en/*` 展现 0、点击 0 且未被收录（机会成本为零），内容为中文页逐句直译（篇幅约为中文 1/5、无本地化、无独立 FAQ），YMYL 下属 thin 页会拉低站点级质量评估。恢复索引的量化门槛：单页 28 天展现 ≥30 且 CTR>0，或该英文主题确认有明确检索需求，再做人**人工级翻译 + 本地化**后逐页放开。
 - **D3 产能**：每周 5 篇是成败变量；人力不足则降为每周 2 篇、每篇 2500 字 + 数据图，宁少勿滥。
 
 ### 预期与风险

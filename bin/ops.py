@@ -42,10 +42,8 @@ ADSENSE_BASE = "https://adsense.googleapis.com/v2"
 SITEMAPS = [
     "https://xlxm.cn/sitemap.xml",
 ]
-# document/akshare 为第三方文档镜像，已整站 noindex，不再提交其 sitemap
-NOINDEX_SITEMAPS = [
-    "https://xlxm.cn/document/akshare/sitemap.xml",
-]
+# document/akshare 为第三方文档镜像，已整站 noindex：其 sitemap 既不提交，也不保留在 GSC
+# （--delete 的判据即「除 SITEMAPS 外全部删除」，无需单独维护例外清单）
 DISALLOWED_PATH_PARTS = ["/zh/news/", "/zh/article/", "/zh/document/"]
 AUTH_SCOPES = [
     "https://www.googleapis.com/auth/adsense.readonly",
@@ -307,10 +305,19 @@ def cmd_sitemap(args):
         target = "%s/sites/%s/sitemaps/%s" % (GSC_BASE, q, urllib.parse.quote(feedpath, safe=""))
         api_request("PUT", target, token)
         print("  已提交：", feedpath)
-    if not args.submit:
-        print("\n（当前为查看模式；加 --submit 才会提交）")
-    print("\n合规提醒：提交前须确认 crypto 板块页面已设 hideAdContent:true 并已部署"
-          "（2026-12-27 已补齐，见 ctx-compliance.md 第三节）。")
+    if args.delete:
+        stale = [p for p in submitted if p not in SITEMAPS]
+        if not stale:
+            print("\n没有需要删除的 sitemap（白名单外已无残留）")
+        for feedpath in stale:
+            target = "%s/sites/%s/sitemaps/%s" % (GSC_BASE, q, urllib.parse.quote(feedpath, safe=""))
+            api_request("DELETE", target, token)
+            print("  已删除：", feedpath)
+    if not args.submit and not args.delete:
+        print("\n（当前为查看模式；加 --submit 提交/刷新，加 --delete 清理白名单外的失效 sitemap）")
+    if args.submit:
+        print("\n合规提醒：提交前须确认 crypto 板块页面已设 hideAdContent:true 并已部署"
+              "（2026-12-27 已补齐，见 ctx-compliance.md 第三节）。")
 
 
 # ---------------- 子命令 api（通用调用，免写新脚本） ----------------
@@ -547,10 +554,11 @@ def build_parser():
     sp.add_argument("--site-url")
     sp.set_defaults(func=cmd_fetch)
 
-    sp = sub.add_parser("sitemap", help="查看/提交 sitemap（带合规自查）")
+    sp = sub.add_parser("sitemap", help="查看/提交/删除 sitemap（带合规自查）")
     add_common(sp)
     sp.add_argument("--submit", action="store_true")
     sp.add_argument("--force", action="store_true")
+    sp.add_argument("--delete", action="store_true", help="删除已提交但不在 SITEMAPS 内（即主站之外）的 sitemap")
     sp.add_argument("--site-url")
     sp.add_argument("--repo", default=DEFAULT_REPO)
     sp.set_defaults(func=cmd_sitemap)

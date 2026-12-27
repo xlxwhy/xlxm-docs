@@ -40,7 +40,7 @@ const { localeIndex } = useData()
 
 const I18N = {
   zh: {
-    intro: '「金融小馆」是个人作品，纯属兴趣与学习记录。若内容对你有帮助，欢迎加微信交流或自愿小额支持，你的鼓励是我持续更新的动力。',
+    intro: '「金融茶馆」是个人作品，纯属兴趣与学习记录。若内容对你有帮助，欢迎加微信交流或自愿小额支持，你的鼓励是我持续更新的动力。',
     wechatTitle: '加微信交流',
     wechatPlaceholder: '图片加载失败：/image/weixin-me.jpg',
     wechatDesc: '内容勘误、技术交流与合作沟通。不提供投资咨询、不荐股、不带单、不建收费群。',
@@ -50,7 +50,7 @@ const I18N = {
     note: '温馨提示：本站为个人非营利科普作品，非正式金融机构，不提供任何持牌服务；加微信或打赏均不构成投资建议，也不形成任何服务对价关系。市场有风险，决策需独立判断，详见免责声明。'
   },
   en: {
-    intro: 'Jinrong Xiaoguan is a personal, non-commercial project for learning and sharing. If you find the content useful, feel free to connect on WeChat or leave a voluntary tip.',
+    intro: 'Financial Teahouse is a personal, non-commercial project for learning and sharing. If you find the content useful, feel free to connect on WeChat or leave a voluntary tip.',
     wechatTitle: 'Connect on WeChat',
     wechatPlaceholder: 'Image failed to load: /image/weixin-me.jpg',
     wechatDesc: 'For corrections, technical discussion and collaboration only. No investment advice, no stock picks, no signals, no paid groups.',

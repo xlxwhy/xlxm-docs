@@ -1,6 +1,6 @@
 ---
 layout: doc
-title: 金融小馆
+title: 金融茶馆
 sidebar: false
 footer: true
 prev: false

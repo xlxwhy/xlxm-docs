@@ -10,7 +10,7 @@ title: About
 
 # About
 
-**Jinrong Xiaoguan** is a personal, non-commercial project, not a licensed financial institution and does not provide any regulated financial services. It focuses on **Stocks, Funds, Futures, Precious Metals and Crypto** with two content lines:
+**Financial Teahouse** is a personal, non-commercial project, not a licensed financial institution and does not provide any regulated financial services. It focuses on **Stocks, Funds, Futures, Precious Metals and Crypto** with two content lines:
 
 - **Pure trend technical analysis**: based on historical market data, covering indicator principles, chart patterns, trend identification methods and reviews — describing methods and historical phenomena only, never forecasting future prices or giving buy/sell points.
 - **Financial education**: basic concepts, market mechanisms, valuation, risk knowledge and data tools.

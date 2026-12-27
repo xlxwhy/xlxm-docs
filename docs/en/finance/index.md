@@ -6,7 +6,7 @@ footer: true
 prev: false
 next: false
 hideAdContent: false
-description: 'Jinrong Xiaoguan financial education hub: original articles across stocks, funds, futures, metals and crypto, plus topic articles. Educational only, not investment advice.'
+description: 'Financial Teahouse education hub: original articles across stocks, funds, futures, metals and crypto, plus topic articles. Educational only, not investment advice.'
 ---
 
 # Financial Education

@@ -6,7 +6,7 @@ footer: true
 prev: false
 next: false
 hideAdContent: false
-description: 金融小馆金融科普总览：按板块收拢股票、基金、期货、贵金属、数字货币的原创科普文章与专题，纯知识科普，不构成投资建议。
+description: 金融茶馆金融科普总览：按板块收拢股票、基金、期货、贵金属、数字货币的原创科普文章与专题，纯知识科普，不构成投资建议。
 ---
 
 # 金融科普

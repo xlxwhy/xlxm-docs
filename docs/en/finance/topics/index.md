@@ -6,7 +6,7 @@ footer: true
 prev: false
 next: false
 hideAdContent: true
-description: All original topic articles on Jinrong Xiaoguan, listed newest first, covering cryptography, wallet safety and financial education. Not investment advice.
+description: All original topic articles on Financial Teahouse, listed newest first, covering cryptography, wallet safety and financial education. Not investment advice.
 ---
 
 # Insights
