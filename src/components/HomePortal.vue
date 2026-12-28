@@ -45,7 +45,7 @@
         <h2>{{ t.moreTitle }}</h2>
       </div>
       <div class="hp-links">
-        <a class="hp-link-card" href="/document/akshare/document/tutorial.html" target="_self">
+        <a class="hp-link-card" :href="t.toolsLink" :target="t.toolsTarget">
           <strong>{{ t.toolsTitle }}</strong>
           <span>{{ t.toolsDesc }}</span>
         </a>
@@ -134,6 +134,8 @@ const t = computed(() =>
         moreTitle: 'Tools & More',
         toolsTitle: 'Data Tools (AKShare)',
         toolsDesc: 'Open-source financial data API documentation',
+        toolsLink: '/document/akshare/document/tutorial.html',
+        toolsTarget: '_self',
         supportTitle: 'Support the Author',
         supportDesc: 'Errata, technical exchange and voluntary support',
         supportLink: '/en/site/support',
@@ -155,8 +157,10 @@ const t = computed(() =>
         allLink: '/zh/finance/',
         allLinkText: '全部科普',
         moreTitle: '工具与更多',
-        toolsTitle: '数据工具（AKShare）',
-        toolsDesc: '开源金融数据接口文档',
+        toolsTitle: '数据来源与计算口径',
+        toolsDesc: '六类数据源、区间约定与复算方法',
+        toolsLink: '/zh/finance/data-notes',
+        toolsTarget: null,
         supportTitle: '支持作者',
         supportDesc: '内容勘误、技术交流与自愿支持',
         supportLink: '/zh/site/support',
@@ -219,13 +223,15 @@ const t = computed(() =>
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
-  transition: opacity 0.15s, border-color 0.15s;
-}
-.hp-btn:hover {
-  opacity: 0.85;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .hp-btn-primary {
   background: var(--vp-c-brand-1);
+  color: #fff;
+}
+/* 悬停改为加深底色，不用整体降透明度（降透明度会把白字一起冲淡） */
+.hp-btn-primary:hover {
+  background: var(--vp-c-brand-2);
   color: #fff;
 }
 .hp-btn-ghost {
@@ -234,6 +240,8 @@ const t = computed(() =>
 }
 .hp-btn-ghost:hover {
   border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
 }
 
 /* Section common */

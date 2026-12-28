@@ -92,6 +92,11 @@
 - **技术一致性要求**：`noindex` 页不参与 hreflang（指向 noindex 页是无效信号）；不要用 `robots.txt` 的 `Disallow` 替代 `noindex`（屏蔽后爬虫看不到 noindex）。二者不可混用。
 - **旧链策略（2026-12-27 决策）**：**不刻意承接**已删页面的存量流量；已删除的 URL 保持 404，不建跳转页、不做 `meta refresh` 承接。理由：承接页本质是让搜索引擎把旧页信号转给新页，但旧页多为采集内容，其信号本身不具正向价值，且跳转页易被判定为 cloaking/低质中间页。
 
+## 三·补9、导航入口收敛与「全部科普」左菜单（2026-12-29）
+- **变更**：主站 nav 移除「数据工具 / Data Tools」入口（原指向 `/document/akshare/document/tutorial.html`）；AKShare 子站 nav 的「资讯首页」更名为「金融茶馆首页」，并移除指向自身教程页的「Document」项；`/zh/finance/`、`/zh/finance/data-notes`、`/zh/finance/topics/` 恢复左侧菜单（`config-zh.js` 新增 `"/zh/finance/"` 兜底侧栏，更具体的板块键优先命中）。
+- **理由**：AKShare 镜像整站 `noindex` 且与官方文档重复，占导航位会稀释主题信号并把内链导向不被收录的目录；数据工具作为取数参考入口保留 1 处（`docs/zh/finance/data-notes.md` 第五节），不再出现在全站导航与文末内链中。子站「Document」与侧栏文档树重复，无独立价值。
+- **仍须守住**：站内跳 AKShare 一律用站内路径 + `target="_self"`（防 SPA 拦截 404，见三·补4）；不得因移除导航而改为 `https://xlxm.cn/...` 外链；`document/akshare` 保持 `noindex, follow`，不进 sitemap。
+
 ## 四、风险处置原则
 - **阻断式**：命中红线 1–5 的内容/功能一律不得上线，先改后发。
 - **记录式**：每轮迭代在 `ctx-plan.md` 的「合规检查记录」追加一行：日期、迭代内容、检查结果、风险与处置。

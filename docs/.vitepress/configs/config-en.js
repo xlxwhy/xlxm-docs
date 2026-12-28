@@ -17,8 +17,6 @@ module.exports = {
       ]
     },
     { text: 'Insights', link: '/en/finance/topics/' },
-    // Internal sub-site, not an external link; target=_self avoids SPA 404
-    { text: 'Data Tools', link: '/document/akshare/document/tutorial.html', target: '_self' },
     { text: 'Support', link: '/en/site/support' },
     { text: 'About', link: '/en/site/about' },
   ],

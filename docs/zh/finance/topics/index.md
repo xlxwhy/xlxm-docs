@@ -1,7 +1,6 @@
 ---
 layout: doc
 title: 资讯专题
-sidebar: false
 footer: true
 prev: false
 next: false

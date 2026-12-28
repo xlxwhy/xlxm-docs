@@ -1,7 +1,6 @@
 ---
 layout: doc
 title: 本站数据来源与计算口径
-sidebar: false
 footer: true
 prev: false
 next: false

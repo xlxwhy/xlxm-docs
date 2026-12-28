@@ -1,7 +1,6 @@
 ---
 layout: doc
 title: 金融科普
-sidebar: false
 footer: true
 prev: false
 next: false

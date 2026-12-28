@@ -107,18 +107,12 @@ function nav(): DefaultTheme.NavItem[] {
   return [
     {
       // 主站是另一套 VitePress 应用，跨应用跳转用同标签页打开、不显示外链图标
-      text: '资讯首页',
+      text: '金融茶馆首页',
       link: `${BASEHOST}`,
       target: '_self',
       noIcon: true,
       activeMatch: '/'
     },
-    {
-      text: 'Document',
-      link: '/document/tutorial',
-      activeMatch: '/document/'
-    },
- 
   ]
 }
 
