@@ -1,4 +1,4 @@
----
+﻿---
 layout: doc
 title: 移动平均线 MA 的计算与滞后性
 description: 用上证指数公开日线数据手算 MA5 与 MA20，拆解均线的等权结构、滞后成因、参数敏感性、交叉现象与四个实现坑，纯方法科普，不构成投资建议。
@@ -123,4 +123,4 @@ MA_N(t) - MA_N(t-1) = ( P_t - P_(t-N) ) / N
 
 > **风险提示**：本文仅讲解均线的计算方式及其在历史数据上的表现，不预测涨跌、不给出目标价或买卖点位、不构成任何投资建议。市场有风险，决策需独立判断，详见[免责声明](/zh/site/disclaimer)。
 
-延伸阅读：[K 线四价与成交量怎么读](/zh/finance/stock/kline-volume) · [波动率怎么算：日收益率标准差与年化](/zh/finance/stock/volatility-std) · [什么是股票](/zh/finance/stock/what-is-stock) · [股票板块概览](/zh/finance/stock/) · [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}
+延伸阅读：[K 线四价与成交量怎么读](/zh/finance/stock/kline-volume) · [波动率怎么算：日收益率标准差与年化](/zh/finance/stock/volatility-std) · [什么是股票](/zh/finance/stock/what-is-stock) · [股票板块概览](/zh/finance/stock/) · [数据来源与计算口径](/zh/finance/data-notes)

@@ -1,4 +1,4 @@
----
+﻿---
 layout: doc
 title: 跟踪误差与跟踪偏离度怎么算
 description: 用 510300 净值与沪深300 指数的真实数据，讲清跟踪偏离度与跟踪误差的定义、口径差异、年化方法，以及为什么这两个指标必须连着窗口一起看。纯方法科普，不构成投资建议。
@@ -97,4 +97,4 @@ date: 2026-12-27
 
 > **风险提示**：本文仅讲解跟踪误差与跟踪偏离度的计算方法及其在历史数据上的表现，不预测收益、不推荐产品、不构成投资建议。基金有风险，历史业绩不代表未来表现，详见[免责声明](/zh/site/disclaimer)。
 
-延伸阅读：[基金费率与费后收益怎么算](/zh/finance/fund/fee-after-cost) · [ETF 折溢价是什么](/zh/finance/fund/premium-discount) · [指数基金与 ETF](/zh/finance/fund/index-etf) · [波动率怎么算](/zh/finance/stock/volatility-std) · [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}
+延伸阅读：[基金费率与费后收益怎么算](/zh/finance/fund/fee-after-cost) · [ETF 折溢价是什么](/zh/finance/fund/premium-discount) · [指数基金与 ETF](/zh/finance/fund/index-etf) · [波动率怎么算](/zh/finance/stock/volatility-std) · [数据来源与计算口径](/zh/finance/data-notes)

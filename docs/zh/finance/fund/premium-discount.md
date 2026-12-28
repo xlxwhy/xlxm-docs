@@ -1,4 +1,4 @@
----
+﻿---
 layout: doc
 title: ETF 折溢价是什么：为什么场内价比净值高或低
 description: 用 510300 的场内收盘价与单位净值逐日比对，讲清折溢价的计算、IOPV 与实际净值的口径差别、申赎套利为何不总能抹平价差，以及 78 个交易日的真实分布。纯方法科普，不构成投资建议。
@@ -119,4 +119,4 @@ ETF 的折溢价之所以通常很小，是因为存在申赎套利：溢价时�
 
 > **风险提示**：本文仅讲解折溢价的计算方式与其在历史数据上的分布，不预测涨跌、不提供交易信号、不构成投资建议。ETF 交易存在折溢价、流动性与跟踪偏离风险，决策需独立判断，详见[免责声明](/zh/site/disclaimer)。
 
-延伸阅读：[跟踪误差与跟踪偏离度怎么算](/zh/finance/fund/tracking-error) · [基金费率与费后收益怎么算](/zh/finance/fund/fee-after-cost) · [指数基金与 ETF](/zh/finance/fund/index-etf) · [基金板块概览](/zh/finance/fund/) · [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}
+延伸阅读：[跟踪误差与跟踪偏离度怎么算](/zh/finance/fund/tracking-error) · [基金费率与费后收益怎么算](/zh/finance/fund/fee-after-cost) · [指数基金与 ETF](/zh/finance/fund/index-etf) · [基金板块概览](/zh/finance/fund/) · [数据来源与计算口径](/zh/finance/data-notes)

@@ -1,4 +1,4 @@
----
+﻿---
 layout: doc
 title: 波动率怎么算：日收益率标准差与年化
 description: 从收益率口径、样本标准差到 √t 年化法则，用上证指数四个不同窗口的实测数据说明波动率对窗口极度敏感，并对比 ATR 与常见误用。纯方法科普，不构成投资建议。
@@ -142,4 +142,4 @@ ATR_t = ( ATR_(t-1) × 13 + TR_t ) / 14      // Wilder 平滑
 
 > **风险提示**：本文仅讲解波动率的计算方式与统计性质，不预测涨跌、不构成任何投资建议，也不对任何标的作评价。市场有风险，决策需独立判断，详见[免责声明](/zh/site/disclaimer)。
 
-延伸阅读：[移动平均线 MA 的计算与滞后性](/zh/finance/stock/ma-lag) · [K 线四价与成交量怎么读](/zh/finance/stock/kline-volume) · [期货合约与保证金](/zh/finance/futures/futures-basics) · [股票板块概览](/zh/finance/stock/) · [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}
+延伸阅读：[移动平均线 MA 的计算与滞后性](/zh/finance/stock/ma-lag) · [K 线四价与成交量怎么读](/zh/finance/stock/kline-volume) · [期货合约与保证金](/zh/finance/futures/futures-basics) · [股票板块概览](/zh/finance/stock/) · [数据来源与计算口径](/zh/finance/data-notes)

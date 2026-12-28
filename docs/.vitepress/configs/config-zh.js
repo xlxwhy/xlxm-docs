@@ -15,6 +15,7 @@ module.exports = {
         { text: '期货', link: '/zh/finance/futures/' },
         { text: '贵金属', link: '/zh/finance/metal/' },
         { text: '数字货币', link: '/zh/finance/crypto/' },
+        { text: '数据口径', link: '/zh/finance/data-notes' },
       ]
     },
     { text: '资讯专题', link: '/zh/finance/topics/' },

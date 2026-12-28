@@ -1,4 +1,4 @@
----
+﻿---
 layout: doc
 title: K 线四价与成交量：一根 K 线该怎么读
 description: 用上证指数两个真实交易日的数据，逐项拆解开高低收四价、实体与影线、振幅、涨跌幅分母、成交量与量比的计算口径，并列出单根 K 线最常见的四类误读。纯方法科普，不构成投资建议。
@@ -118,4 +118,4 @@ date: 2026-12-27
 
 > **风险提示**：本文仅讲解 K 线与成交量的计算口径及其对历史数据的描述方式，不预测涨跌、不给出目标价或买卖点位、不构成任何投资建议。市场有风险，决策需独立判断，详见[免责声明](/zh/site/disclaimer)。
 
-延伸阅读：[移动平均线 MA 的计算与滞后性](/zh/finance/stock/ma-lag) · [波动率怎么算：日收益率标准差与年化](/zh/finance/stock/volatility-std) · [什么是股票](/zh/finance/stock/what-is-stock) · [期货合约与保证金](/zh/finance/futures/futures-basics) · [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}
+延伸阅读：[移动平均线 MA 的计算与滞后性](/zh/finance/stock/ma-lag) · [波动率怎么算：日收益率标准差与年化](/zh/finance/stock/volatility-std) · [什么是股票](/zh/finance/stock/what-is-stock) · [期货合约与保证金](/zh/finance/futures/futures-basics) · [数据来源与计算口径](/zh/finance/data-notes)

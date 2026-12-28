@@ -17,6 +17,7 @@
 | `ctx-writing.md` | 写作规范 | 写/改/译任何一篇文章之前 | 硬门槛、AI 痕迹、技术痕迹、数据来源、内链、发布流程 |
 | `ctx-0008.md` | 运营数据 | 拉 GSC/AdSense 数据、授权、`ops.py` 用法 | OAuth、GSC、AdSense、快照、sitemap 提交、私有凭证 |
 | `ctx-0009.md` | 运营日志规范 | 写每日运营分析日志 | ops 日志、按天文件、结论格式 |
+| `ctx-0010.md` | 数据源（同花顺） | 取行情/财报/基金/期货数据样本、接 MCP/CLI/SDK | 同花顺、fuyao、REST 73 条、MCP 104 个、限流 429/4001、端内限制、复权口径、数据源凭证 |
 | `archive/ctx-0001..0007.md` | 历史归档 | 仅追溯改造前架构（对应功能已删除） | 旧采集、旧子站、旧 CI、旧主题 |
 
 ## 三、按任务找文档
@@ -27,6 +28,7 @@
 | 判断某个表述是否违规 | `ctx-compliance.md` 第一节（红线）、第二节（清单） |
 | 改站点配置 / SEO head / sitemap | `ctx-plan.md` 第十二节 P0 表 + 「四、当前事实快照」的 seo 行 |
 | 拉运营数据 / 提交 sitemap | `ctx-0008.md`；命令速查见本页「五」 |
+| 取行情/财报/基金/期货数据样本 | `ctx-0010.md`（接口清单、窗口与复权口径、端内限制）→ `ctx-writing.md` 第四节（标注方式） |
 | 记录当日运营结论 | `ctx-0009.md` + 私密 `ops/YYYY-MM-DD.md` |
 | 新增板块或页面 | `ctx-plan.md` 第三节（架构） + `ctx-writing.md` 第五节（frontmatter/侧栏） |
 | 查某个决策为什么这么定 | `ctx-plan.md` 第十节（合规记录时间线）、第九节（命名沿革） |
@@ -40,19 +42,24 @@
 - 技术栈：VitePress 1.6.3（Node 18）+ GitHub Actions Pages 部署 + Google AdSense（`ca-pub-6579111049316949`）
 
 **内容**
-- 五大板块各 1 篇概览 + 14 篇原创文章：股票 5、基金 5、期货 1、贵金属 1、数字货币 1、资讯专题 1
+- 五大板块各 1 篇概览 + 15 篇原创文章（股票 5、基金 5、期货 1、贵金属 1、数字货币 1、资讯专题 2）+ 1 篇「数据来源与计算口径」方法页（2026-12-29 新增）
 - 新增文章必须手工加入 `docs/.vitepress/configs/config-zh.js` 的 sidebar（列表页与首页卡片是自动的）
+
+**数据源（2026-12-29）**
+- 取数口径仍以「新浪 + 腾讯双源比对」为准（`ctx-writing.md` 四）；同花顺金融数据 API（fuyao，REST 73 条 / MCP 104 个）作为第三源与能力扩展，详见 `ctx-0010.md`
+- 同花顺 Key 存私密凭证 `E:\xfile\xdata\content\xlxm\credentials-ths.json`，**不落**知识库、公开仓库、文章与前端；`xdata/.gitignore` 已忽略 `content/xlxm/credentials*.json`
+- 「端内专享」接口（个股/指数主力资金、筹码形态、新增概念、宽基 ETF 净流入、成交额预测、期货 F10、资讯事件库）普通 Key 取不到；`stock-basics`、`index-overview` 标注敬请期待
 
 **SEO 现状（2026-12-27）**
 - `config.js` 的 `transformHead` 统一注入 canonical / og / JSON-LD；hreflang **仅中文页**输出 `zh-CN` + `x-default`
 - **en 站整体 `noindex,follow`**：不进 sitemap、不参与 hreflang；内容保留不删，恢复条件见 `ctx-plan.md` D2
-- sitemap：仅主站一条，27 URL；`/zh/` 重复首页归并到 `/`；首页条目的 `xhtml:link` 已剔除
+- sitemap：仅主站一条，本地构建 29 URL（2026-12-29；新增 data-notes 与美古专题各 1 条，部署后需再刷新提交）；`/zh/` 重复首页归并到 `/`；首页条目的 `xhtml:link` 已剔除
 - `document/akshare`（第三方文档镜像）整站 `noindex, follow`，其 sitemap 既不提交也不保留在 GSC
-- GSC 收录：`/finance/` 相关 33 条 URL **1/33**（`/zh/finance/futures/`）；Gate 0（≥80%）未达成
+- GSC 收录（2026-12-29 复测）：`/finance/` 相关 21 条中文 URL **12/21（57%）**；此前 12-27 为 1/33、基线 0/30。Gate 0（≥80%）仍未达成；金融页 30 天展现 0、点击 0（展现仍全部来自历史遗留页）
 
 **运营数据**
-- 私密根目录 `E:\xfile\xdata\content\xlxm\`：根为凭证（`credentials.json` 已就位）、`snapshots\` 为数据快照、`ops\` 为每日分析日志
-- 注意：`E:\xfile\xdata` 本身是 gitee 仓库，须防 `git add` 误提交凭证
+- 私密根目录 `E:\xfile\xdata\content\xlxm\`：根为凭证（`credentials.json`、`credentials-ths.json` 已就位）、`snapshots\` 为数据快照、`ops\` 为每日分析日志
+- `E:\xfile\xdata` 为 gitee **私密库**（2026-12-29 用户确认，暂按安全库处理）；已在 `.gitignore` 忽略 `content/xlxm/credentials*.json`，历史已提交的明文凭证**不做** git 历史重写
 
 **已知遗留（非阻塞）**
 - VitePress 语言切换器在 `/zh/...` 页生成 `/en/zh/...` 死链（root locale 与 `/zh/` 前缀不匹配）

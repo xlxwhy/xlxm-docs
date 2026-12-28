@@ -1,4 +1,4 @@
----
+﻿---
 layout: doc
 title: 基金费率与费后收益怎么算
 description: 拆解申购费、赎回费、管理费、托管费与销售服务费的计提方式，给出费后收益的正确算法、年费长期侵蚀的实测表、A/C 类份额的临界持有期推导，纯方法科普，不构成投资建议。
@@ -109,4 +109,4 @@ A 类通常收一次性申购费、不收销售服务费；C 类相反，免申�
 
 > **风险提示**：本文仅讲解费率结构与费后收益的计算方法，不预测收益、不推荐任何产品、不构成投资建议。基金有风险，历史业绩不代表未来表现，详见[免责声明](/zh/site/disclaimer)。
 
-延伸阅读：[跟踪误差怎么算](/zh/finance/fund/tracking-error) · [ETF 折溢价是什么](/zh/finance/fund/premium-discount) · [指数基金与 ETF](/zh/finance/fund/index-etf) · [基金分类与术语](/zh/finance/fund/fund-basics) · [数据工具（AKShare）](/document/akshare/document/tutorial.html){target="_self"}
+延伸阅读：[跟踪误差怎么算](/zh/finance/fund/tracking-error) · [ETF 折溢价是什么](/zh/finance/fund/premium-discount) · [指数基金与 ETF](/zh/finance/fund/index-etf) · [基金分类与术语](/zh/finance/fund/fund-basics) · [数据来源与计算口径](/zh/finance/data-notes)
