@@ -25,6 +25,10 @@ urls.txt
 # mac
 .DS_Store
 
+# Python（bin/ops.py 运行时生成的字节码缓存）
+__pycache__/
+*.py[cod]
+
 # Google API 凭证（私密，仅放 E:\xfile\xdata\content\xlxm\）
 client_secret.json
 credentials.json

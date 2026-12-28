@@ -31,6 +31,7 @@
 | 取行情/财报/基金/期货数据样本 | `ctx-0010.md`（接口清单、窗口与复权口径、端内限制）→ `ctx-writing.md` 第四节（标注方式） |
 | 记录当日运营结论 | `ctx-0009.md` + 私密 `ops/YYYY-MM-DD.md` |
 | 新增板块或页面 | `ctx-plan.md` 第三节（架构） + `ctx-writing.md` 第五节（frontmatter/侧栏） |
+| 改导航、侧栏、首页组件 | `ctx-plan.md` 第十节最近一条 + 本页「四」的侧栏行；代码在 `docs/.vitepress/configs/config-zh.js`、`src/components/HomePortal.vue` |
 | 查某个决策为什么这么定 | `ctx-plan.md` 第十节（合规记录时间线）、第九节（命名沿革） |
 
 ## 四、当前事实快照（随发布更新）
@@ -54,9 +55,9 @@
 **SEO 现状（2026-12-27）**
 - `config.js` 的 `transformHead` 统一注入 canonical / og / JSON-LD；hreflang **仅中文页**输出 `zh-CN` + `x-default`
 - **en 站整体 `noindex,follow`**：不进 sitemap、不参与 hreflang；内容保留不删，恢复条件见 `ctx-plan.md` D2
-- sitemap：仅主站一条，本地构建 29 URL（2026-12-29；新增 data-notes 与美古专题各 1 条，部署后需再刷新提交）；`/zh/` 重复首页归并到 `/`；首页条目的 `xhtml:link` 已剔除
+- sitemap：仅主站一条，29 URL（2026-12-29 部署后已刷新提交）；`/zh/` 重复首页归并到 `/`；首页条目的 `xhtml:link` 已剔除
 - `document/akshare`（第三方文档镜像）整站 `noindex, follow`，其 sitemap 既不提交也不保留在 GSC
-- GSC 收录（2026-12-29 复测）：`/finance/` 相关 21 条中文 URL **12/21（57%）**；此前 12-27 为 1/33、基线 0/30。Gate 0（≥80%）仍未达成；金融页 30 天展现 0、点击 0（展现仍全部来自历史遗留页）
+- GSC 收录（2026-12-29 发布后复测）：`/finance/` 相关 23 条中文 URL **12/23（52%）**；12-27 为 1/33、基线 0/30。已收录集合未变，线上最后一次抓取仍停在 `2026-12-27T20:43Z`（新站抓取预算不足）。Gate 0（≥80%）未达成；金融页 30 天展现 0、点击 0
 
 **运营数据**
 - 私密根目录 `E:\xfile\xdata\content\xlxm\`：根为凭证（`credentials.json`、`credentials-ths.json` 已就位）、`snapshots\` 为数据快照、`ops\` 为每日分析日志

@@ -61,16 +61,17 @@
   - `GoogleAdsense.vue` 在 `onMounted` 中检查 `data-adsbygoogle-status` 后 `push({})` 一次，确保每个新广告位仅请求一次。
 - **合规红线**：仅随真实页面导航（新 PV）请求广告；**禁止**同一广告位重复 push、定时/自动 refresh 刷展示、或强制 reload 刷广告（均违反 AdSense 广告刷新政策）；`hideAdContent` 页（合规页/支持页）保持不投广告。
 
-## 三·补4、数据工具站内链接规范（2026-12-27）
+## 三·补4、数据工具站内链接规范（2026-12-27；2026-12-29 部分失效）
+> 2026-12-29 起 nav 入口与 14 处文末内链已移除（改用站内 `/zh/finance/data-notes`），仅口径页保留 1 条取数入口，见三·补9；下列「站内路径 + `target="_self"`」写法仍适用于任何保留下来的跳转。
 - 数据工具（AKShare）不使用 `https://xlxm.cn/...` 外链，统一用站内路径 `/document/akshare/document/tutorial.html` + `target="_self"`。
 - 原因：AKShare 是拷入 `dist/document/akshare/` 的同夫子站，不在主站 VitePress 路由表中；普通站内链接会被 SPA 路由拦截并 404，`target="_self"` 使其走完整页面加载，既保持同域站内跳转、又避免外链新标签页与外部图标。
-- 配置写法：nav 用 `{ link: '/document/akshare/document/tutorial.html', target: '_self' }`；markdown 用 `[文本](/document/akshare/document/tutorial.html){target="_self"}`。
+- markdown 写法：`[文本](/document/akshare/document/tutorial.html){target="_self"}`（nav 项已于 2026-12-29 移除，见三·补9）。
 
 ## 三·补5、AKShare 子站站内链接相对化与广告刷新（2026-12-27）
 - **问题**：`document/akshare/.vitepress/config.ts` 的 sidebar `base` 原为 `${BASEURL}/document/`（`https://xlxm.cn/document/akshare/document/`），VitePress 将全部侧栏链接判为外链（新标签页 + 外部图标），破坏 SPA 导航，导致 `<GoogleAdsense :key="route.path">` 不随站内跳转重建、广告不刷新。
 - **修正**（`document/akshare/.vitepress/config.ts`）：
   - sidebar `base` 改为站内相对 `/document/`（VitePress 再拼 `base:'/document/akshare'` 生成 `/document/akshare/document/*.html`），全部侧栏链接为站内相对路径 → 触发 SPA 导航 → `route.path` 变化 → 广告位销毁重建并单次 `push({})`，随真实 PV 合理刷新。
-  - nav「资讯首页」跨应用跳主站，保留 `https://xlxm.cn` 但加 `target: '_self'` + `noIcon: true`，同标签页打开、不显示外链图标（主站为另一套 VitePress 应用，相对 base 无法直接指向根域）。
+  - nav「资讯首页」跨应用跳主站，保留 `https://xlxm.cn` 但加 `target: '_self'` + `noIcon: true`，同标签页打开、不显示外链图标（主站为另一套 VitePress 应用，相对 base 无法直接指向根域）。该文案已于 2026-12-29 改为「金融茶馆首页」，见三·补9。
 - **合规红线**：仅随真实页面导航刷新广告；**不**同广告位重复 push、**不**定时/自动 refresh、**不**刷点击/展示；`adsbygoogle.js` 仍全局仅加载一次。markdown 正文中的第三方外链（github、docker 等）为真实外部资源，保持外链不变。
 - **实测**：Node 18 本地构建通过，渲染后侧栏/正文站内链接均为 `/document/akshare/...` 相对路径，每页 `adsbygoogle.js` 仅 1 处、SPA 广告切换逻辑完整。
 
