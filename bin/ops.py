@@ -409,7 +409,9 @@ def cmd_inspect(args):
 # ---------------- 子命令 note（按天生成运营分析日志骨架，纯本地） ----------------
 def _latest_snapshot(private_dir, prefix):
     d = snapshot_dir(private_dir)
-    files = [f for f in os.listdir(d) if f.startswith(prefix) and f.endswith(".json")]
+    # 只认「前缀 + 8 位日期」的快照，避免把 gsc_pages_YYYYMMDD.json 之类派生快照当成主快照
+    pat = re.compile(r"^%s\d{8}\.json$" % re.escape(prefix))
+    files = [f for f in os.listdir(d) if pat.match(f)]
     if not files:
         return None
     path = os.path.join(d, sorted(files)[-1])
