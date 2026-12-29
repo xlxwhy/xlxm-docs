@@ -189,6 +189,9 @@ module.exports = {
   themeConfig: {
     logo: '/favicon.svg',
     aside: false,
+    // 根 locale 的页面文件放在 zh/ 目录下，VitePress 仍按"根 locale 无前缀"推导对应语言链接，
+    // 会生成 /en/zh/... 死链；关闭 i18nRouting 后语言切换只跳各语言首页（均存在）
+    i18nRouting: false,
     outline: {
       level: "deep", 
     },    
