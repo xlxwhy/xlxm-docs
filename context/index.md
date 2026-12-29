@@ -44,6 +44,7 @@
 
 **内容**
 - 五大板块各 1 篇概览 + 15 篇原创文章（股票 5、基金 5、期货 1、贵金属 1、数字货币 1、资讯专题 2）+ 1 篇「数据来源与计算口径」方法页（2026-12-29 新增）
+- **板块页已升级为 pillar（2026-12-30）**：`stock/fund/futures/metal/crypto/index.md` 各 1675–1849 汉字，写板块共通的制度与算术（交易规则与往返成本、三种净值口径与场内外机制、结算价与风险度、盎司换算与四层价差、链结构与监管框架），科普总览页 1346→1730 汉字并新增「五个板块各自管什么」导览表
 - 新增文章必须手工加入 `docs/.vitepress/configs/config-zh.js` 的 sidebar（列表页与首页卡片是自动的）
 - 侧栏：`"/zh/finance/"` 为兜底键（覆盖科普总览 / 数据口径 / 专题），板块专属键优先命中；nav 已移除 AKShare 入口，数据工具仅在 `data-notes` 保留 1 条
 
@@ -52,20 +53,21 @@
 - 同花顺 Key 存私密凭证 `E:\xfile\xdata\content\xlxm\credentials-ths.json`，**不落**知识库、公开仓库、文章与前端；`xdata/.gitignore` 已忽略 `content/xlxm/credentials*.json`
 - 「端内专享」接口（个股/指数主力资金、筹码形态、新增概念、宽基 ETF 净流入、成交额预测、期货 F10、资讯事件库）普通 Key 取不到；`stock-basics`、`index-overview` 标注敬请期待
 
-**SEO 现状（2026-12-27）**
+**SEO 现状（2026-12-30）**
 - `config.js` 的 `transformHead` 统一注入 canonical / og / JSON-LD；hreflang **仅中文页**输出 `zh-CN` + `x-default`
 - **en 站整体 `noindex,follow`**：不进 sitemap、不参与 hreflang；内容保留不删，恢复条件见 `ctx-plan.md` D2
-- sitemap：仅主站一条，29 URL（2026-12-29 部署后已刷新提交）；`/zh/` 重复首页归并到 `/`；首页条目的 `xhtml:link` 已剔除
+- **语言切换死链已修（2026-12-30）**：`themeConfig.i18nRouting: false`，切换器由生成 `/en/zh/...`（404）改为跳 `/en/` 与 `/`（均为 200）；构建产物全站 1579 条站内链接复核，除 akshare 子站（CI 单独构建）外无死链
+- sitemap：仅主站一条，29 URL（2026-12-30 部署后已刷新提交）；`/zh/` 重复首页归并到 `/`；首页条目的 `xhtml:link` 已剔除
 - `document/akshare`（第三方文档镜像）整站 `noindex, follow`，其 sitemap 既不提交也不保留在 GSC
-- GSC 收录（2026-12-29 发布后复测）：`/finance/` 相关 23 条中文 URL **12/23（52%）**；12-27 为 1/33、基线 0/30。已收录集合未变，线上最后一次抓取仍停在 `2026-12-27T20:43Z`（新站抓取预算不足）。Gate 0（≥80%）未达成；金融页 30 天展现 0、点击 0
+- GSC 收录（2026-12-30 复测）：`/finance/` 相关 23 条中文 URL **12/23（52%）**，与 12-29 相同；全部 12 条已收录页的最后抓取时间仍停在 `2026-12-27T20:43Z`，**12-28 起 Google 未再抓取**；`/zh/finance/` 由「无法识别」变为「已发现 - 尚未编入索引」。金融页 30 天展现 0、点击 0；Gate 0（≥80%）未达成
 
 **运营数据**
 - 私密根目录 `E:\xfile\xdata\content\xlxm\`：根为凭证（`credentials.json`、`credentials-ths.json` 已就位）、`snapshots\` 为数据快照、`ops\` 为每日分析日志
 - `E:\xfile\xdata` 为 gitee **私密库**（2026-12-29 用户确认，暂按安全库处理）；已在 `.gitignore` 忽略 `content/xlxm/credentials*.json`，历史已提交的明文凭证**不做** git 历史重写
 
 **已知遗留（非阻塞）**
-- VitePress 语言切换器在 `/zh/...` 页生成 `/en/zh/...` 死链（root locale 与 `/zh/` 前缀不匹配）
-- `docs/zh/site/contact.html` 内容偏单薄
+- ~~VitePress 语言切换器在 `/zh/...` 页生成 `/en/zh/...` 死链~~（2026-12-30 已修：`i18nRouting: false`）
+- `docs/zh/site/contact.html` 内容偏单薄（缺 title，E-E-A-T 待补）
 - 已删除旧 URL 保持 404，**不做承接**（2026-12-27 决策，见 `ctx-compliance.md` 三·补8）
 - GitHub Actions：`deploy-pages` 偶发「找不到 github-pages 产物」竞态，重跑即可；`checkout@v3`/`setup-node@v3`/`configure-pages@v2` 有 Node20 弃用告警
 
