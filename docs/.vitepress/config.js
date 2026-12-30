@@ -215,15 +215,17 @@ module.exports = {
     // /zh/ 与 / 内容重复，仅保留根路径；en 站整体 noindex，不再进入 sitemap
     // 同时清掉条目上的 alternateLinks（VitePress 会自动写入指向 /en/ 的 hreflang）
     transformItems(items) {
-      return items
-        .filter((i) => {
-          const u = String(i.url)
-          return !/^\/?zh(\/index\.html)?\/?$/.test(u) && !/^\/?en(\/|$)/.test(u)
-        })
-        .map((i) => {
-          delete i.links
-          return i
-        })
+      const kept = items.filter((i) => {
+        const u = String(i.url)
+        return !/^\/?zh(\/index\.html)?\/?$/.test(u) && !/^\/?en(\/|$)/.test(u)
+      })
+      // 首页条目（/）拿不到 md 页面的 lastmod，用全站最新 lastmod 补齐，避免首页缺失新鲜度信号
+      const newest = kept.reduce((m, i) => (i.lastmod && i.lastmod > m ? i.lastmod : m), '')
+      return kept.map((i) => {
+        delete i.links
+        if (!i.lastmod && newest) i.lastmod = newest
+        return i
+      })
     }
   }
 }
