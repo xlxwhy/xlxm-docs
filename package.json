@@ -1,7 +1,12 @@
 {
-  "name": "vuepress-demo",
+  "name": "xlxm-finance",
   "version": "1.0.0",
-  "description": "",
+  "description": "金融茶馆（xlxm.cn）：金融知识科普与历史行情数据的纯技术分析方法讲解站点",
+  "homepage": "https://xlxm.cn/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xlxwhy/xlxm-docs.git"
+  },
   "main": "index.js",
   "scripts": {
     "i": "npm install  --registry https://registry.npmmirror.com  --legacy-peer-deps",
