@@ -49,6 +49,7 @@
 - 五大板块各 1 篇概览 + 15 篇原创文章（股票 5、基金 5、期货 1、贵金属 1、数字货币 1、资讯专题 2）+ 1 篇「数据来源与计算口径」方法页（2026-12-29 新增）
 - **板块页已升级为 pillar（2026-12-30）**：`stock/fund/futures/metal/crypto/index.md` 各 1675–1849 汉字，写板块共通的制度与算术（交易规则与往返成本、三种净值口径与场内外机制、结算价与风险度、盎司换算与四层价差、链结构与监管框架），科普总览页 1346→1730 汉字并新增「五个板块各自管什么」导览表
 - **词面补强（2026-12-31）**：`fund/fund-basics.md` 新增「港股基金与 A 股基金差在哪」一节（渠道与额度 / 交易日历 / 汇率 / 交易与交收四层制度）+ 1 条 FAQ，标题描述纳入「港股基金」；汉字 3600→4375
+- **词面补强（2027-01-01）**：`stock/volatility-std.md` 新增「波动率指数：VIX 与 VSTOXX 是另一套东西」一节（编制方法 + 历史/隐含对比表），标题描述关键词与 H1 补「波动率指数 / VIX / VSTOXX」；依据是 GSC 首条 pos 2.2 的真实 query
 - 新增文章必须手工加入 `docs/.vitepress/configs/config-zh.js` 的 sidebar（列表页与首页卡片是自动的）
 - 侧栏：`"/zh/finance/"` 为兜底键（覆盖科普总览 / 数据口径 / 专题），板块专属键优先命中；nav 已移除 AKShare 入口，数据工具仅在 `data-notes` 保留 1 条
 
@@ -64,7 +65,7 @@
 - sitemap：仅主站一条，29 URL（2026-12-30 部署后已刷新提交）；`/zh/` 重复首页归并到 `/`；首页条目的 `xhtml:link` 已剔除
 - **首页 lastmod 已补（2026-12-31）**：VitePress 只给 md 页面输出 lastmod，`/` 长期为空；`sitemap.transformItems` 改为用全站最新 lastmod 回填。正文页 lastmod 源自 `lastUpdated: true`（git 提交时间），属真信号
 - `document/akshare`（第三方文档镜像）整站 `noindex, follow`，其 sitemap 既不提交也不保留在 GSC
-- GSC 收录（2026-12-31 复测）：`/finance/` 相关 23 条中文 URL **13/23（57%）**；Google 于 `2026-12-30T10:51Z` 重新抓取（us-cuba 专题页），但 3 天仅 1 个 URL，抓取速率约 0.3 URL/天；金融页 30 天展现 2（含 1 条 site: 噪声）、点击 0；首现真实长尾词「港股基金的定义及分类」→ `fund-basics` 排名 65；Gate 0（≥80%）未达成
+- GSC 收录（2027-01-01 复测）：`/finance/` 相关 23 条中文 URL **13/23（57%）**；Google 最后抓取仍为 `2026-12-30T10:51Z`，即 12-30 傍晚部署后 **2.5 天零抓取**；30 天展现 104→112、点击 0；首现 pos 2.2 的真实 query「vstoxx 波动率股指」→ `volatility-std`（5 展现 0 点击，着陆页原不含该主题）；「港股基金的定义及分类」仍 65 位；Gate 0（≥80%）未达成
 
 **运营数据**
 - 私密根目录 `E:\xfile\xdata\content\xlxm\`：根为凭证（`credentials.json`、`credentials-ths.json` 已就位）、`snapshots\` 为数据快照、`ops\` 为每日分析日志
@@ -72,6 +73,7 @@
 - `E:\xfile\xdata` 为 gitee **私密库**（2026-12-29 用户确认，暂按安全库处理）；已在 `.gitignore` 忽略 `content/xlxm/credentials*.json`，历史已提交的明文凭证**不做** git 历史重写
 
 **已知遗留（非阻塞）**
+- **外部信号缺位（2027-01-01）**：仓库 README 外链为 nofollow，直接权重≈0；真正的权重外链需用户本人账号（知乎 / 掘金 / 公众号）或第三方自然引链，属待决策项（见 `ctx-0011.md` 升级规则）
 - ~~VitePress 语言切换器在 `/zh/...` 页生成 `/en/zh/...` 死链~~（2026-12-30 已修：`i18nRouting: false`）
 - `docs/zh/site/contact.html` 内容偏单薄（缺 title，E-E-A-T 待补）
 - 已删除旧 URL 保持 404，**不做承接**（2026-12-27 决策，见 `ctx-compliance.md` 三·补8）
